@@ -25,6 +25,7 @@ Belum ada yang disetujui j di halaman ini. Bila j setuju, pindahkan ke [keputusa
 - Anak judul "Duel Parabola". Lengkara berarti "mustahil" menurut [KBBI](https://kbbi.web.id/lengkara) dan jarang dikenal siswa, jadi anak judul menjelaskan isi gamenya.
 - Mendorong pendekar 2 kotak setelah 2 giliran di tempat yang sama. Diusulkan sebelum j meminta boss selalu mengincar dan membuat terpental, jadi mungkin tidak perlu lagi.
 - Arena Level 1, 3, dan 4 dari versi lama ([gambar](../arsip/arena-lama/)). Serangan musuh di gambar itu masih andaian.
+- Cara menunjukkan titik lemah saat hitbox disembunyikan. Usulan: bayangan dan tanda titik lemah tetap tampil sebagai sasaran, tanpa kotak kuning dan hijau.
 
 ## Masalah yang sudah diketahui
 

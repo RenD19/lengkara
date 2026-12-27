@@ -56,6 +56,7 @@ ULTIMATE menambah 40.
 - Sapuan lantai harus dilompati: Wild Dash, Half-Moon Wave, Hunter's Mark, Crescent Claw. Crossbow dan staff tetap boleh menembak, tetapi pasti kena damage. **[j]**
 - Titik lemah menghentikan serangan musuh, kecuali sapuan yang sudah dilepas. **[usulan]**
 - Setiap pose punya hitbox sendiri. **[j]**
+- Kotak hitbox hanya tampil di versi uji coba. **[j]**
 
 ## Arena
 
@@ -71,7 +72,7 @@ ULTIMATE menambah 40.
 ## Bantuan dan tingkat kesulitan
 
 - Giliran pertama hanya mengisi satu nilai, lalu bertahap bebas. Bantuan kembali setelah dua giliran tanpa kena. **[usulan]**
-- Mudah: lintasan terlihat saat mengisi. Normal: hanya tanda x₁ dan x₂. Sulit: tanpa tanda, kotak tubuh tersembunyi. **[usulan]**
+- Mudah: lintasan terlihat saat mengisi. Normal: hanya tanda x₁ dan x₂. Sulit: tanpa tanda, kotak tubuh tersembunyi. **[usulan]** Di versi selain uji coba, hitbox tersembunyi di semua tingkat. **[j]**
 - Di Sulit, ketiga senjata harus bisa dipakai di level mana pun. **[j]**
 
 ## Belum dirancang

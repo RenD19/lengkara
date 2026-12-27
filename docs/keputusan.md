@@ -12,6 +12,7 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | 27 Des 10.57 | "Karena saya ingin mode hard itu bisa menggunakan 3 senjata, di level manapun." |
 | 27 Des 17.01 | "Memilih senjata terbaik untuk tiap kondisi memang menjadi salah satu tantangan tersendiri." |
 | 28 Des 01.52 | Nama game: Lengkara. "Gunakan nama itu saja. Sesuaikan nama repo" |
+| 28 Des 02.05 | "untuk versi selain uji coba, tidak usah tampilkan hitbox" Purwarupa sekarang adalah versi uji coba, jadi hitboxnya tetap terlihat. |
 
 ## Katana
 
