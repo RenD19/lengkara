@@ -4,7 +4,7 @@ Repo desain untuk game belajar fungsi kuadrat. Siswa menulis persamaannya sendir
 
 ![Contoh giliran dengan staff](docs/gambar/contoh-staff.png)
 
-Tahap sekarang: **desain dan satu purwarupa** (Level 2: Dire Wolf, Moon Guard, Werewolf King). Belum pernah dicoba siswa.
+Tahap sekarang: **desain dan satu purwarupa** (Level 1: latihan Nenek Parabela, Goblin Archer, Goblin Petarung, Goblin Shaman; Level 2: Dire Wolf, Moon Guard, Werewolf King). Belum pernah dicoba siswa.
 
 ## Isi
 

@@ -54,6 +54,7 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | 27 Des 15.33 sampai 15.35 | "Ada juga beberapa skill dari musuh yang memang harus dilompati seperti tebasan menyapu tanah dll". Crossbow dan staff saat itu: "Pemain tetap bisa menembak, tapi harus terkena damage" |
 | 27 Des 16.25 | "Coba tambahkan musuh kecil di level 2" |
 | 27 Des 17.27 | "Atur agar arena bisa bergeser lebih jauh. Agar kebebasan bertambah, namun beri peringatan bahwa persamaan lebih mudah jika bertarung di sekitar origin stone" |
+| 28 Des 02.07 | "Masukkan level 1 ke versi uji coba. Termasuk tutorial nenek" |
 
 ## Aturan dari game sebelumnya yang masih dipakai di purwarupa
 

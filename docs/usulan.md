@@ -18,7 +18,18 @@ Belum ada yang disetujui j di halaman ini. Bila j setuju, pindahkan ke [keputusa
 | Berganti lawan | HP pendekar penuh lagi; crystal dan Charge terbawa |
 | ULTIMATE | Terbuka setelah tiga senjata pernah kena, +40 |
 | Bantuan | Giliran 1 dan 2 hanya satu nilai; kembali setelah 2 giliran tanpa kena |
+| Senjata di Level 1 | Hanya katana di Mudah dan Normal. Tiga senjata di Sulit, mengikuti keinginan j agar Sulit memakai ketiganya di level mana pun |
+| HP lawan Level 1 | Goblin Archer 100, Goblin Petarung 120, Goblin Shaman 200 (terbang mulai 100) |
+| Balasan ke katana, Level 1 | 5, 10, dan 15; melawan archer HP pendekar tidak turun di bawah 1 |
+| Jebakan gantung | Batas tinggi lompatan pada Ambush Leap, Cleaver Rush, Spirit Orb, dan Diving Orb |
+| Latihan Nenek | 4 bagian, tanpa damage dan tanpa batas waktu, bisa dilewati; dua jawaban benar beruntun untuk lanjut |
 | Tingkat kesulitan | Mudah, Normal, Sulit seperti di rancangan.md |
+
+## Bagian Level 1 lama yang belum masuk
+
+- Lintasan terbuka ke atas (a > 0) untuk menangkis Diving Orb. Aturan duel bebas belum menerima a > 0, jadi serangan itu sekarang dihindari dengan lompatan biasa.
+- Crystal, tutorial kombo, dan ULTIMATE di Level 1.
+- Percakapan cerita, cut-in, dan suara.
 
 ## Diusulkan, belum terpasang
 
@@ -28,6 +39,7 @@ Belum ada yang disetujui j di halaman ini. Bila j setuju, pindahkan ke [keputusa
 
 ## Masalah yang sudah diketahui
 
+- **Level 1 juga punya lintasan yang selalu berhasil.** Katana dengan a = −1/6 dan jarak akar 5½ mengenai Archer dan Ambush Leap di semua 318 situasi, dan a = −1/3 dengan jarak akar 6 mengenai semua serangan shaman dari Grave Leap sampai Spirit Swoop. Akarnya tetap harus dihitung ulang tiap giliran, tetapi nilai a tidak.
 - **Satu lintasan masih terlalu sering berhasil.** Katana dengan a = −3 dan jarak akar 3,5 mengenai musuh di 83% dari 936 situasi, dan di 70% ia juga berakhir di tempat aman. Kebanyakan bisa jadi hanya kena tubuh, yang dibalas musuh.
 - **Tebasan bisa melewatkan latihan nilai a.** Pada Moonlit Leap dan Savage Lunge, lompatan 1 kotak pun cukup.
 - **Siswa lemah yang hanya memakai crossbow** tumbang 8,8 kali melawan raja di simulasi. Yang berganti senjata tumbang 0,2 kali.

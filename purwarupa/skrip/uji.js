@@ -1,6 +1,7 @@
 /* node uji.js : mencoba semua persamaan wajar di semua situasi. */
 const R = require('../halaman/aturan.js'), { ATURAN: A, POSE } = R, W = ['katana', 'crossbow', 'staff'];
-const semua = []; for (const id in R.SERANGAN) for (let h = -12; h <= 12; h++) for (const s of [1, -1]) for (let v = 0; v < R.SERANGAN[id].inti.length; v++) { const o = R.situasi(id, h, s, v); if (R.adil(o)) semua.push([id, h, s, v, o]); }
+const arg = process.argv.slice(2);   // node uji.js [id serangan ...] : hanya serangan itu
+const semua = []; for (const id in R.SERANGAN) if (!arg.length || arg.includes(id)) for (let h = -12; h <= 12; h++) for (const s of [1, -1]) for (let v = 0; v < R.SERANGAN[id].inti.length; v++) { const o = R.situasi(id, h, s, v); if (R.adil(o)) semua.push([id, h, s, v, o]); }
 console.log('situasi:', semua.length);
 for (const h of [-5,-4,-3,-2,-1,0]) console.log('h', h, Object.keys(R.SERANGAN).filter(id => [1, -1].some(s => R.situasi(id, h, s))).join(' '));
 const T = {}, ganda = {}; let min = 1e9;

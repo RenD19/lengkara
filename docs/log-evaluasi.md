@@ -208,3 +208,19 @@ Belum dimasukkan ke docs/evaluasi-belajar.md karena repo tidak disentuh. Pindahk
 | Risiko tebakan | Kotak terlalu besar membuat tebakan sering kena | Crossbow 9–39% per tembakan; Goblin Petarung dengan celah ±0,5: 5%; tanpa celah 42–47% | ⚠️ |
 | Kebebasan | Banyak persamaan boleh benar | Goblin Petarung 1 → rata-rata 8 (minimal 4) | ✅ |
 | Perangkat | Kotak kecil sulit dilihat di vivo Y21 | Tata letak halaman coba muat di lebar 360; belum dicoba di perangkat asli | ⏳ |
+
+## Dipasang 2026-12-28: Level 1 dan latihan Nenek Parabela
+
+Permintaan j: "Masukkan level 1 ke versi uji coba. Termasuk tutorial nenek". Hasil di bawah dari simulasi 600 pertarungan per baris dan permainan otomatis di peramban, bukan dari siswa.
+
+| Dimensi | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Konsep | Menguat: akar dan a diajarkan satu per satu sebelum bertarung | Empat bagian latihan berjalan sampai selesai, juga bila tiap soal dijawab keliru dulu; tanggapan menyebut letak kelirunya | ⏳ siswa |
+| Beban kognitif | Turun di awal, naik di hutan karena jebakan | Jebakan menahan 97 sampai 125 lintasan curam per situasi; siswa lemah tertahan jebakan di 5% giliran melawan Petarung | ⏳ siswa |
+| Hitung cepat | Tidak menekan saat latihan | Tanpa batas waktu selama latihan | ⏳ siswa |
+| Siswa lemah | Terbantu | Katana saja: 4, 6, lalu 16 giliran untuk ketiga lawan; tumbang rata-rata 0,25 kali, hanya melawan shaman | ✅ simulasi |
+| Siswa kuat | Bisa melewati latihan | Katana saja: 2, 3, lalu 6 giliran; tombol Lewati latihan ada di tiap langkah | ✅ simulasi |
+| Lintasan yang selalu menang | Mungkin | Terbukti ada, lihat usulan.md | ⚠️ |
+| Perangkat | Layar awal perlu dicek di 360×670 | Muat tanpa gulir di 360×670, 820×1080, 1366×700; di 360×560 layar awal bisa digulir | ⏳ vivo Y21, Smartboard |
+
+HP Archer mula-mula 60: siswa kuat menang dalam 1,2 giliran sehingga soal terpandu kedua tidak pernah muncul. Dinaikkan ke 100, dan Petarung dari 90 ke 120.

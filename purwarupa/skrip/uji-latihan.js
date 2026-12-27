@@ -1,0 +1,21 @@
+/* node uji-latihan.js <lebar> <tinggi> <benar|salah> <awalan foto> : memainkan latihan Nenek sampai lawan pertama, memeriksa kesalahan dan luapan teks. salah = tiap soal dijawab keliru dulu. Foto ke /tmp/w/. */
+const {chromium}=require('playwright'), http=require('http'),fs=require('fs'),path=require('path'),D=path.join(__dirname,'../halaman/'),T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png'};
+const srv=()=>new Promise(r=>{const s=http.createServer((q,a)=>{const f=D+(q.url==='/'?'index.html':q.url.slice(1));if(!fs.existsSync(f)){a.writeHead(404);return a.end()}a.writeHead(200,{'content-type':T[path.extname(f)]||''});a.end(fs.readFileSync(f))}).listen(0,()=>r(s))});const [w,h,salahDulu,tag]=[+process.argv[2],+process.argv[3],process.argv[4]==='salah',process.argv[5]];
+(async()=>{const s=await srv(),b=await chromium.launch(),p=await b.newPage({viewport:{width:w,height:h}});let galat=0;p.on('pageerror',e=>{galat++;console.log('GALAT',e.stack)});p.on('console',m=>{if(m.type()==='error'&&!/ERR_|Failed/.test(m.text())){galat++;console.log(m.text())}});
+await p.goto(`http://127.0.0.1:${s.address().port}/`);await p.waitForTimeout(700);await p.screenshot({path:`/tmp/w/${tag}-00.png`});await p.click('#mulai');await p.evaluate(()=>{G.laju=5});let n=1,lama='',luap=new Set(),mc=0;const log=[];
+for(let t=0;t<900;t++){const k=await p.evaluate(()=>({m:G.mode,kata:$('kata').textContent,j:G.judul,f:G.fase,kh:G.khusus?.pre}));if(k.f!=='latihan')break;
+ (await p.evaluate(()=>[...document.querySelectorAll('#panel,#kata,#rumus,#sederhana,#tombol button,#aksi button,.nenek span')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>(e.id||e.className||e.tagName)+':'+e.textContent.slice(0,50)))).forEach(x=>luap.add(x));
+ if(await p.evaluate(()=>$('duel').scrollHeight-$('duel').clientHeight)>1)luap.add('tinggi '+k.kata.slice(0,30));
+ if((k.m==='susun'||k.m==='dialog'||k.m==='hitung')&&k.kata!==lama){lama=k.kata;log.push(`${n} [${k.m}] ${k.j} | ${k.kata}`);await p.evaluate(()=>{G.laju=0});await p.waitForTimeout(60);await p.screenshot({path:`/tmp/w/${tag}-${String(n++).padStart(2,'0')}.png`});await p.evaluate(()=>{G.laju=5})}
+ if(k.m==='dialog'){await p.click('[data-d="0"]');continue}
+ if(k.m==='hitung'){await p.evaluate(()=>{const t=document.querySelector('.soal').textContent.replace(/−/g,'-').replace('·','*').replace(':','/').replace('= ?','');const v=eval(t.replace(/- ?\(/,'-('));G.jawab([...document.querySelectorAll('#tombol button')].findIndex(b=>+b.textContent.replace('−','-')===v))});await p.waitForTimeout(60);continue}
+ if(k.m==='susun'){mc++;await p.evaluate(sl=>{const isi=(k,v)=>{const e=dari(v);G.pilih=k;G.segar=true;const c=t=>{document.querySelector(`#tombol [data-t="${t}"]`).click()};for(const x of e.num)c(x);if(e.neg!==G.E[k].neg)c('-');if(e.den){c('/');for(const x of e.den)c(x)}};
+  window.cn=(window.cn||0)+1;const salah=sl&&window.cn%2===1;
+  if(G.khusus){const pre=G.khusus.pre.replace(/<[^>]*>/g,''),ks=$('kata').textContent;window.lastq=window.lastq||{};let v;if(/^x/.test(pre))v=window.q1?G.raja.x:-2;else if(/·/.test(pre)){v=eval(pre.replace(/−/g,'-').replace('·','*').replace('=',''))}else v=window.av;
+   if(/·/.test(pre)){const S=G.sasaran;window.av=S.y/v}
+   if(salah)v=-v;else if(/^x/.test(pre))window.q1=1;isi('n',v)}
+  else{const o=G.o,L=G.buka;if(G.sasaran){const S=G.sasaran,a=S.y/((S.x-nilaiE(G.E.x1))*(S.x-nilaiE(G.E.x2)));isi('a',salah?a*2:a)}else if(G.lihat){const h=o.h,q=o.inti[0]+1;if(L.includes('x1')){isi('x1',h);isi('x2',q)}isi('a',(salah?0.5:1)*o.inti[1]/((o.inti[0]-h)*(o.inti[0]-q)))}else{if(L.includes('x1'))isi('x1',G.hero.x);isi('x2',salah?-G.raja.x:G.raja.x)}}},salahDulu);
+  if(n<14||mc%5===0){await p.evaluate(()=>{G.laju=0});await p.waitForTimeout(50);await p.screenshot({path:`/tmp/w/${tag}-${String(n).padStart(2,'0')}i.png`});await p.evaluate(()=>{G.laju=5})}
+  await p.click('#serang');await p.waitForTimeout(50);continue}
+ await p.waitForTimeout(40)}
+console.log(log.join('\n'));console.log('fase akhir',await p.evaluate(()=>[G.fase,G.mode,G.judul]),'galat',galat,'luapan',[...luap]);await p.waitForTimeout(700);await p.screenshot({path:`/tmp/w/${tag}-zz.png`});await b.close();s.close()})();

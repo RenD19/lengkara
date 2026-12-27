@@ -3,13 +3,20 @@
 const A = ATURAN, WARNA = { inti: '#ffd23c', badan: '#62f08c', lain: '#ff9d8f' };
 /* Musuh tiap tahap. sebut = panggilannya di kalimat; pose = dipakai di luar serangan yang diatur aturan.js; urutan kunci = urutan pertarungan. */
 const LAWAN = {
+  latihan: { nama: 'Latihan Nenek', sebut: 'boneka', pose: { siaga: 'boneka', pindah: 'boneka', kena: ['boneka-kena', 'boneka'], balas: 'boneka' }, hantam: { boneka: ['boneka'] } },
+  archer: { nama: 'Goblin Archer', sebut: 'archer', gerak: 'loncat', pose: { siaga: 'archer-siaga', pindah: 'archer-lompat', kena: ['archer-kena', 'archer-darat'], balas: 'archer-lepas', kalah: ['archer-kena', 'archer-kalah'] }, hantam: { rain: ['archer-lepas', 'archer-lepas'], step: ['archer-lepas', 'archer-lepas'], low: ['archer-lepas'] }, akhir: 'Goblin Archer menyerah.' },
+  petarung: { nama: 'Goblin Petarung', sebut: 'goblin', gerak: 'loncat', pose: { siaga: 'goblin-siaga', pindah: 'goblin-lompat', kena: ['goblin-kena', 'goblin-siaga'], balas: 'goblin-bacok', kalah: ['goblin-kena', 'goblin-kalah'] }, hantam: { ambush: ['goblin-bacok', 'goblin-bacok'], rush: ['goblin-bacok', 'goblin-bacok'], sweep: ['goblin-bacok'] }, akhir: 'Goblin Petarung menyerah.' },
+  shaman: { nama: 'Goblin Shaman', sebut: 'shaman', gerak: 'asap', pose: { siaga: 'shaman-siaga', pindah: 'shaman-lompat', kena: ['shaman-kena', 'shaman-siaga'], balas: 'shaman-hantam', kalah: ['shaman-kalah-0', 'shaman-kalah-1'] }, hantam: { wave: ['shaman-hantam'], orb: ['shaman-rapal', 'shaman-rapal'], grave: ['shaman-hantam', 'shaman-hantam'] } },
+  murka: { nama: 'Goblin Shaman', sebut: 'shaman', gerak: 'asap', pose: { siaga: 'shaman-terbang', pindah: 'shaman-terbang', kena: ['shaman-jatuh', 'shaman-pusing'], balas: 'shaman-tukik', kalah: ['shaman-pusing', 'shaman-kalah-0', 'shaman-kalah-1'] }, hantam: { diving: ['shaman-tukik', 'shaman-ancang'], storm: ['shaman-tukik', 'shaman-tukik'], swoop: ['shaman-hantam', 'shaman-hantam'] }, akhir: 'Goblin Shaman tumbang.' },
   serigala: { nama: 'Dire Wolf', sebut: 'serigala', pose: { siaga: 'wolf-siaga', pindah: 'wolf-lari', kena: ['wolf-udara', 'wolf-dorong'], balas: 'wolf-lompat', kalah: ['wolf-dorong', 'wolf-kalah'] }, hantam: { pounce: ['wolf-darat', 'wolf-darat'] }, akhir: 'Dire Wolf menyerah.' },
   penjaga: { nama: 'Moon Guard', sebut: 'penjaga', pose: { siaga: 'guard-siaga', pindah: 'guard-jalan', kena: ['guard-kena', 'guard-kena'], balas: 'guard-dorong', kalah: ['guard-kena', 'guard-kalah'] }, hantam: { bash: ['guard-dorong', 'guard-dorong'], moonfall: ['guard-tancap', 'guard-dorong'], halfmoon: ['guard-dorong'] }, akhir: 'Moon Guard menyerah.' },
   1: { nama: 'Werewolf King', sebut: 'raja', pose: { siaga: 'xbow-siaga', pindah: 'xbow-lompat', kena: ['xbow-kena', 'xbow-kena'], balas: 'xbow-hentak' }, hantam: { mark: ['xbow-hentak'], leap: ['xbow-jongkok', 'xbow-hentak'] } },
   2: { nama: 'Werewolf King', sebut: 'raja', pose: { siaga: 'siaga', pindah: 'terjang-2', kena: ['kena-0', 'kena-2'], balas: 'cakar-2' }, hantam: { lunge: ['terjang-3', 'cakar-2'], crusher: ['hantam-2', 'hantam-2'], crescent: ['cakar-2'] } },
 };
-const lawan = () => LAWAN[G.fase], sebut = () => lawan().sebut, Sebut = () => sebut()[0].toUpperCase() + sebut().slice(1), angkaLawan = f => ATURAN[f === 1 || f === 2 ? 'raja' : f];
-Object.assign(G, { tingkat: 'normal', awal: 'serigala', main: false, giliran: 0, urut: 0, lingkar: 0, sisi: 1, kosong: 0, menu: false, buka: null, pilih: null, E: {}, REKAP: null, laju: 1 });
+const lawan = () => LAWAN[G.fase], sebut = () => lawan().sebut, Sebut = () => sebut()[0].toUpperCase() + sebut().slice(1), angkaLawan = f => ATURAN[f === 1 || f === 2 ? 'raja' : f === 'murka' ? 'shaman' : f];
+const BERIKUT = { archer: 'petarung', petarung: 'shaman', serigala: 'penjaga', penjaga: 1 }, FASE_BARU = { shaman: 'murka', 1: 2 };   // lawan sesudahnya; fase kedua musuh yang sama
+const tempatFase = f => f === 'latihan' || f === 'archer' ? 'halaman' : LEVEL1.includes(f) ? 'hutan' : 'lair', boleh = () => senjataBoleh(G.fase, G.tingkat), dekatGanti = () => G.fase in FASE_BARU && G.nyawaRaja <= angkaLawan(G.fase).ganti;
+Object.assign(G, { tingkat: 'normal', awal: 'latihan', kenal: new Set(), khusus: null, kirim: null, main: false, giliran: 0, urut: 0, lingkar: 0, sisi: 1, kosong: 0, menu: false, buka: null, pilih: null, E: {}, REKAP: null, laju: 1 });
 const rekapBaru = () => ({ giliran: 0, inti: 0, badan: 0, tebas: 0, tebasan: 0, senjata: {}, hitung: [0, 0], tumbang: 0, coba: 0, balas: 0 });
 
 /* ---------- Jam ---------- */
@@ -22,8 +29,8 @@ const pc = (n, d) => `<span class="pc" role="img" aria-label="${n} per ${d || '�
 const fpb = (a, b) => b ? fpb(b, a % b) : a, x_ = '<i class="v">x</i>', y_ = '<i class="v">y</i>';
 function tulis(v, campuran = true, maks = 24) { for (let d = 1; d <= maks; d++) { const n = Math.abs(v) * d; if (Math.abs(n - Math.round(n)) < 1e-6) { const m = Math.round(n); return (v < -1e-9 ? '−' : '') + (d === 1 ? m : campuran && m > d ? Math.floor(m / d) + pc(m % d, d) : pc(m, d)); } } return (v < 0 ? '−' : '') + String(Math.round(Math.abs(v) * 100) / 100).replace('.', ','); }
 const faktor = p => Math.abs(p) < 1e-9 ? x_ : `(${x_} ${p > 0 ? '−' : '+'} ${tulis(Math.abs(p), false)})`;
-const NAMA = { a: '<i class="v">a</i>', x1: `${x_}<sub>1</sub>`, x2: `${x_}<sub>2</sub>`, xp: `${x_}<sub>p</sub>`, yp: `${y_}<sub>p</sub>` };
-const BENTUK = { akar: ['a', 'x1', 'x2'], puncak: ['a', 'xp', 'yp'] }, kunci = () => BENTUK[G.senjata === 'staff' ? 'puncak' : 'akar'], isianKosong = () => Object.fromEntries(['a', 'x1', 'x2', 'xp', 'yp'].map(k => [k, kosongE()]));   // staff memakai bentuk puncak (aturan j)
+const NAMA = { a: '<i class="v">a</i>', x1: `${x_}<sub>1</sub>`, x2: `${x_}<sub>2</sub>`, xp: `${x_}<sub>p</sub>`, yp: `${y_}<sub>p</sub>`, n: '?' };
+const BENTUK = { akar: ['a', 'x1', 'x2'], puncak: ['a', 'xp', 'yp'] }, kunci = () => G.khusus ? ['n'] : BENTUK[G.senjata === 'staff' ? 'puncak' : 'akar'], isianKosong = () => Object.fromEntries(['a', 'x1', 'x2', 'xp', 'yp', 'n'].map(k => [k, kosongE()]));   // staff memakai bentuk puncak (aturan j)
 const kosongE = () => ({ neg: false, num: '', den: null }), nilaiE = e => e.num === '' || e.den === '' || +e.den === 0 && e.den !== null ? NaN : (e.neg ? -1 : 1) * e.num / (e.den === null ? 1 : +e.den);
 const dari = v => { for (let d = 1; d <= 99; d++) { const n = Math.abs(v) * d; if (Math.abs(n - Math.round(n)) < 1e-6) return { neg: v < 0, num: String(Math.round(n)), den: d === 1 ? null : String(d) }; } };
 const isian = () => kunci().map(k => nilaiE(G.E[k])), lengkap = () => isian().every(Number.isFinite);
@@ -34,14 +41,15 @@ const TOMBOL = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '/', 'hap
 function papan() {
   $('tombol').className = ''; $('tombol').innerHTML = TOMBOL.map(t => `<button type="button" data-t="${t}" ${{ '-': 'aria-label="Ganti tanda"', '/': 'aria-label="Pecahan: pindah ke penyebut"', hapus: 'aria-label="Hapus"', lanjut: 'aria-label="Nilai berikutnya"' }[t] || ''}>${{ '-': '±', '/': pc('□', '□').replace(/ role.*?">/, ' aria-hidden="true">'), hapus: '⌫', lanjut: '▸' }[t] || t}</button>`).join('');
 }
-function isiTok(k) { const e = G.E[k]; if (e.num === '' && !e.neg) return NAMA[k]; const t = (e.neg ? '−' : '') + (e.den === null ? e.num || '…' : pc(e.num, e.den)); return k !== 'a' && e.neg ? `(${t})` : t; }
+function isiTok(k) { const e = G.E[k]; if (e.num === '' && !e.neg) return NAMA[k]; const t = (e.neg ? '−' : '') + (e.den === null ? e.num || '…' : pc(e.num, e.den)); return k !== 'a' && k !== 'n' && e.neg ? `(${t})` : t; }
 function tampilRumus() {
-  const ada = document.activeElement?.dataset?.k, t = k => `<button type="button" class="tok${G.E[k].num ? ' isi' : ''}" data-k="${k}" aria-pressed="${G.pilih === k}" ${G.buka.includes(k) && G.mode === 'susun' ? '' : 'disabled'} aria-label="Nilai ${{ a: 'a', x1: 'x satu', x2: 'x dua', xp: 'x puncak', yp: 'y puncak' }[k]}"><span>${isiTok(k)}</span></button>`;
+  const ada = document.activeElement?.dataset?.k, t = k => `<button type="button" class="tok${G.E[k].num ? ' isi' : ''}" data-k="${k}" aria-pressed="${G.pilih === k}" ${G.buka.includes(k) && G.mode === 'susun' ? '' : 'disabled'} aria-label="Nilai ${{ a: 'a', x1: 'x satu', x2: 'x dua', xp: 'x puncak', yp: 'y puncak', n: 'jawaban' }[k]}"><span>${isiTok(k)}</span></button>`;
+  if (G.khusus) { $('rumus').className = ''; $('rumus').innerHTML = `<span>${G.khusus.pre}</span>${t('n')}`; $('sederhana').innerHTML = ''; if ($('rumus').scrollWidth > $('rumus').clientWidth) $('rumus').className = 'kecil'; return; }
   const st = G.senjata === 'staff'; $('rumus').innerHTML = `<span>${y_} = </span>${t('a')}<span>(${x_} − </span>` + (st ? `${t('xp')}<span>)<sup>2</sup> + </span>${t('yp')}` : `${t('x1')}<span>)(${x_} − </span>${t('x2')}<span>)</span>`); if (ada) $('rumus').querySelector(`[data-k=${ada}]`)?.focus({ preventScroll: true });
   const [a, p, q] = isian(); $('sederhana').innerHTML = lengkap() ? `${y_} = ${a === 1 ? '' : a === -1 ? '−' : tulis(a, false, 99)}${st ? (Math.abs(p) < 1e-9 ? x_ : faktor(p)) + '<sup>2</sup>' + (q ? ` ${q < 0 ? '−' : '+'} ${tulis(Math.abs(q), false)}` : '') : Math.abs(q) < 1e-9 && p ? faktor(q) + faktor(p) : faktor(p) + faktor(q)}` : ''; $('rumus').className = ''; if ($('rumus').scrollWidth > $('rumus').clientWidth) $('rumus').className = 'kecil'; bidikan();
 }
 function bidikan() {   // tanda akar (Mudah, Normal) dan lintasan langsung (Mudah)
-  if (!G.o || G.mode !== 'susun') return; const T = A.tingkat[G.tingkat], [a, p, q] = isian(), x0 = asal(G.senjata, G.o), st = G.senjata === 'staff', yo = A.senjata.staff.tinggi; G.titik = [{ x: st ? G.o.h : x0, t: `(${bilangan(st ? G.o.h : x0)}, 0)`, w: '#8fdcff' }]; G.selisih = null; G.bidik = null;
+  if (!G.o || G.mode !== 'susun') return; const T = A.tingkat[G.fase === 'latihan' ? 'normal' : G.tingkat], [a, p, q] = isian(), x0 = asal(G.senjata, G.o), st = G.senjata === 'staff', yo = A.senjata.staff.tinggi; G.titik = [{ x: st ? G.o.h : x0, t: `(${bilangan(st ? G.o.h : x0)}, 0)`, w: '#8fdcff' }]; G.selisih = null; G.bidik = null;
   if (st) {   // ORB: titik yang harus dilewati lintasan staff
     G.titik.push({ x: x0, y: yo, t: `(${bilangan(x0)}, ${yo})`, w: '#8fdcff', polos: true }); if (T.akar && Number.isFinite(p) && Math.abs(p) <= 99) G.titik.push(Number.isFinite(q) && q > 0 ? { x: p, y: q, t: '', w: '#ffffff' } : { x: p, t: 'xₚ', w: '#ffffff' });
     if (T.kurva && lengkap() && a) { const l = a < 0 && q > 0 ? Math.sqrt(-q / a) : 9; G.bidik = { f: x => a * (x - p) ** 2 + q, a: Math.max(G.kam - 14, p - l), b: Math.min(G.kam + 14, p + l) }; } G.crystal = null; return;
@@ -49,8 +57,12 @@ function bidikan() {   // tanda akar (Mudah, Normal) dan lintasan langsung (Muda
   if (T.akar) for (const [v, t] of [[p, 'x₁'], [q, 'x₂']]) if (Number.isFinite(v) && Math.abs(v - x0) > 0.05) G.titik.push({ x: v, t, w: '#ffffff' });
   if (T.kurva && lengkap() && a) G.bidik = { f: x => a * (x - p) * (x - q), a: Math.max(G.kam - 14, Math.min(p, q)), b: Math.min(G.kam + 14, Math.max(p, q)) };
 }
+const tombolLewati = '<button type="button" id="lewati">Lewati latihan</button>';
 const KET = { katana: 'lompat ke titik lemah atau tebas', crossbow: 'penanda, lalu crystal', staff: 'kuat di titik puncak' };
 function tampilAksi() {
+  if (G.mode === 'dialog') { $('aksi').innerHTML = G.tombolDialog.map((t, i) => `<button type="button" data-d="${i}" class="${i ? '' : 'utama'}">${t}</button>`).join('') + (G.fase === 'latihan' && G.tombolDialog.length < 2 ? tombolLewati : ''); $('aksi').firstChild.focus({ preventScroll: true }); return; }
+  if (boleh().length === 1) {   // Level 1: hanya katana, tempat tombol lain dipakai bantuan Nenek
+    const m = G.mode === 'susun', W_ = A.senjata.katana, lat = G.fase === 'latihan'; $('aksi').innerHTML = `<button type="button" id="serang" class="srg" ${m ? '' : 'disabled'}>${G.kirim ? G.tombolKirim : 'Serang'}${lat ? '' : `<small>${W_.inti}, tebas ${A.tebas.damage}</small>`}</button>` + (lat && !G.bisaTanya ? '' : `<button type="button" id="tanya" ${m ? '' : 'disabled'}>Tanya Nenek${lat ? '' : '<small>petunjuk langkah</small>'}</button>`) + (lat ? tombolLewati : ''); return; }
   const m = G.mode === 'susun', kr = w => { const i = Object.keys(A.senjata).indexOf(w); return `<i class="kr${G.isi.has(w) ? ' isi' : ''}" style="--f:${i};left:${[2, 28, 15][i]}px;top:${[13, 13, -9][i]}px"></i>`; }, b = (id, k, t, k2, ok = true) => `<button type="button" id="${id}" class="${k}" ${m && ok ? '' : 'disabled'}>${t}<small>${k2}</small></button>`, W_ = A.senjata[G.senjata];
   $('aksi').innerHTML = `<button type="button" class="gear" id="gear" aria-expanded="${G.menu}" aria-label="Ganti senjata, sekarang ${W_.nama}" ${m ? '' : 'disabled'}><span class="ikon">${Object.keys(A.senjata).map(kr).join('')}</span><span>${W_.nama}<small>${G.menu ? 'tutup' : 'ganti'}</small></span></button>`
     + b('serang', 'srg', 'Serang', G.simpan ? `charge +${G.simpan}` : G.senjata === 'katana' ? `${W_.inti}, tebas ${A.tebas.damage}` : `${W_.badan} / ${W_.inti}`) + b('ultimate', 'ult', 'ULTIMATE', G.isi.size === 3 ? `+${A.ultimate}` : `${G.isi.size}/3 crystal`, G.isi.size === 3) + (G.senjata === 'staff' ? b('charge', 'chg', 'Charge', `lompat, +${A.charge}`, G.simpan < A.chargeMaks) : '')
@@ -67,7 +79,7 @@ function tekan(t) {
 }
 $('tombol').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; b.dataset.j !== undefined ? G.jawab?.(+b.dataset.j) : tekan(b.dataset.t); };
 $('rumus').onclick = e => { const b = e.target.closest('.tok'); if (b && !b.disabled) { G.pilih = b.dataset.k; G.segar = true; tampilRumus(); } };
-$('aksi').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled || G.mode !== 'susun') return; if (b.id === 'gear') { G.menu = !G.menu; return tampilAksi(); } if (b.dataset.w) return gantiSenjata(b.dataset.w); G.menu = false; coba(b.id); };
+$('aksi').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; if (b.id === 'lewati') return lewatiLatihan(); if (b.dataset.d !== undefined) return G.jawabDialog?.(+b.dataset.d); if (G.mode !== 'susun') return; if (b.id === 'tanya') return tanyaNenek(); if (b.id === 'gear') { G.menu = !G.menu; return tampilAksi(); } if (b.dataset.w) return gantiSenjata(b.dataset.w); G.menu = false; coba(b.id); };
 document.addEventListener('click', e => { if (G.menu && e.target.isConnected && !$('aksi').contains(e.target)) { G.menu = false; tampilAksi(); } });
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.repeat && e.key !== 'Backspace') return; const kena = document.activeElement, tombolLain = kena?.tagName === 'BUTTON' && !kena.closest('#tombol,#rumus');
@@ -78,27 +90,34 @@ document.addEventListener('keydown', e => {
 
 /* ---------- Situasi ---------- */
 function pakaiPandu() {   // giliran awal atau setelah beberapa kali meleset: sebagian nilai sudah diisi
-  const J = G.jenisBuka, o = G.o; G.E = isianKosong(); G.buka = [...kunci()];
+  const J = G.jenisBuka, o = G.o; if (!boleh().includes(G.senjata)) G.senjata = 'katana'; G.E = isianKosong(); G.buka = [...kunci()];
   if (J !== 'semua') { const p = pandu(o, G.senjata, J); if (p && G.senjata === 'staff') { const b = J === 'a' ? 'a' : 'yp', v = { a: -p.A[0] / p.A[1], xp: p.xp, yp: p.yp }; for (const k in v) if (k !== b) G.E[k] = dari(v[k]); G.buka = [b]; } else if (p) { G.E.x1 = dari(asal(G.senjata, o)); if (J === 'a') G.E.x2 = dari(p.q); else G.E.a = dari(-p.A[0] / p.A[1]); G.buka = [J]; } } G.pilih = G.buka[0]; G.segar = true;
 }
 const tempat = () => G.senjata === 'staff' ? `Kristal ada di (${tulis(asal('staff', G.o))}, ${A.senjata.staff.tinggi}).` : G.senjata === 'crossbow' ? `Crystal ada di ${x_} = ${tulis(asal('crossbow', G.o))}.` : `Kakimu di ${x_} = ${tulis(G.o.h)}.`;
-function jelaskan(awal) { const o = G.o, J = G.buka.length === 1 ? G.buka[0] : null; kata(awal || `<b class="kuning">${o.S.nama}.</b> ${o.S.kata}`, J === 'yp' ? `${tempat()} Cari ${NAMA.yp}.` : J === 'a' ? G.senjata === 'staff' ? `${tempat()} Cari ${NAMA.a} supaya lintasannya lewat kristal.` : `Kedua akar sudah terisi. Cari ${NAMA.a}.` : J === 'x2' ? `${tempat()} Cari ${NAMA.x2}.` : `${tempat()} ${{ staff: 'Lewati kristal supaya damagenya penuh.', katana: 'Incar kuning atau hijau.', crossbow: 'Incar titik kuning.' }[G.senjata]}${!o.sapu || G.senjata === 'katana' ? '' : G.senjata === 'staff' ? ` Untuk lolos, Charge melompat dari kakimu (${tulis(o.h)}, 0).` : ' Menembak tidak menghindari sapuan ini.'}`); }
+function jelaskan(awal) { const o = G.o, J = G.buka.length === 1 ? G.buka[0] : null; kata(awal || `<b class="kuning">${o.S.nama}.</b> ${o.S.kata}`, J === 'yp' ? `${tempat()} Cari ${NAMA.yp}.` : J === 'a' ? G.senjata === 'staff' ? `${tempat()} Cari ${NAMA.a} supaya lintasannya lewat kristal.` : `Kedua akar sudah terisi. Cari ${NAMA.a}.` : J === 'x2' ? `${tempat()} Cari ${NAMA.x2}.` : `${tempat()} ${{ staff: 'Lewati kristal supaya damagenya penuh.', katana: o.terbang ? 'Incar titik kuning.' : 'Incar kuning atau hijau.', crossbow: 'Incar titik kuning.' }[G.senjata]}${!o.sapu || G.senjata === 'katana' ? '' : G.senjata === 'staff' ? ` Untuk lolos, Charge melompat dari kakimu (${tulis(o.h)}, 0).` : ' Menembak tidak menghindari sapuan ini.'}`); }
 function gantiSenjata(w) { G.menu = false; if (w !== G.senjata) { G.senjata = w; if (G.jenisBuka !== 'semua') pakaiPandu(); else { G.buka = [...kunci()]; if (!G.buka.includes(G.pilih)) { G.pilih = G.buka[1]; G.segar = true; } } G.fx.push({ s: 'bautBiru', f: [4, 5, 4], d: 70, x: G.hero.x, y: 1, t0: G.t }); jelaskan(); tampilRumus(); } tampilAksi(); }
-const pasang = (nama) => { const P = POSE[nama]; G.raja.s = P.s; G.raja.f = P.anim ? P.anim[Math.floor(G.t / 75) % P.anim.length] : P.f; };
+const pasang = (nama) => { const P = POSE[nama]; G.raja.s = P.s; G.raja.f = P.anim ? P.anim[Math.floor(G.t / 75 / (P.lambat || 1)) % P.anim.length] : P.f; };
 async function giliran() {
   if (G.cek && cekKe() > G.cek.n) { simpanCek(); mode('gerak'); G.judul = `Cek poin ${G.cek.n}`; kata(`<b class="kuning">Cek poin tersimpan.</b> Bila tumbang, kamu mengulang dari sini dengan HP ${G.nyawa}.`); await jeda(1900); G.judul = null; }
   const h = G.hero; h.s = 'diam'; h.y = 0; G.vertex = null; Object.assign(G, { main: false, tuju: null, lihat: false, kurva: null, bidik: null, titik: [], crystal: null, peluru: null, sapuan: null, jejakBayangan: false, menu: false });
   if (Math.abs(h.x) > A.dekatOrigin && !G.diperingatkan) {   // saran sekali saja, tidak menghalangi (aturan j)
     G.diperingatkan = true; mode('gerak'); G.o = null; $('rumus').innerHTML = ''; $('sederhana').innerHTML = ''; G.judul = 'Jauh dari Origin Stone'; kata('<b class="kuning">Kamu bebas bertarung di sini.</b>', `Tetapi persamaannya lebih mudah di sekitar Origin Stone (0, 0), karena angkanya lebih kecil.`); await jeda(3800); G.judul = null; }
-  let o = null; for (let c = 0; c < 3 && !o; c++) { const id = URUTAN[G.fase][G.urut++ % 3], v = Math.floor(G.giliran / 3); for (const [s, q] of [[G.sisi, 0], [G.sisi, 1], [-G.sisi, 0], [-G.sisi, 1]]) { if (adil(o = situasi(id, h.x, s, v + q))) break; o = null; } }
+  G.giliranLawan++; const blh = boleh(); let o = null; for (let c = 0; c < 3 && !o; c++) { const id = URUTAN[G.fase][G.urut++ % 3], v = Math.floor((LEVEL1.includes(G.fase) ? G.giliranLawan - 1 : G.giliran) / 3); for (const [s, q] of [[G.sisi, 0], [G.sisi, 1], [-G.sisi, 0], [-G.sisi, 1]]) { if (adil(o = situasi(id, h.x, s, v + q), blh)) break; o = null; } }
   if (!G.cek) simpanCek(); G.giliran++; G.REKAP.giliran++; G.sisi = o.s; G.o = o; G.buka = null; mode('gerak'); kata('');
-  const r = G.raja, x0 = r.x, y0 = r.y, yk = o.gerak ? 0 : o.bayangan.y; if (Math.abs(x0 - o.dari) > 0.05 || yk) { r.arah = x0 > o.dari ? -1 : 1; const darat = G.fase === 'serigala' || G.fase === 'penjaga'; await gerak(darat ? 160 + 110 * Math.abs(x0 - o.dari) : 480, u => { pasang(lawan().pose.pindah); r.x = x0 + (o.dari - x0) * u; r.y = y0 + (yk - y0) * u + (darat ? 0 : 5.2 * u * (1 - u)); }); if (!darat) G.goyang = G.t + 120; }
+  const r = G.raja, x0 = r.x, y0 = r.y, yk = o.gerak ? 0 : o.bayangan.y; pasangJebakan(o.jebakan); if (Math.abs(x0 - o.dari) > 0.05 || Math.abs(y0 - yk) > 0.01) {
+    const cara = lawan().gerak || (G.fase === 'serigala' || G.fase === 'penjaga' ? 'darat' : 'lompat'), jarak = Math.abs(x0 - o.dari); r.arah = x0 > o.dari ? -1 : 1;
+    if (cara === 'asap') { await asap(true); r.x = o.dari; r.y = yk; r.arah = -o.s; pasang(letakRaja(o, -1).pose); await asap(false); }
+    else { const n = Math.max(1, Math.round(jarak / 1.6)); await gerak({ darat: 160 + 110 * jarak, loncat: 200 + 130 * jarak, lompat: 480 }[cara], u => { pasang(lawan().pose.pindah); r.x = x0 + (o.dari - x0) * u; r.y = y0 + (yk - y0) * u + { darat: 0, loncat: 0.45 * Math.abs(Math.sin(Math.PI * u * n)), lompat: 5.2 * u * (1 - u) }[cara]; }); if (cara === 'lompat') G.goyang = G.t + 120; } }
+  if (G.jebak?.naik) await jeda(420);
   r.x = o.dari; r.y = yk; r.arah = -o.s; h.arah = o.s; pasang(letakRaja(o, -1).pose); G.lihat = true;
-  G.jenisBuka = G.giliran === 1 ? 'a' : G.giliran === 2 ? 'x2' : G.kosong >= A.bantuanSetelah + 2 ? 'a' : G.kosong >= A.bantuanSetelah ? 'x2' : 'semua'; pakaiPandu(); mode('susun'); jelaskan();
+  if (LEVEL1.includes(G.fase)) await kenalkan(o);
+  const awal = LEVEL1.includes(G.fase) ? A.panduan[G.fase]?.[G.giliranLawan - 1] : ['a', 'x2'][G.giliran - 1];
+  G.jenisBuka = awal || (G.kosong >= A.bantuanSetelah + 2 ? 'a' : G.kosong >= A.bantuanSetelah ? 'x2' : 'semua'); pakaiPandu(); mode('susun'); jelaskan();
 }
 
 /* ---------- Menyerang ---------- */
 function coba(aksi) {
+  if (G.kirim) return G.kirim();
   const L = isian(), k = kunci().find((_, i) => !Number.isFinite(L[i])); if (k) { G.pilih = k; G.segar = false; tampilRumus(); return kata(`${NAMA[k]} belum diisi.`); }
   const r = nilai(L, G.senjata, G.o, aksi === 'charge' ? 'charge' : 'serang'), x0 = r.x0;
   if (r.gagal && G.senjata === 'staff') { G.REKAP.coba++; const cg = aksi === 'charge', di = cg ? `kakimu di (${tulis(x0)}, 0)` : `ORB di (${tulis(x0)}, ${A.senjata.staff.tinggi})`; G.selisih = r.gagal === 'asal' ? { x: x0, y: r.yAwal, ke: r.y0 } : null;
@@ -136,31 +155,32 @@ async function main(r, aksi) {
     kata(hasilKata(r, o)); await jeda(meteor && r.jenis === 'lintas' ? 120 : meteor ? 780 : 620); G.judul = null; mati = G.nyawaRaja <= 0;
     if (dibalasKah(r) && !mati) {   // katana yang hanya mengenai tubuh: musuh menyambar balik di udara
       const n = balas(); if (G.fase !== 1) pasang(lawan().pose.balas); kata(`<b class="merah">${Sebut()} membalas!</b> Katana hanya aman bila mengenai titik lemah.`); G.fx.push({ s: 'cakar', f: [0, 1, 2, 3], d: 90, x: h.x, y: h.y + 0.6, arah: raja.arah, t0: G.t, skala: 1.3 }); await jeda(130);
-      dibalas = true; h.s = 'hempas'; h.f = 0; h.putih = G.t + 130; G.goyang = G.t + 220; G.nyawa -= n; G.REKAP.balas++; angkaDi(h.x, h.y + 1.9, String(n), '#ff7a68', 28); await jeda(900);
+      dibalas = true; h.s = 'hempas'; h.f = 0; h.putih = G.t + 130; G.goyang = G.t + 220; kurangi(n); G.REKAP.balas++; angkaDi(h.x, h.y + 1.9, String(n), '#ff7a68', 28); await jeda(900);
     }
-    const ganti = G.fase === 1 && G.nyawaRaja <= A.raja.ganti; if (inti || mati || ganti) { henti = true; const jatuhKe = r.hijau && !mati && !ganti ? o.ke : null; const [k0, k1] = lawan().pose.kena; pasang(k0); const [x1, y1] = [raja.x, raja.y], x2 = jatuhKe ?? Math.max(0.35 - A.arena, Math.min(A.arena - 0.35, x1 + r.d * 0.5));   // bila pendekar akan mendarat di daerah hijau, raja jatuh di tempat mendaratnya
+    const ganti = dekatGanti(); if (inti || mati || ganti) { henti = true; const jatuhKe = r.hijau && !mati && !ganti ? o.ke : null; const [k0, k1] = lawan().pose.kena; pasang(k0); const [x1, y1] = [raja.x, raja.y], x2 = jatuhKe ?? (G.fase === 'latihan' ? x1 : Math.max(0.35 - A.arena, Math.min(A.arena - 0.35, x1 + r.d * 0.5)));   // bila pendekar akan mendarat di daerah hijau, raja jatuh di tempat mendaratnya
       gerak(380, u => { raja.x = x1 + (x2 - x1) * u; raja.y = y1 * (1 - u * u); pasang(u < 0.5 ? k0 : k1); }); }
-    kata(hasilKata(r, o)); if (ganti && !mati) { G.nyawaRaja = Math.min(G.nyawaRaja, A.raja.ganti); G.naikFase = true; }
+    kata(hasilKata(r, o)); if (ganti && !mati) { G.nyawaRaja = angkaLawan(G.fase).ganti; G.naikFase = true; }
   } else if (r.jenis === 'tebas') {   // mendarat di dekat raja: tiap hitung cepat yang benar = satu tebasan
     const n = await qteTebas(o, aksi, true); if (n) { damage = 1; baru = catat(aksi, w); } mati = G.nyawaRaja <= 0; if (mati) henti = true;
-  } else if (BUNTU.includes(r.jenis)) { G.goyang = G.t + 150; G.fx.push({ s: 'debu', f: [8, 9, 10, 11], d: 90, x: r.x, y: Math.max(0, r.y - 0.4), t0: G.t }); kata(hasilKata(r, o)); }
+  } else if (BUNTU.includes(r.jenis)) { if (r.jenis === 'penghalang' && G.jebak) G.jebak.kena = G.t; G.goyang = G.t + 150; G.fx.push({ s: 'debu', f: [8, 9, 10, 11], d: 90, x: r.x, y: Math.max(0, r.y - 0.4), t0: G.t }); kata(hasilKata(r, o)); }
   const buntu = BUNTU.includes(r.jenis), selesai = r.jenis === 'tebas' ? J.kontak : Math.max(J.kontak, buntu ? J.kontak : r.lompat || !kenaRaja() ? J.sampai : meteor ? J.mulai + c.total : 0, henti ? 0 : J.raja + lama);
   if (r.jenis === 'charge' || r.jenis === 'lewat') kata(hasilKata(r, o));
   if (buntu && r.lompat) { const [x1, y1] = [h.x, h.y]; await gerak(360, u => { h.s = 'hempas'; h.f = u < 0.6 ? 1 : 2; h.x = x1 + (r.x0 - x1) * u; h.y = y1 * (1 - u) + 1.6 * u * (1 - u); }); }
   if (selesai > J.kontak) { if (buntu) { const f = r.lompat; await gerak(selesai - J.kontak, (_, d) => { if (!henti) { const z = letakRaja(o, J.kontak + d - J.raja); raja.x = z.x; raja.y = z.y; pasang(z.pose); } if (f) { h.s = 'hempas'; h.f = 4; } }); } else { const e = false; await jalan(J.kontak, selesai); if (e) G.fx.push({ s: 'bautBiru', f: [8, 9, 10, 11], d: 80, x: r.x, y: r.y, t0: G.t, skala: 1.4 }); } }
   if (meteor && G.vertex.tLedak !== null) { const sisa = G.vertex.tLedak + L / 2 / G.vertex.laju + 450 - G.t; if (sisa > 0) await jeda(sisa); G.bidik = null; }   // tunggu debris sampai di akar
-  G.peluru = null; G.sapuan = null; if (r.lompat) { h.x = buntu ? r.x0 : r.x2; h.y = 0; if (r.jenis !== 'tebas') { h.s = dibalas ? 'hempas' : 'lompat'; h.f = dibalas ? 4 : 6; } if (r.puncak[1] > A.puncakMaks && !buntu) { G.nyawa -= A.damageJatuh; angkaDi(h.x, 1.8, String(A.damageJatuh), '#ff9d8f'); G.goyang = G.t + 200; } }
+  G.peluru = null; G.sapuan = null; if (r.lompat) { h.x = buntu ? r.x0 : r.x2; h.y = 0; if (r.jenis !== 'tebas') { h.s = dibalas ? 'hempas' : 'lompat'; h.f = dibalas ? 4 : 6; } if (r.puncak[1] > A.puncakMaks && !buntu) { kurangi(A.damageJatuh); angkaDi(h.x, 1.8, String(A.damageJatuh), '#ff9d8f'); G.goyang = G.t + 200; } }
   if (r.hijau && kenaRaja() && !mati && !G.naikFase && G.nyawa > 0) { G.sapuan = null; await jeda(260); await qteTebas(o, aksi, false); mati = G.nyawaRaja <= 0; }
   if (r.jenis === 'charge') { G.simpan = Math.min(A.chargeMaks, G.simpan + A.charge); G.fx.push({ s: 'bautBiru', f: [4, 5, 4, 5], d: 90, x: h.x, y: 1, t0: G.t, skala: 1.3 }); }
   if (!damage && r.jenis !== 'charge') G.kosong++;
-  if (!mati && G.fase === 1 && G.nyawaRaja <= A.raja.ganti) { G.nyawaRaja = A.raja.ganti; G.naikFase = true; }
+  if (!mati && dekatGanti()) { G.nyawaRaja = angkaLawan(G.fase).ganti; G.naikFase = true; }
+  if (G.fase === 'latihan') { G.lihat = false; await jeda(500); return G.usaiSerang(r); }
   if (mati) return menang(); if (o.sapu && G.nyawa > 0) await sapuan(o, r, henti); else if (!henti) { G.lihat = true; await jeda(260); if (G.nyawa > 0) await balasan(o, w, dibalas, r.lompat && !buntu); } G.lihat = false; if (G.nyawa <= 0) return tumbang(); if (h.s !== 'diam') h.s = 'diam';
   if (baru && G.isi.size === 3) kata('<b class="kuning">Ketiga crystal menyala.</b> ULTIMATE siap dipakai kapan saja.');
-  await jeda(damage && !baru ? 900 : 1900); G.sisi = Math.sign(raja.x - h.x) || G.sisi; if (G.naikFase) await faseCakar(); await giliran();
+  await jeda(damage && !baru ? 900 : 1900); G.sisi = Math.sign(raja.x - h.x) || G.sisi; if (G.naikFase) await (G.fase === 'shaman' ? faseMurka() : faseCakar()); await giliran();
 }
 /* Mendarat di daerah hijau: tiap hitung cepat yang benar = satu tebasan. pertama = belum ada serangan yang kena, jadi tenaga Charge dan ULTIMATE dipakai di tebasan pertama. */
 async function qteTebas(o, aksi, pertama) {
-  const h = G.hero, raja = G.raja; let n = 0; h.y = 0; h.arah = Math.sign(raja.x - h.x) || h.arah; h.s = 'lompat'; h.f = 6; kata('<b class="hijau">Mendarat di daerah hijau.</b> Tebas!'); await jeda(350); const tinggi = o.gerak ? 1.2 : o.bayangan.y + 1.2;
+  const h = G.hero, raja = G.raja; let n = 0; h.y = 0; h.arah = Math.sign(raja.x - h.x) || h.arah; h.s = 'lompat'; h.f = 6; kata('<b class="hijau">Mendarat di daerah hijau.</b> Tebas!'); await jeda(350); const tinggi = (o.gerak ? 0 : o.bayangan.y) + (['latihan', 'archer', 'petarung'].includes(G.fase) ? 0.7 : 1.2);
   for (let i = 0; i < A.tebas.soal && G.nyawaRaja > 0; i++) {
     const ok = await hitung(`Tebas ${i + 1} dari ${A.tebas.soal}`, ['·', ':', '−'][(G.giliran + i) % 3]); mode('gerak'); if (!ok) continue; const kuat = !n++ && pertama, d = A.tebas.damage + (kuat ? tambahan(aksi) : 0);
     h.s = 'lompat'; h.f = 5; G.fx.push({ s: 'tebas', f: [0, 1, 2, 3], d: 70, x: raja.x - h.arah * 0.4, y: tinggi, arah: h.arah, t0: G.t, skala: aksi === 'ultimate' && kuat ? 2.2 : 1.3 }); G.nyawaRaja -= d; raja.putih = G.t + 120; G.goyang = G.t + 130; angkaDi(raja.x, tinggi + 1.6, String(d), '#ffffff', 28); await jeda(330); h.f = 6;
@@ -172,28 +192,32 @@ function catat(aksi, w) { let baru = false; G.simpan = 0; G.kosong = 0; if (aksi
 /* Panah penanda: lurus dari crossbow ke titik lemah di bayangan sebelum raja bergerak, menembus tubuh dan medan. */
 async function tembakPenanda(o) {
   const h = G.hero, raja = G.raja, k = penanda(o), [x1, y1] = o.inti, x0 = h.x, y0 = 1, putar = Math.atan2(-(y1 - y0), x1 - x0); let kena = false; h.s = 'panah'; h.f = 1; kata(`<b class="kuning">Penanda!</b> ${k ? `Panahnya menembus ${sebut()}.` : `${Sebut()} tidak berada di garisnya.`}`); await jeda(220); h.f = 2;
-  await gerak(90 + 55 * Math.hypot(x1 - x0, y1 - y0), u => { G.peluru = { s: 'bautBiru', x: x0 + (x1 - x0) * u, y: y0 + (y1 - y0) * u, putar, skala: 0.6 }; if (k && !kena && u >= k.u) { kena = true; G.nyawaRaja -= A.penanda; raja.putih = G.t + 110; angkaDi(raja.x, raja.y + 2.8, String(A.penanda), '#cfd8ff', 22); } });
+  await gerak(90 + 55 * Math.hypot(x1 - x0, y1 - y0), u => { G.peluru = { s: 'bautBiru', x: x0 + (x1 - x0) * u, y: y0 + (y1 - y0) * u, putar, skala: 0.6 }; if (k && !kena && u >= k.u) { kena = true; G.nyawaRaja -= A.penanda; raja.putih = G.t + 110; angkaDi(raja.x, raja.y + (LEVEL1.includes(G.fase) ? 1.8 : 2.8), String(A.penanda), '#cfd8ff', 22); } });
   G.peluru = null; G.fx.push({ s: 'bautBiru', f: [4, 5, 4, 5], d: 80, x: x1, y: y1, t0: G.t, skala: 0.8 }); await jeda(260);
 }
-const dibalasKah = r => r.jenis === 'badan' && G.senjata === 'katana', balas = () => Math.round((angkaLawan(G.fase).balas ?? A.balasKatana) * A.tingkat[G.tingkat].damageRaja);
+const dibalasKah = r => r.jenis === 'badan' && G.senjata === 'katana' && balas() > 0, balas = () => Math.round((angkaLawan(G.fase).balas ?? A.balasKatana) * A.tingkat[G.tingkat].damageRaja);
 function hasilKata(r, o) {
   const [ix, iy] = o.inti, di = x => tulis(Math.round(r.f(x) * 100) / 100), lewat = (ix - r.x0) * r.d > 0 && (r.akhir - ix) * r.d >= 0;
   if (r.jenis === 'inti') return `<b class="kuning">Titik lemah!</b> Serangan ${sebut()} terhenti.${r.kecil ? ` Damagenya kecil karena lintasanmu tidak melewati kristal di (${tulis(r.xk)}, ${A.senjata.staff.tinggi}).` : ''}`; if (r.jenis === 'charge') return `<b>Tenaga tersimpan.</b> Serangan berikutnya +${Math.min(A.chargeMaks, G.simpan + A.charge)}.`;
   if (r.jenis === 'tersangkut') return `<b class="merah">Menabrak ${sebut()}.</b> Charge perlu lompatan yang tidak menyentuhnya.`;
+  if (r.jenis === 'penghalang') { const J = o.jebakan; return `<b class="merah">Menabrak jebakan</b> di sekitar ${x_} = ${tulis(Math.round(r.x * 2) / 2)}. Lintasanmu di sana lebih tinggi dari batas ${tulis(r.lompat ? J.batas : J.bawah)}.`; }
   if (r.jenis === 'perisai') return `<b class="merah">Tertahan perisai</b> karena tingginya ${tulis(Math.round(r.y * 4) / 4)} di sana. Lintasannya perlu lewat di atas perisai.`;
   const pun = G.senjata === 'staff' ? r.kecil ? `Damage kecil: di ${x_} = ${tulis(r.xk)} tingginya ${tulis(Math.round(r.yk * 100) / 100)}, kristalnya di ${A.senjata.staff.tinggi}.` : `Titik puncakmu (${tulis(r.puncak[0])}, ${tulis(Math.round(r.puncak[1] * 100) / 100)}), titik lemahnya (${tulis(ix)}, ${tulis(iy)}).` : lewat ? `Di ${x_} = ${tulis(ix)} tingginya ${di(ix)}, titik lemahnya di ${tulis(iy)}.` : `Lintasanmu berakhir di ${x_} = ${tulis(r.x2)}, titik lemahnya di ${x_} = ${tulis(ix)}.`;
   return r.jenis === 'badan' || r.jenis === 'lintas' ? `<b class="hijau">${r.serempet ? `Menyerempet ${sebut()} saat ia bergerak.` : r.jenis === 'lintas' ? 'Kena tubuh, bukan dengan titik puncak.' : G.senjata === 'staff' ? 'Titik puncak kena tubuh!' : 'Kena tubuh.'}</b> ${pun}` : `<b class="merah">Tidak kena.</b> ${pun}`;
 }
 
 /* ---------- Balasan raja ---------- */
+const JATUH = { volley: 'bola', howl: 'bolaPutih', rain: 'panahArcher', step: 'panahArcher', orb: 'arwah', diving: 'arwah', storm: 'arwah' };
 async function efekSerang(o, i) {
-  const r = G.raja, Z = bahayaUntuk(o, G.senjata); if (o.id === 'volley' || o.id === 'howl') { for (const [p, q] of Z) G.fx.push({ s: o.id === 'howl' ? 'bolaPutih' : 'bola', f: [0, 1, 2, 3], d: 70, x: (p + q) / 2, y: 6.5, ke: (p + q) / 2, yk: 0.3, ms: 380, t0: G.t, putar: Math.PI / 2 }); await jeda(380); }
+  const r = G.raja, Z = bahayaUntuk(o, G.senjata); if (JATUH[o.id]) { const s = JATUH[o.id], panah = s === 'panahArcher'; if (lawan().hantam[o.id]) pasang(lawan().hantam[o.id][i]); for (const [p, q] of Z) for (let n = LEVEL1.includes(G.fase) ? Math.max(1, Math.round((q - p) / 1.3)) : 1, k = 0; k < n; k++) { const x = p + (q - p) * (k + 0.5) / n; G.fx.push({ s, f: panah ? [0] : [0, 1, 2, 3], d: 70, x, y: 6.5 + (k % 2) * 0.8, ke: x, yk: 0.3, ms: 380, t0: G.t, putar: panah ? -Math.PI / 2 : Math.PI / 2 }); } await jeda(380); }
   else { pasang(lawan().hantam[o.id][i]); if (o.id === 'lunge' || o.id === 'pounce') G.fx.push({ s: 'cakar', f: [0, 1, 2, 3], d: 80, x: r.x + r.arah * 1.4, y: 0.9, arah: r.arah, t0: G.t, skala: 1.3 }); await jeda(120); }
   G.goyang = G.t + 200; for (const [p, q] of Z) for (let x = Math.max(G.kam - 7, p) + 0.6; x < Math.min(G.kam + 7, q); x += 1.3) G.fx.push({ s: 'debu', f: [8, 9, 10, 11], d: 85, x, y: 0, t0: G.t });
 }
 /* Sapuan lantai: gelombang cakar (fase cakar) atau panah rendah (fase crossbow) yang menyusuri lantai. */
-const gelombang = (o, x) => ({ ...(o.id === 'crescent' || o.id === 'halfmoon' ? { s: 'cakar', f: [4, 5, 6, 7], y: 0.55, skala: 1.2 } : { s: 'baut', f: [0, 1, 2, 3], y: 0.4, skala: 1.2 }), x, arah: -o.s });
-function lukai(d) { const h = G.hero, n = Math.round(d * A.tingkat[G.tingkat].damageRaja); G.nyawa -= n; G.REKAP.kena = (G.REKAP.kena || 0) + 1; h.putih = G.t + 130; G.goyang = G.t + 200; angkaDi(h.x, 1.9, String(n), '#ff7a68', 28); }
+const GEL1 = { low: { s: 'panahArcher', f: [0, 0, 0, 0], y: 0.55, skala: 1.2 }, sweep: { s: 'gelombangTanah', f: [4, 5, 6, 7], y: 0, skala: 1 }, wave: { s: 'gelombangArwah', f: [4, 5, 6, 7], y: 0, skala: 1.15 } };
+const gelombang = (o, x) => ({ ...(GEL1[o.id] ? GEL1[o.id] : o.id === 'crescent' || o.id === 'halfmoon' ? { s: 'cakar', f: [4, 5, 6, 7], y: 0.55, skala: 1.2 } : { s: 'baut', f: [0, 1, 2, 3], y: 0.4, skala: 1.2 }), x, arah: -o.s });
+const kurangi = n => { G.nyawa = Math.max(angkaLawan(G.fase).minHp ?? -999, G.nyawa - n); };   // melawan archer pendekar tidak bisa tumbang
+function lukai(d) { const h = G.hero, n = Math.round(d * A.tingkat[G.tingkat].damageRaja); kurangi(n); G.REKAP.kena = (G.REKAP.kena || 0) + 1; h.putih = G.t + 130; G.goyang = G.t + 200; angkaDi(h.x, 1.9, String(n), '#ff7a68', 28); }
 /* Pendekar terlempar menjauhi raja, atau melewatinya bila di belakangnya tidak cukup ruang. */
 async function terpental(o) {
   const h = G.hero, x0 = h.x, y0 = h.y, x1 = tempatPental(x0, G.raja.x, o.s), lewat = (G.raja.x - x0) * (G.raja.x - x1) < 0, t = lewat ? 3.6 : 1.7; h.s = 'hempas'; h.arah = -Math.sign(x1 - x0) || h.arah;
@@ -230,11 +254,16 @@ async function faseCakar() {
 }
 /* Musuh berikutnya: pertarungan baru dengan HP pendekar penuh; crystal dan tenaga Charge tetap. */
 async function musuhBaru(f) {
-  const r = G.raja, h = G.hero, s = h.x > 0 ? -1 : 1; Object.assign(G, { fase: f, nyawaRaja: angkaLawan(f).nyawa, nyawa: A.pendekar.nyawa, urut: 0, kosong: 0, cek: null, o: null, naikFase: false, sisi: s, kurva: null, titik: [], judul: LAWAN[f].nama }); h.s = 'diam'; h.arah = s;
-  kata(`<b class="kuning">${LAWAN[f].nama} datang.</b> HP kamu kembali penuh.`); r.arah = -s; r.y = 0; await gerak(900, u => { pasang(lawan().pose.pindah); r.x = h.x + s * (10.5 - 5 * u); r.y = f === 1 ? 5 * u * (1 - u) : 0; }); pasang(lawan().pose.siaga); if (f === 1) G.goyang = G.t + 160; await jeda(900); G.judul = null; await giliran();
+  const r = G.raja, h = G.hero, T = tempatFase(f), pindah = G.tempat !== T; if (pindah) { await gerak(450, u => { G.gelap = u; }); Object.assign(h, { x: -2, y: 0, s: 'diam' }); G.tempat = T; }
+  const s = h.x > 0 ? -1 : 1, L1 = LEVEL1.includes(f); Object.assign(G, { fase: f, nyawaRaja: angkaLawan(f).nyawa, nyawa: A.pendekar.nyawa, urut: 0, kosong: 0, giliranLawan: 0, cek: null, o: null, naikFase: false, sisi: s, kurva: null, titik: [], jebak: null, judul: LAWAN[f].nama }); r.hilang = true; h.s = 'diam'; h.arah = s; if (!boleh().includes(G.senjata)) G.senjata = 'katana'; mode('gerak'); $('rumus').innerHTML = ''; $('sederhana').innerHTML = '';
+  if (pindah) await gerak(450, u => { G.gelap = 1 - u; }); G.gelap = 0;
+  kata(`<b class="kuning">${LAWAN[f].nama} datang.</b> HP kamu kembali penuh.`); r.arah = -s; r.y = 0; const g_ = LAWAN[f].gerak;
+  if (g_ === 'asap') { r.x = h.x + s * 5.5; pasang(lawan().pose.siaga); await asap(false); } else { r.hilang = false; await gerak(900, u => { pasang(lawan().pose.pindah); r.x = h.x + s * (10.5 - 5 * u); r.y = g_ === 'loncat' ? 0.45 * Math.abs(Math.sin(Math.PI * u * 3)) : f === 1 ? 5 * u * (1 - u) : 0; }); } r.y = 0; pasang(lawan().pose.siaga); if (f === 1) G.goyang = G.t + 160; await jeda(900); G.judul = null; await giliran();
 }
 async function menang() { const r = G.raja; mode('gerak'); G.lihat = false; G.peluru = null; G.vertex = null;
-  if (lawan().pose.kalah) { const L = lawan(), y1 = r.y; kata(`<b class="hijau">${L.akhir}</b>`); G.hero.s = 'diam'; G.hero.y = 0; await gerak(300, u => { r.y = y1 * (1 - u); }); for (const p of L.pose.kalah) { pasang(p); await jeda(650); } await jeda(500); return musuhBaru(G.fase === 'serigala' ? 'penjaga' : 1); }
+  if (lawan().pose.kalah) { const L = lawan(), y1 = r.y; pasangJebakan(null); kata(`<b class="hijau">${L.akhir}</b>`); G.hero.s = 'diam'; G.hero.y = 0; await gerak(300, u => { r.y = y1 * (1 - u); }); r.y = 0; for (const p of L.pose.kalah) { pasang(p); await jeda(650); } await jeda(500); const f = BERIKUT[G.fase]; if (!f) return usai(true);
+    if (G.fase === 'archer') await dialog('Bagus. Sekarang masuklah ke hutan goblin. Suaraku menemanimu lewat Origin Stone.', { potret: 3, tombol: ['Masuk ke hutan'] });
+    if (G.fase === 'petarung') await dialog('Goblin itu berlari memanggil dukunnya. Pemimpin mereka memakai sihir, jadi tetap tenang dan hitung.', { potret: 4, tombol: ['Hadapi'] }); return musuhBaru(f); }
   kata('Raja tumbang. Kutukan crystal terlepas darinya.'); r.y = 0; for (let i = 0; i < 4; i++) { pasang('tumbang-' + i); await jeda(480); } G.hero.s = 'diam'; G.hero.y = 0; await jeda(500); usai(true); }
 
 /* ---------- Hitung cepat: bilangan negatif, satu operasi ---------- */
@@ -242,8 +271,8 @@ const acak = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), par = v => v
 function hitung(judul, op) {
   let x, y, j; const beda = () => { do { x = acak(-9, 9); y = acak(-9, 9); } while (Math.abs(x) < 2 || Math.abs(y) < 2 || x > 0 && y > 0 || Math.abs(x) === Math.abs(y)); }; beda(); if (op === '·') j = x * y; else if (op === ':') { j = x; x = j * y; } else j = op === '+' ? x + y : x - y;
   const P = [j]; for (const c of op === '·' || op === ':' ? [-j, j + 1, -j - 1, j - 2] : [-j, op === '+' ? x - y : x + y, op === '+' ? y - x : -x - y, j + 2, j - 2, j + 3]) if (P.length < 4 && !P.includes(c)) P.push(c); P.sort((a, b) => a - b);
-  G.mode = 'hitung'; $('duel').dataset.mode = 'hitung'; tampilAksi(); kata(judul); $('rumus').className = ''; $('rumus').innerHTML = `<span class="soal">${T_(x)} ${op} ${par(y)} = ?</span>`; $('sederhana').innerHTML = '<div class="jam"><i id="jam"></i></div>'; $('tombol').className = 'hitung'; $('tombol').innerHTML = P.map((v, i) => `<button type="button" data-j="${i}">${T_(v)}</button>`).join('');
-  return new Promise(res => { const t0 = G.t, batas = A.waktuHitung * 1000 * A.tingkat[G.tingkat].waktu; const jawab = async i => { if (G.mode !== 'hitung') return; jam = null; G.mode = 'gerak'; const ok = P[i] === j; G.REKAP.hitung[0] += ok ? 1 : 0; G.REKAP.hitung[1]++; [...$('tombol').children].forEach((b, k) => { b.disabled = true; if (P[k] === j) b.classList.add('ya'); else if (k === i) b.classList.add('bukan'); }); if (!ok) kata(`${i < 0 ? 'Waktu habis. ' : ''}${T_(x)} ${op} ${par(y)} = ${T_(j)}.`); await jeda(ok ? 350 : 1500); res(ok); }; G.jawab = jawab; jam = () => { const u = (G.t - t0) / batas, e = $('jam'); if (e) e.style.width = Math.max(0, 1 - u) * 100 + '%'; if (u >= 1) jawab(-1); }; });
+  G.mode = 'hitung'; $('duel').dataset.mode = 'hitung'; tampilAksi(); kata(judul); $('rumus').className = ''; $('rumus').innerHTML = `<span class="soal">${T_(x)} ${op} ${par(y)} = ?</span>`; $('sederhana').innerHTML = G.fase === 'latihan' ? 'Tanpa batas waktu selama latihan.' : '<div class="jam"><i id="jam"></i></div>'; $('tombol').className = 'hitung'; $('tombol').innerHTML = P.map((v, i) => `<button type="button" data-j="${i}">${T_(v)}</button>`).join('');
+  return new Promise(res => { const t0 = G.t, batas = G.fase === 'latihan' ? Infinity : A.waktuHitung * 1000 * A.tingkat[G.tingkat].waktu; const jawab = async i => { if (G.mode !== 'hitung') return; jam = null; G.mode = 'gerak'; const ok = P[i] === j; G.REKAP.hitung[0] += ok ? 1 : 0; G.REKAP.hitung[1]++; [...$('tombol').children].forEach((b, k) => { b.disabled = true; if (P[k] === j) b.classList.add('ya'); else if (k === i) b.classList.add('bukan'); }); if (!ok) kata(`${i < 0 ? 'Waktu habis. ' : ''}${T_(x)} ${op} ${par(y)} = ${T_(j)}.`); await jeda(ok ? 350 : 1500); res(ok); }; G.jawab = jawab; jam = () => { const u = (G.t - t0) / batas, e = $('jam'); if (e) e.style.width = Math.max(0, 1 - u) * 100 + '%'; if (u >= 1) jawab(-1); }; });
 }
 
 /* ---------- Mulai, usai ---------- */
@@ -251,17 +280,17 @@ function pilihTingkat() { $('tingkat').innerHTML = Object.entries(A.tingkat).map
 $('tingkat').onclick = e => { const b = e.target.closest('button'); if (b) { G.tingkat = b.dataset.l; pilihTingkat(); $('ketTingkat').textContent = KETT[b.dataset.l]; } };
 const KETT = { mudah: 'Lintasan tergambar saat nilainya diisi.', normal: 'Hanya akar atau titik puncak yang ditandai saat diisi.', sulit: 'Tanpa tanda bantuan, kotak tubuh disembunyikan.' };
 { const p = document.createElement('p'); p.id = 'ketTingkat'; p.textContent = KETT.normal; $('tingkat').after(p); }
-const AWAL = { serigala: 'Dire Wolf', penjaga: 'Moon Guard', 1: 'Werewolf King', 2: 'Fase cakar' };
-function pilihAwal() { $('awal').innerHTML = Object.entries(AWAL).sort((a, b) => ['serigala', 'penjaga', '1', '2'].indexOf(a[0]) - ['serigala', 'penjaga', '1', '2'].indexOf(b[0])).map(([k, t]) => `<button type="button" data-m="${k}" aria-pressed="${k === String(G.awal)}">${t}</button>`).join(''); }
-$('awal').onclick = e => { const b = e.target.closest('button'); if (b) { G.awal = +b.dataset.m || b.dataset.m; pilihAwal(); } };
+const AWAL = { 'Level 1': [['latihan', 'Latihan Nenek'], ['archer', 'Goblin Archer'], ['petarung', 'Goblin Petarung'], ['shaman', 'Goblin Shaman'], ['murka', 'Fase terbang']], 'Level 2': [['serigala', 'Dire Wolf'], ['penjaga', 'Moon Guard'], ['1', 'Werewolf King'], ['2', 'Fase cakar']] };
+function pilihAwal() { $('awal').innerHTML = Object.entries(AWAL).map(([l, m]) => `<div class="baris"><b>${l}</b>${m.map(([k, t]) => `<button type="button" data-m="${k}" aria-pressed="${k === String(G.awal)}">${t}</button>`).join('')}</div>`).join(''); }
+$('awal').onclick = e => { const b = e.target.closest('button'); if (b) { G.awal = +b.dataset.m || b.dataset.m; pilihAwal(); $('mulai').textContent = 'Mulai'; } };
 function mulai(fase = G.awal, s = null) {
-  gerakan = []; jam = null; Object.assign(G, { nyawa: A.pendekar.nyawa, nyawaRaja: fase === 2 ? A.raja.ganti : angkaLawan(fase).nyawa, fase, giliran: 0, urut: 0, sisi: 1, kosong: 0, simpan: 0, isi: new Set(), senjata: 'katana', naikFase: false, merah: fase === 2 ? 1 : 0, REKAP: rekapBaru(), fx: [], angka: [], judul: null, o: null, cek: null, diperingatkan: false }); 
-  Object.assign(G.hero, { x: -2, y: 0, arah: 1, s: 'diam' }); Object.assign(G.raja, { x: 3, y: 0, arah: -1 }); pasang(lawan().pose.siaga); if (s) { Object.assign(G, s.g, { isi: new Set(s.isi) }); G.hero.x = s.x; } giliran();
+  gerakan = []; jam = null; if (fase === 'latihan') return mulaiLatihan(); Object.assign(G, { tempat: tempatFase(fase), gridA: 1, tangan: false, sasaran: null, rak: null, jebak: null, asap: null, gelap: 0, khusus: null, kirim: null, giliranLawan: 0, nyawa: A.pendekar.nyawa, nyawaRaja: fase === 2 || fase === 'murka' ? angkaLawan(fase).ganti : angkaLawan(fase).nyawa, fase, giliran: 0, urut: 0, sisi: 1, kosong: 0, simpan: 0, isi: new Set(), senjata: 'katana', naikFase: false, merah: fase === 2 ? 1 : 0, REKAP: rekapBaru(), fx: [], angka: [], judul: null, o: null, cek: null, diperingatkan: false }); 
+  Object.assign(G.hero, { x: -2, y: 0, arah: 1, s: 'diam' }); Object.assign(G.raja, { x: 3, y: 0, arah: -1, hilang: false }); pasang(lawan().pose.siaga); if (s) { Object.assign(G, s.g, { isi: new Set(s.isi) }); G.hero.x = s.x; } giliran();
 }
 function usai(menangKah, galat) {
-  G.mode = 'usai'; $('duel').dataset.mode = 'usai'; const R = G.REKAP, w = Object.entries(R.senjata).map(([k, n]) => `${A.senjata[k].nama} ${n} kali`).join(', '); $('layar').querySelector('h1').textContent = menangKah ? 'Raja dibebaskan' : 'Pertarungan terhenti'; if (!galat) $('layarTeks').innerHTML = `${R.giliran} giliran: ${R.inti} kena titik lemah, ${R.badan} kena tubuh, ${R.tebas} kali menebas dari dekat. ${w}. ${R.balas ? `Dibalas ${R.balas} kali. ` : ''}${R.tumbang ? `Tumbang ${R.tumbang} kali. ` : ''}Hitung cepat benar ${R.hitung[0]} dari ${R.hitung[1]}.`; $('mulai').textContent = 'Main lagi'; $('mulai2').hidden = true; kata('');
+  G.mode = 'usai'; $('duel').dataset.mode = 'usai'; const L1 = G.fase === 'murka'; const R = G.REKAP, w = Object.entries(R.senjata).map(([k, n]) => `${A.senjata[k].nama} ${n} kali`).join(', '); $('layar').querySelector('h1').textContent = !menangKah ? 'Pertarungan terhenti' : L1 ? 'Level 1 selesai' : 'Raja dibebaskan'; if (!galat) $('layarTeks').innerHTML = `${R.giliran} giliran: ${R.inti} kena titik lemah, ${R.badan} kena tubuh, ${R.tebas} kali menebas dari dekat. ${w}. ${R.balas ? `Dibalas ${R.balas} kali. ` : ''}${R.tumbang ? `Tumbang ${R.tumbang} kali. ` : ''}Hitung cepat benar ${R.hitung[0]} dari ${R.hitung[1]}.`; if (L1 && menangKah) { G.awal = 'serigala'; pilihAwal(); } $('mulai').textContent = L1 && menangKah ? 'Lanjut ke Level 2' : 'Main lagi'; $('mulai2').hidden = true; kata('');
 }
-$('mulai').onclick = () => G.mode === 'tumbang' ? pulih() : mulai(); $('mulai2').onclick = () => mulai(); $('mulai2').hidden = true; pilihTingkat(); pilihAwal(); papan(); G.E = isianKosong(); G.buka = [...kunci()]; G.mode = 'buka'; G.fase = 'serigala'; G.nyawaRaja = A.serigala.nyawa; G.o = situasi('pounce', -2, 1); tampilRumus(); tampilAksi(); pasang('wolf-siaga'); $('tombol').querySelectorAll('button').forEach(b => { b.disabled = true; });
-window.claude?.hot?.snapshot(() => ({ main: !!G.REKAP && G.mode !== 'usai' && G.mode !== 'tumbang', tingkat: G.tingkat, x: Math.round(G.hero.x), isi: [...G.isi], g: Object.fromEntries(['nyawa', 'nyawaRaja', 'fase', 'giliran', 'urut', 'sisi', 'kosong', 'simpan', 'senjata', 'REKAP', 'merah', 'cek', 'diperingatkan'].map(k => [k, G[k]])) }));
+$('mulai').onclick = () => G.mode === 'tumbang' ? pulih() : mulai(); $('mulai2').onclick = () => mulai(); $('mulai2').hidden = true; pilihTingkat(); pilihAwal(); papan(); G.E = isianKosong(); G.buka = [...kunci()]; G.mode = 'buka'; G.fase = 'latihan'; G.tempat = 'halaman'; G.o = situasi('boneka', -2, 1); tampilRumus(); tampilAksi(); pasang('boneka'); $('tombol').querySelectorAll('button').forEach(b => { b.disabled = true; });
+window.claude?.hot?.snapshot(() => ({ main: !!G.REKAP && G.mode !== 'usai' && G.mode !== 'tumbang', tingkat: G.tingkat, x: Math.round(G.hero.x), isi: [...G.isi], g: Object.fromEntries(['nyawa', 'nyawaRaja', 'fase', 'giliran', 'urut', 'sisi', 'kosong', 'simpan', 'senjata', 'REKAP', 'merah', 'cek', 'diperingatkan', 'giliranLawan', 'tempat'].map(k => [k, G[k]])) }));
 const buka = d => siap.then(() => { ukur(); requestAnimationFrame(putaran); if (d?.tingkat) { G.tingkat = d.tingkat; pilihTingkat(); } if (d?.main) mulai(d.g.fase, d); });
 if (window.claude?.hot?.ready) window.claude.hot.ready(buka); else buka(window.claude?.hot?.data);

@@ -58,6 +58,19 @@ ULTIMATE menambah 40.
 - Setiap pose punya hitbox sendiri. **[j]**
 - Kotak hitbox hanya tampil di versi uji coba. Bayangan musuh dan tanda titik lemah tetap terlihat di semua versi. **[j]**
 
+### Level 1
+
+Terpasang 28 Des, angka dan serangannya [usulan] kecuali latihan Nenek dan urutan lawannya, yang mengikuti Level 1 game sebelumnya.
+
+| Lawan | HP | Serangan |
+|---|---|---|
+| Latihan Nenek Parabela (boneka jerami) | tidak ada | Membaca lantai angka; mengisi x₁ dan x₂; menghitung a dari satu titik; satu serangan utuh |
+| Goblin Archer | 100 | Arrow Rain, Back Step, Low Shot |
+| Goblin Petarung | 120 | Ambush Leap, Charge Sweep, Cleaver Rush |
+| Goblin Shaman | 200 | Soul Wave, Spirit Orb, Grave Leap; mulai HP 100 ia terbang: Diving Orb, Soul Storm, Spirit Swoop |
+
+Low Shot, Charge Sweep, dan Soul Wave harus dilompati. Di hutan, jebakan gantung membatasi tinggi lompatan pada beberapa serangan. Tombol Tanya Nenek memberi langkah berikutnya tanpa menyebut jawabannya.
+
 ## Arena
 
 - Datar, tanpa penghalang tambahan kecuali sesuai tema. **[j]**
@@ -77,4 +90,4 @@ ULTIMATE menambah 40.
 
 ## Belum dirancang
 
-Level 1, 3, dan 4 dengan aturan ini, urutan mendapat senjata, cerita, lobby, dan suara. Bahan dari game sebelumnya bisa dipakai lagi bila j menginginkannya.
+Level 3 dan 4 dengan aturan ini, urutan mendapat senjata, cerita, lobby, dan suara. Bahan dari game sebelumnya bisa dipakai lagi bila j menginginkannya.

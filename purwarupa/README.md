@@ -1,4 +1,4 @@
-# Purwarupa duel bebas Level 2
+# Purwarupa Lengkara: Level 1 dan 2
 
 Buka `halaman/index.html` di peramban. Di bawah permainannya ada penjelasan aturan dan hitbox tiap pose.
 
@@ -6,6 +6,9 @@ Buka `halaman/index.html` di peramban. Di bawah permainannya ada penjelasan atur
 |---|---|
 | `aturan.js` | Semua angka, serangan musuh, dan penilaian lintasan |
 | `hitbox-raja.js` | Hitbox tiap pose Dire Wolf, Moon Guard, dan Werewolf King |
+| `hitbox-level1.js` | Hitbox boneka jerami dan goblin Level 1 |
+| `latihan.js` | Latihan Nenek Parabela dan tombol Tanya Nenek |
+| `arena-level1.js` | Halaman Nenek, hutan goblin, dan jebakan gantung |
 | `duel.js` | Jalannya pertarungan dan isian persamaan |
 | `gambar.js`, `proyektil-vertex.js` | Gambar arena, tokoh, dan efek staff |
 | `penjelasan.js` | Tabel di bawah permainan, dibaca dari `aturan.js` |
@@ -15,10 +18,11 @@ Buka `halaman/index.html` di peramban. Di bawah permainannya ada penjelasan atur
 Perlu Node. Skrip yang membuka peramban juga perlu Playwright.
 
 ```
-node skrip/uji.js                       # semua persamaan di semua situasi, sekitar 40 detik
+node skrip/uji.js rain step low         # semua persamaan untuk serangan yang disebut; tanpa nama = semuanya, beberapa menit
 node skrip/uji-orb.js                   # staff yang tidak melewati kristal
-node skrip/seimbang.js '{}' 1500 raja   # simulasi siswa; juga serigala atau penjaga
-node skrip/bot.js /tmp/hasil/           # memainkan halaman di 3 ukuran layar
+node skrip/seimbang.js '{}' 1500 raja   # simulasi siswa; juga archer, petarung, shaman, serigala, penjaga
+node skrip/bot.js /tmp/hasil/ archer    # memainkan halaman di 3 ukuran layar, mulai dari lawan ini
+node skrip/uji-latihan.js 360 670 salah B   # memainkan latihan Nenek; foto ke /tmp/w/
 ```
 
-`seimbang.js` menyimpan hitungan di `/tmp/seimbang-hasil.json`. Hapus berkas itu setelah mengubah serangan atau situasi. Skrip `medan*`, `skema*`, `arena-lama*`, dan `gambar-*` membuat gambar di `arsip/`; beberapa di antaranya membaca gambar dari repo `permainan`.
+`seimbang.js` menyimpan hitungan di `/tmp/seimbang-<lawan>.json`. Hapus berkas itu setelah mengubah serangan atau situasi. Skrip `medan*`, `skema*`, `arena-lama*`, dan `gambar-*` membuat gambar di `arsip/`; beberapa di antaranya membaca gambar dari repo `permainan`.
