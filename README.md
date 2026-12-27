@@ -21,7 +21,9 @@ Tahap sekarang: **desain dan satu purwarupa** (Level 2: Dire Wolf, Moon Guard, W
 
 ## Memainkan purwarupa
 
-Buka `index.html` di peramban; halaman itu langsung menuju `purwarupa/halaman/`. Tidak ada yang perlu dipasang.
+Langsung di peramban: **https://rend19.github.io/lengkara/**
+
+Dari salinan lokal: buka `index.html` di peramban; halaman itu langsung menuju `purwarupa/halaman/`. Tidak ada yang perlu dipasang.
 
 ## Aturan kerja
 
