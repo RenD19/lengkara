@@ -1,0 +1,210 @@
+# Log evaluasi belajar
+
+Prediksi dan hasil tiap perubahan rancangan, disalin apa adanya dari catatan kerja sampai 2026-12-27. "Hasil" berasal dari simulasi komputer, bukan dari siswa. Bagian yang lebih bawah di dalam satu catatan bisa sudah mengganti angka di atasnya; angka yang berlaku ada di `purwarupa/halaman/aturan.js`.
+
+# Catatan evaluasi belajar: pertarungan bebas Werewolf King (purwarupa, 2026-12-26)
+
+Belum dimasukkan ke docs/evaluasi-belajar.md karena repo tidak disentuh. Pindahkan ke log bila rancangan ini masuk game.
+
+| Dimensi | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Ide kunci | Menguat; a ikut teruji lewat titik lemah | Titik lemah hanya kena 0–8% dari semua persamaan wajar per serangan, jadi a harus dihitung | ⏳ siswa |
+| Beban kognitif | Naik; giliran awal cukup satu nilai | Giliran 1 hanya a, giliran 2 hanya x₂, bantuan kembali setelah 2 kali meleset | ⏳ siswa |
+| Risiko tebakan | Tebakan asal sering kena | 22% kena, butuh 61 giliran dan 9 kali tumbang | ✅ |
+| Satu persamaan selalu menang | Mungkin | Terbukti ada: katana a = −1/3 dengan jarak akar 6 selalu kena. Ditahan dengan aturan raja mengingat 3 bentuk (14 giliran, bukan 8) | ⚠️ |
+| Perangkat | Tombol angka besar | Muat di 360×670 tanpa gulir; belum di vivo Y21 dan Smartboard asli | ⏳ |
+
+## Perubahan 2026-12-27: katana dibalas bila hanya mengenai tubuh
+
+Permintaan j: "Biar saja damagenya tetap tapi terkena damage ketika tidak mengenai titik lemah". Potongan damage untuk bentuk berulang dihapus. Balasan 18 damage (`balasKatana` di aturan.js).
+
+| Hal | Hasil (simulasi 200 pertarungan per gaya) | Status |
+|---|---|---|
+| Titik lemah jadi sasaran utama katana | Sering kena titik lemah: 8 giliran, hampir tanpa tumbang | ⏳ siswa |
+| Siswa sedang tidak terjebak | 13 giliran, 0,36 kali tumbang | ✅ simulasi |
+| Satu lintasan terus-menerus | Versi pertama: a = −3/4 dengan jarak akar 4,5 kena titik lemah di 82 dari 102 situasi. Letak titik lemah diubah: kini rata-rata 44% per serangan. Masih menang 9 giliran, tetapi tumbang 1 kali | ⚠️ |
+| Tebakan asal | 64 giliran, 11 kali tumbang | ✅ |
+
+## Perubahan 2026-12-27 (2): balasan 30 dan cek poin
+
+Permintaan j: naikkan balasan; cek poin berdasarkan HP boss; HP pemain kembali ke sisa saat masuk. Cek poin di HP raja 210, 140 (awal fase cakar), 70. j menegaskan: HP cek poin yang sedikit adalah risiko yang memang harus dihindari siswa, jadi tidak ada lantai HP.
+
+| Prediksi (briefing) | Hasil (simulasi 200 pertarungan per gaya) | Status |
+|---|---|---|
+| Siswa kuat hampir tidak terpengaruh | 8 giliran, 0,15 kali tumbang | ✅ simulasi |
+| Mengulang satu lintasan kehilangan kemajuan | Tidak pernah menang dalam 120 giliran (sebelumnya 9 giliran) | ✅ simulasi |
+| Siswa lemah bisa terjebak di cek poin | Siswa sedang: 17 giliran, 2,2 kali tumbang, 20% tumbang 3 kali atau lebih di cek poin sama, semuanya tetap menang. Tebakan asal: tidak selesai | ✅ terbukti, disengaja j |
+| Titik lemah jadi sasaran utama, a dihitung | Belum terukur | ⏳ siswa |
+
+## Cek keseimbangan tiga senjata, 2026-12-27 (usulan j, belum dipasang)
+
+Aturan j: katana = lompat ke titik lemah, atau mendarat dekat tempat raja mendarat lalu QTE tebas. Crossbow = panah penanda lurus ke titik sasaran sebelum raja melompat (damage kecil, menembus), lalu tembakan kristal. Staff = Charge, bonus bila titik puncak mengenai raja. QTE crossbow dan staff hanya untuk menghindar.
+Tafsir hitungan: "dekat" = paling jauh 2 kotak tanpa menyentuh tubuh; 3 soal tebas; titik sasaran penanda = titik lemah di bayangan; balasan 30 tetap. Skrip: skrip/seimbang.js, 1000 pertarungan per baris. Giliran sampai menang (tumbang), hanya satu senjata dipakai:
+
+| Aturan | Siswa | Katana | Crossbow | Staff | Pilihan bila bebas (k/x/s %) |
+|---|---|---|---|---|---|
+| Halaman sekarang | sedang | 12,7 (0,87) | 10,1 (0) | 11,6 (0,03) | 14/74/11 |
+| | lemah | 40,4 (7,5) | 14,8 (0,9) | 20,2 (2,4) | 14/54/32 |
+| Ide j, angka awal (tebas 8, penanda 6) | sedang | 13,2 (0,85) | 11,0 (0) | 14,1 (0,02) | 7/79/13 |
+| | lemah | 39,9 (6,6) | 15,5 (1,1) | 21,1 (2,7) | 10/60/31 |
+| Ide j + saran | kuat | 8,9 (0) | 10,3 (0) | 9,7 (0) | 60/15/25 |
+| | sedang | 11,8 (0,03) | 11,6 (0) | 11,5 (0,03) | 33/49/18 |
+| | lemah | 18,5 (0,56) | 15,8 (1,2) | 16,8 (1,4) | 34/41/25 |
+
+Saran: katana titik lemah 38, tebas 3 x 12, QTE tebas menahan serangan raja (tanpa ini siswa lemah tetap 31 giliran, 8,5 tumbang); crossbow penanda 6, tubuh 14, titik lemah 30; staff lewat tubuh 12, puncak 28, titik lemah 44, Charge +20.
+Temuan: garis penanda hanya melewati raja di 3 dari 6 serangan (Hunter's Mark, Crimson Volley, Crescent Claw). Mendarat dekat raja: di Moonlit Leap dan Savage Lunge semua nilai a boleh, jadi hanya x2 yang teruji; siswa sedang memilih tebas di 65% giliran.
+
+## Dipasang 2026-12-27: daerah mendarat kecil untuk katana + peran baru tiga senjata
+
+Permintaan j: "Buat daerah tempat mendarat raja lebih kecil untuk serangan melee. Pendekar harus mendarat di luar daerah itu jika tidak ingin terkena damage." Menggantikan saran "tebas menahan serangan raja". Angka: katana 38, tebas 3 x 12, daerah 1,25 kotak, jangkauan tebas 2,25 kotak, tertimpa 20, balasan 30; crossbow 6 + 14/30; staff 12/28/44.
+
+| Prediksi (briefing) | Hasil (simulasi 1000 pertarungan) | Status |
+|---|---|---|
+| Ada tempat aman untuk menebas | 128 dari 132 situasi (dulu 3 dari 6 serangan sering tidak aman); semua tempat tebas yang bisa dicapai aman | ✅ |
+| Siswa lemah lebih jarang tumbang dengan katana | 6,6 menjadi 2,2 kali; 40 menjadi 23 giliran. Crossbow 15, staff 17: katana masih sedikit tertinggal | ⚠️ |
+| Siswa sedang dan kuat setara | Sedang 12,2 / 11,6 / 11,5; kuat 8,8 / 10,3 / 9,7 | ✅ simulasi |
+| Tebas melewatkan latihan nilai a | Terbukti: Moonlit Leap dan Savage Lunge menerima semua nilai a, misalnya lompatan 1 kotak; empat serangan lain 58-68% | ⚠️ |
+
+Tebas 13 dengan titik lemah 36 lebih setara untuk siswa lemah, tetapi siswa kuat lalu menebas di 83% giliran dan meninggalkan titik lemah, jadi tidak dipakai.
+
+## Gambar medan per senjata, 2026-12-27 (rancangan, belum dipasang)
+
+Satu situasi yang sama (Gem Crusher, kaki di −2, titik lemah (2, 4)); hanya medannya yang berubah. Angka = banyak persamaan yang berhasil (16 nilai a, x2 bulat). Katana dihitung titik lemah + tebas, crossbow titik lemah + tubuh, staff titik puncak.
+
+| Medan | Katana | Crossbow | Staff |
+|---|---|---|---|
+| Tanah datar | 23 | 56 | 22 |
+| Dinding menggantung + batu kecil | 10 | 18 | 5 |
+| Tembok di depan kaki + jurang | 4 | 56 | 10 |
+| Pilar di depan crystal + jurang | 4 | 12 | 14 |
+
+Siswa sedang (nilai harapan per giliran: damage dikurangi 1,2 x HP hilang) memberi urutan unggul yang sama. Skrip: medan.js, gambar-medan.js.
+
+## Skema medan Level 1 sampai 4 untuk tingkat Sulit (2026-12-27)
+
+Permintaan j: di tingkat Sulit ketiga senjata bisa dipakai di level mana pun; hasil kajian dalam gambar. Hanya rancangan, game tidak diubah. Gambar: `medan-level/`, skrip: `skrip/skema-level.js`, `skrip/gambar-skema.js`.
+
+Satu benda cukup, letaknya yang menentukan: rendah tepat di depan crystal + musuh di tanah = katana; di antara kaki dan crystal = crossbow; tinggi di depan crystal + musuh di udara = staff. Jurang dan dinding menggantung tidak diperlukan (dinding menggantung hanya memberi katana selisih kecil bila tidak menimpa tubuh musuh).
+
+Batas: musuh diam di satu titik kontak per gambar; yang menabrak hanya titik lintasan, bukan kepala pendekar (jebakan Level 1 sekarang menghitung kepala). Staff hampir tidak punya sasaran bila musuh di tanah (1 sampai 7 persamaan di tanah datar), jadi di sana ia lebih cocok untuk Charge. Prediksi yang perlu diuji pada siswa: siswa mengganti senjata setelah melihat letak benda, bukan setelah gagal.
+
+## Medan tetap Level 1 sampai 4 (2026-12-27)
+
+Arah j: posisi pendekar tidak diatur; pemain mencari tempat optimal dengan lompatan katana; tiap level punya tempat optimal untuk paling tidak 2 dari 3 senjata. Hanya gambar. Skrip: `skrip/medan-tetap.js`, `skrip/uji-tetap.js`, `skrip/gambar-tetap.js`; gambar: `medan-tetap/`.
+
+- Diuji: semua tempat berdiri x semua serangan. Level 2 memakai 6 serangan raja di purwarupa; Level 1, 3, 4 memakai titik kontak ANDAIAN. Benda hanya mengurangi pilihan, jadi tanah kosong selalu bagus untuk crossbow; susunan dipilih supaya tempat crossbow yang bagus sedikit.
+- Semua medan punya tempat unggul katana dan crossbow. Staff: Level 2 (−1 dan 2) dan pulau Level 4 (−4). Tidak ada situasi buntu. Tempat unggul terbaik dicapai paling banyak 2 lompatan.
+- Menetap dengan crossbow sama cepat (9,5 sampai 10,5 giliran; berpindah 9,8 sampai 10,6) dan lebih aman (luka 12 sampai 19; berpindah 24 sampai 30). Bila pendekar terdorong 2 kotak setelah 2 giliran di tempat yang sama: menetap 10,0 sampai 11,3 giliran dan luka 28 sampai 33; berpindah 9,9 sampai 10,9 dan 26 sampai 31. Jadi medan saja belum menghilangkan monoton; dorongan perlu.
+- Belum diuji: siswa, tingkat Sulit yang sebenarnya (simulasi memakai siswa sedang dan damage Normal), pulau yang bergerak.
+
+## Boss mengincar pendekar, terpental, sapuan lantai, arena datar (2026-12-27, TERPASANG di halaman Level 2)
+
+Permintaan j: boss selalu mengincar pemain dan bisa membuatnya terpental; tanpa penghalang tambahan, arena seperti versi lama; beberapa serangan harus dilompati; crossbow dan staff tetap bisa menembak saat itu tetapi harus terkena damage.
+
+Aturan (angka = usulan Claude): terpental 3 kotak menjauhi raja, di tepi arena jatuh 2 kotak di belakang raja. Sapuan = Hunter's Mark (12) dan Crescent Claw (14), lolos dengan lompatan katana atau Charge setinggi 1 kotak; penembak kena walau mengenai titik lemah. Serangan lain 16 dan 18, sekali kena saja (dulu 2 x 12 dan 2 x 14). Semua angka di aturan.js.
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Diam dengan crossbow tidak lagi paling aman | Luka per giliran siswa sedang 4,9, berganti senjata 2,9; lama bertarung sama (11,8 dan 10,9 giliran) | ✅ simulasi 1500 pertarungan |
+| Tempat berdiri sering berubah | Crossbow saja masih tidak berpindah di 55% giliran (sedang), dulu 71%; terpental 36% | ⚠️ sebagian |
+| Siswa lemah berisiko bila hanya crossbow | Tumbang 5,7 kali; berganti senjata 0,5; katana saja 1,4; staff saja sekitar 4 | ⚠️ risiko nyata |
+| Halaman berjalan | 150 situasi: 0 kontak tidak selaras; dimainkan otomatis di 1366x700, 360x670, 820x1080, 0 galat | ✅ |
+
+Penyebab crossbow masih sering diam: titik lemah menghentikan 4 serangan yang bukan sapuan. Ukur pada siswa: apakah senjata diganti sebelum tumbang kedua; berapa kali memilih menembak saat ada tulisan "Lompati!".
+
+### Arena lama Level 1, 3, 4 (hanya gambar)
+
+Gambar: `arena-lama/`; skrip: `skrip/arena-lama.js`, `skrip/gambar-arena-lama.js`. Serangan musuh dan nilai damage ANDAIAN; jebakan Level 1 dianggap diam di x = 0 pada posisi terendah (ujung duri y = 3,3); pulau Level 4 satu contoh.
+
+- Tempat optimal (nilai >= 85% dari terbaik) untuk katana dan crossbow ada di semua arena. Staff hanya di arena Mountain Hawk (0 dan 1), dan di sana pun bukan yang tertinggi.
+- Arena datar (Level 4 platform utuh, dan Level 2) hampir sama di semua tempat, jadi di sana yang mendorong ganti senjata adalah serangan boss, bukan tempat berdiri.
+- Pijakan Level 3 berada di atas y = 0, sehingga kaki pendekar bukan akar. Bentuk a(x - x1)(x - x2) saja tidak cukup; hitungan memakai tambahan tinggi pijakan.
+
+## Efek Staff of Vertex terpasang (2026-12-27)
+
+Dari `staff-vertex/kode/pasang.py`; briefing dan ukurannya di `staff-vertex/catatan.md`. Damage dan waktu tetap. Diuji ulang bersama sapuan dan terpental: dimainkan otomatis dengan tiga senjata dan dengan staff saja di 1366x700, 360x670, 820x1080, 0 galat. Damage 12 untuk sentuhan di luar puncak tetap (dipilih j).
+
+## Setiap pendaratan katana di daerah hijau membuka QTE tebas (2026-12-27)
+
+Permintaan j: "Jika katana mendarat di daerah hijau, lakukan QTE serang. Sesuaikan damagenya". Sebelumnya 2.658 dari 6.016 lintasan yang mendarat di hijau (44%) tidak membuka QTE, karena lompatannya sudah mengenai titik lemah atau tubuh. Kini selalu, kecuali raja tumbang, pendekar tumbang, atau raja berganti fase. Daerah hijau juga digambar di atas merah, dan di bawah raja yang diam. Damage: titik lemah 38 menjadi 32, tubuh 18 menjadi 14, tebas 12 menjadi 10. Balasan 30 tetap.
+
+| Prediksi | Hasil (simulasi 1500 pertarungan) | Status |
+|---|---|---|
+| Tanpa penyesuaian katana terlalu kuat | Siswa sedang 9,4 giliran; crossbow 11,9, staff 12,5 | ✅ |
+| Dengan angka baru setara | Sedang 11,2 / 11,4 / 12,6; kuat 8,0 / 10,2 / 10,8; lemah 21,6 / 20,7 / 22,0 | ⚠️ siswa kuat masih lebih cepat dengan katana |
+| QTE muncul di semua cara mendarat | 14 dari 14 kombinasi serangan x cara kena; 3 ukuran layar, 0 galat | ✅ |
+| Beban hitung cepat naik | Kuat 0,4 menjadi 1,5 soal per giliran; sedang 1,6 menjadi 2,3 (katana saja) | ⚠️ perlu dilihat di siswa |
+
+Skrip: `skrip/uji-hijau.js`.
+
+## Musuh kecil Level 2: Dire Wolf dan Moon Guard (2026-12-27)
+
+Permintaan j: "Coba tambahkan musuh kecil di level 2". Dilawan berurutan sebelum Werewolf King; HP pendekar penuh di tiap lawan baru, crystal dan Charge terbawa. Tiga serangan per musuh, satu di antaranya sapuan lantai. Perisai Moon Guard menahan serangan yang menyentuhnya lebih dulu. HP 90 dan 100, balasan katana 15 dan 20 (semua usulan Claude).
+
+| Prediksi | Hasil (simulasi 1500 pertarungan per musuh) | Status |
+|---|---|---|
+| Dire Wolf 2 sampai 5 giliran | Kuat 2,3 / 3,1 / 3,1; sedang 3,3 / 3,4 / 3,7; lemah 4,6 / 3,9 / 4,5 (katana / crossbow / staff); tumbang 0 | sesuai |
+| Moon Guard 3 sampai 7 giliran, crossbow siswa lemah 10 | Kuat 3,2 / 4,4 / 4,5; sedang 4,3 / 6,0 / 6,7; lemah 6,9 / 10,2 / 7,2; tumbang paling banyak 0,29 | sesuai |
+| Perisai memaksa memikirkan tinggi | Tertahan perisai 3% (kuat), 8 sampai 16% (sedang), 8 sampai 23% (lemah) dari serangan | perlu dilihat di siswa |
+| Halaman berjalan | 292 situasi, 0 kontak tidak selaras; tiga ukuran layar dimainkan sampai menang, 0 galat | sesuai |
+
+Terbatas: Shield Bash dan Moonfall hampir tidak bisa mengenai titik lemah dengan titik puncak staff (cukup tubuh). Belum: vivo Y21, Smartboard, siswa.
+
+## Staff memakai bentuk puncak, kristal, dan ORB (2026-12-27)
+
+Permintaan j:
+- 16.36 WITA: "Sesuaikan agar soal staff menggunakan bentuk y=a(x-x_p) +y_p. Namun proyektil harus melalui 1 unit ke depan dan 1 unit ke atas (disitu adalah tempat ORB serangan staff). ORB terus mengikuti pemain disitu, visual akan terlihat jika sudah ada charge." Dibaca sebagai (x - xp)^2.
+- 16.42: "Kristal melayang di tempat ORB. Jika lintasan tidak melalui ORB, pendekar membuat ORB ... namun damagenya signifikan lebih kecil"
+- 16.43: "Jika tidak melewati kristal, ORB terbentuk di akar dari persamaan yang dibuat."
+
+Pilihan Claude: akar di sisi pendekar; damage tinggal 30% (`orbMeleset`), termasuk tambahan Charge dan ULTIMATE; persamaan tanpa dua akar atau dengan a > 0 belum berangkat dan giliran tidak hilang; Charge melompat dari kaki (kaki, 0) dengan bentuk yang sama; debris berakhir di akar yang sebenarnya.
+
+| Prediksi | Hasil | Status |
+|---|---|---|
+| a curam tidak menjadi jalan pintas | 292 situasi, a dari -1/20 sampai -99: damage terbaik lewat akar 10,5 sampai 13, lewat kristal 37,5; tidak pernah menyamai | sesuai |
+| Staff seimbang | Raja, staff saja (simulasi 1500; separuh kekeliruan pada a): kuat 10,7 giliran, sedang 14,2, lemah 27,8 (tumbang 4,5); berganti senjata 7,6 / 9,5 / 13,8 | lebih lambat untuk siswa lemah yang hanya memakai staff |
+| Kristal boleh diabaikan bila titik puncaknya tepat | Kena titik lemah tetap menghentikan serangan musuh, tetapi siswa kuat yang selalu mengabaikan kristal perlu 34,7 giliran | celah bertahan kecil, pantau |
+| Titik lemah setinggi atau di bawah kristal | Tidak terjangkau puncak lewat kristal pada Wild Dash dan Moon Howl; pada Moon Guard soal terpandunya memakai tubuh | batasan |
+| Halaman berjalan | 0 kontak tidak selaras; tiga ukuran layar sampai menang, 0 galat | sesuai |
+
+Skrip: `skrip/uji-orb.js`. Belum: vivo Y21, Smartboard, siswa. Ukur: berapa kali kristal terlewati, dan apakah a dihitung dari titik kristal.
+
+## Arena lebih luas dan saran bertarung di dekat Origin Stone (2026-12-27)
+
+Permintaan j (17.27 WITA): "Atur agar arena bisa bergeser lebih jauh. Agar kebebasan bertambah, namun beri peringatan bahwa persamaan lebih mudah jika bertarung di sekitar origin stone". Arena x = -12 sampai 12 (dulu -5 sampai 5), kamera mengikuti, Origin Stone di (0, 0), peringatan sekali per permainan saat |x| > 5, lalu penunjuk kecil. Terpental tidak membawa pendekar menjauh melewati 5.
+
+| Prediksi | Hasil (simulasi 1000 pertarungan) | Status |
+|---|---|---|
+| Siswa tidak terbawa jauh tanpa sengaja | Hanya crossbow: 0% giliran di luar 5 kotak. Katana melawan raja 25 sampai 35%, staff 45 sampai 60% (Charge). Simulasi tidak menganggap angka besar lebih sulit, jadi ini batas atas | sesuai, ukur di siswa |
+| Keseimbangan tidak berubah | Raja, sedang: katana 11,0, crossbow 12,9, staff 14,4, berganti 9,6 giliran | sesuai |
+| Siswa lemah | Berganti senjata 14,5 giliran, tumbang 0,2. Hanya crossbow 25,8 giliran, tumbang 8,8 (sebelumnya 4,8) | memburuk untuk crossbow saja |
+| Halaman berjalan | 936 situasi, 0 kontak tidak selaras; tiga ukuran layar sampai menang, 0 galat | sesuai |
+
+
+# Proyektil Staff of Vertex
+
+Permintaan j: "Proyektil meledak di puncak dan meledak lebih dasyat jika kena target di puncak", lalu "Debris setelah meledak tetap melanjutkan perjalanan sesuai trajektori dan tetap berakhir di akar persamaan".
+
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Letupan biasa bisa terlihat kena padahal tidak | Cincinnya 0,5 kotak = jarak kena. Karena raja bergerak, puncak yang tidak dihitung masih berjarak < 0,5 kotak dari tubuhnya di 672 dari 48.300 lintasan (1,4%), dan menimpa tubuhnya di 86 (0,2%); kebanyakan Crimson Volley | ⚠️ |
+| Ledakan besar menutupi grid dan angka | Angka damage digambar di atasnya, ledakan hilang dalam 1,4 detik | ✅ gambar |
+| Efek besar memberatkan vivo Y21 | CPU diperlambat 6x di komputer, 360 x 670: 17,7 ms per frame saat bersiap, 27,5 ms rata-rata dan 38,4 ms tertinggi saat ledakan. HP asli belum dicoba | ⏳ |
+| Siswa lemah dirugikan bila damage di luar puncak dihapus | Hampir tidak: 21,9 menjadi 22,1 giliran, tumbang 3,69 menjadi 3,73 (1000 simulasi, staff saja) | ❌ meleset |
+| Siswa lebih memperhatikan titik puncak | Perlu siswa | ⏳ |
+
+Sentuhan di luar puncak: 4.918 lintasan (1.694 sebelum puncak, 3.224 sesudahnya) dari 52.800 yang dicoba. Uji alur: 3 ukuran layar, semua jenis hasil muncul, tanpa galat dan tanpa macet.
+
+
+# Catatan evaluasi belajar: hitbox setiap musuh (rancangan, 2026-12-26)
+
+Belum dimasukkan ke docs/evaluasi-belajar.md karena repo tidak disentuh. Pindahkan ke log saat hitbox diizinkan masuk game.
+
+| Dimensi | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Ide kunci | Menguatkan bila titik awal tetap wajib tepat | Akar tetap teruji. Nilai a tidak teruji pada crossbow ke musuh di tanah (selalu kena bila akarnya di kaki), kecuali lewat titik lemah atau rintangan | ⚠️ |
+| Beban kognitif | Naik sedikit; tepi kotak di garis grid atau setengahnya | Tepi harus kelipatan ¼ supaya pas dengan gambar | ⏳ siswa |
+| Risiko tebakan | Kotak terlalu besar membuat tebakan sering kena | Crossbow 9–39% per tembakan; Goblin Petarung dengan celah ±0,5: 5%; tanpa celah 42–47% | ⚠️ |
+| Kebebasan | Banyak persamaan boleh benar | Goblin Petarung 1 → rata-rata 8 (minimal 4) | ✅ |
+| Perangkat | Kotak kecil sulit dilihat di vivo Y21 | Tata letak halaman coba muat di lebar 360; belum dicoba di perangkat asli | ⏳ |

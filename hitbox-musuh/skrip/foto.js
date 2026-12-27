@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),er=[];
+for(const [w,h] of [[1280,900],[360,740]]){const p=await b.newPage({viewport:{width:w,height:h}});await p.emulateMedia({reducedMotion:'reduce'});p.on('pageerror',e=>er.push(e.message));p.on('console',m=>m.type()==='error'&&er.push(m.text()));await p.goto('file://'+require('path').join(__dirname,'../halaman/index.html'),{waitUntil:'domcontentloaded'});await p.waitForTimeout(600);
+const T={};if(w>1000)for(const id of await p.$$eval('#daftar button',L=>L.map(b=>b.id)))for(const s of ['crossbow','katana','staff']){await p.click('#'+id);await p.click('#s-'+s);await p.click('#contoh');await p.waitForTimeout(1);if(w>1000)T[id+' '+s]=await p.$eval('#hasil b',e=>e.textContent)}
+if(w>1000)console.log(Object.entries(T).filter(([,v])=>v!=='Kena titik lemah!'));
+await p.click('#m-moonguard');await p.click('#s-crossbow');await p.click('#b-akar');await p.fill('#i0','-1/2');await p.fill('#i1',w>1000?'-4':'-3');await p.fill('#i2','3');await p.click('#tembak');await p.waitForTimeout(100);console.log(await p.$eval('#hasil',e=>e.innerText));console.log('lebar',await p.evaluate(()=>document.documentElement.scrollWidth));
+await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:`f${w}.png`,fullPage:true})}console.log(er);await b.close()})()

@@ -1,0 +1,79 @@
+# Rancangan game
+
+Dokumen ini menjelaskan rancangan seperti yang berjalan di purwarupa per 2026-12-27. Tanda **[j]** berarti diputuskan atau diminta j ([keputusan.md](keputusan.md)). Tanda **[usulan]** berarti pilihan Claude yang belum disetujui ([usulan.md](usulan.md)).
+
+## Inti
+
+- Siswa membuat serangannya sendiri dengan menulis fungsi kuadrat. Semua lintasan yang kena diterima. **[j]**
+- Memilih senjata terbaik untuk tiap keadaan adalah tantangan tersendiri. **[j]**
+- Musuh yang bergerak meninggalkan bayangan di titik kontak. Bayangan itulah sasarannya. **[j]**
+- Tidak ada soal atau pengecoh yang ditulis tangan. Tiap serangan musuh hanya berisi tempat musuh, titik lemah, dan daerah bahaya. **[usulan]**
+
+## Satu giliran
+
+1. Musuh menunjukkan rencananya: bayangan biru, titik lemah kuning, daerah bahaya merah.
+2. Siswa memilih senjata. Senjata terakhir diingat.
+3. Siswa mengisi persamaan, lalu menekan Serang, ULTIMATE, atau Charge.
+4. Serangan dan musuh bergerak bersamaan dan bertemu di bayangan.
+5. Bila pendekar berakhir di daerah merah, muncul dua soal hitung cepat untuk menghindar. Bila salah, ia kena damage dan terpental.
+
+![Bayangan Dire Wolf sebagai sasaran](gambar/contoh-dire-wolf.png)
+
+## Senjata
+
+| Senjata | Persamaan | Cara menyerang | Risiko |
+|---|---|---|---|
+| **Katana** | y = a(x − x₁)(x − x₂) | Melompat ke titik lemah, atau mendarat di daerah hijau dekat musuh lalu menebas lewat 3 soal hitung cepat **[j]** | Kena tubuh saja dibalas musuh. Mendarat di bawah musuh kena damage **[j]** |
+| **Crossbow** | y = a(x − x₁)(x − x₂) | Panah penanda lurus sebelum musuh bergerak, lalu tembakan kristal **[j]** | Tetap di tempat yang diincar musuh |
+| **Staff** | y = a(x − xₚ)² + yₚ **[j]** | Meteor meledak di titik puncak, lebih dahsyat bila musuh ada di sana. Debrisnya berakhir di akar **[j]** | Tetap di tempat yang diincar musuh, kecuali saat Charge |
+
+- Lintasan staff harus melewati kristal (ORB), 1 kotak di depan dan 1 kotak di atas pendekar. Bila tidak, ORB terbentuk di akar persamaannya dan damagenya jauh lebih kecil. **[j]**
+- Charge memakai persamaan staff untuk melompat dan menyimpan tenaga. ORB terlihat selama ada tenaga. **[j]**
+- Isian pecahan ditulis bersusun, pembilang di atas penyebut. **[j]**
+- ULTIMATE terbuka setelah ketiga senjata pernah kena. **[usulan]**
+
+### Damage sekarang
+
+Semua angka ini **[usulan]**, kecuali sentuhan staff di luar puncak (12), yang dipilih j.
+
+| Senjata | Tubuh | Titik lemah | Lainnya |
+|---|---|---|---|
+| Katana | 14, lalu dibalas 30 oleh raja (15 Dire Wolf, 20 Moon Guard) | 32 | Tebas 3 × 10; tertimpa musuh 20 |
+| Crossbow | 14 | 30 | Panah penanda 6 |
+| Staff | 28 bila puncaknya di tubuh, 12 bila hanya tersentuh | 44 bila puncaknya di sana | Tanpa melewati ORB tinggal 30%; Charge +20, paling banyak 40 |
+
+ULTIMATE menambah 40.
+
+## Musuh
+
+| Musuh | HP | Yang dilatih | Serangan |
+|---|---|---|---|
+| Dire Wolf | 90 | Sasaran rendah dan cepat | Moonlit Pounce, Moon Howl, Wild Dash |
+| Moon Guard | 100 | Tinggi lintasan, karena perisainya menahan | Shield Bash, Half-Moon Wave, Moonfall |
+| Werewolf King | 280 | Dua fase, semua senjata | Hunter's Mark, Moonlit Leap, Crimson Volley, lalu Savage Lunge, Gem Crusher, Crescent Claw |
+
+- Musuh selalu mengincar tempat pendekar dan bisa membuatnya terpental. **[j]**
+- Sapuan lantai harus dilompati: Wild Dash, Half-Moon Wave, Hunter's Mark, Crescent Claw. Crossbow dan staff tetap boleh menembak, tetapi pasti kena damage. **[j]**
+- Titik lemah menghentikan serangan musuh, kecuali sapuan yang sudah dilepas. **[usulan]**
+- Setiap pose punya hitbox sendiri. **[j]**
+
+## Arena
+
+- Datar, tanpa penghalang tambahan kecuali sesuai tema. **[j]**
+- Bisa bergeser jauh; siswa diberi peringatan bahwa persamaan lebih mudah di sekitar Origin Stone (0, 0). **[j]** Batasnya x = −12 sampai 12, dan peringatan muncul lewat 5 kotak. **[usulan]**
+- Pemain mengatur posisinya sendiri dengan lompatan katana. **[j]**
+
+## Cek poin
+
+- Cek poin mengikuti HP boss. Bila tumbang, HP pendekar kembali ke sisa saat masuk cek poin itu. HP yang sedikit adalah risiko yang disengaja, jadi tidak ada lantai HP. **[j]**
+- Letaknya di HP raja 210, 140, dan 70. **[usulan]**
+
+## Bantuan dan tingkat kesulitan
+
+- Giliran pertama hanya mengisi satu nilai, lalu bertahap bebas. Bantuan kembali setelah dua giliran tanpa kena. **[usulan]**
+- Mudah: lintasan terlihat saat mengisi. Normal: hanya tanda x₁ dan x₂. Sulit: tanpa tanda, kotak tubuh tersembunyi. **[usulan]**
+- Di Sulit, ketiga senjata harus bisa dipakai di level mana pun. **[j]**
+
+## Belum dirancang
+
+Level 1, 3, dan 4 dengan aturan ini, urutan mendapat senjata, cerita, lobby, dan suara. Bahan dari game sebelumnya bisa dipakai lagi bila j menginginkannya.

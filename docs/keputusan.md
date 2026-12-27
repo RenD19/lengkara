@@ -1,0 +1,61 @@
+# Keputusan j
+
+Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
+
+## Arah game
+
+| Tanggal | Keputusan |
+|---|---|
+| 26 Des 14.38 | Game sebelumnya dijeda: "Saya merasa bentuk soal pilihan ganda terlalu restriktif." |
+| 26 Des 14.48 | Arah baru disetujui: siswa membuat serangannya sendiri, semua lintasan yang kena diterima. "Proyektil serangan atau sambaran harus selaras dengan gerakan musuh, jika musuh bergerak dan harus mengenainya saat bergerak, buat bayangan yang menjadi target dari pemain di titik kontak." |
+| 26 Des 14.48 | "Buat hit box untuk tiap pose. Pastikan 3 senjata bisa dipilih dengan preferensi yang tercatat. Jangan memberikan box isian kosong. Buat dalam bentuk a(x-x_1) (x-x_2). Siswa bisa mengisi nilai a, x_1, atau x_2. Akomodasi bentuk pecahan (bukan m/n tapi m harus di atas dan n dibawah)." |
+| 27 Des 10.57 | "Karena saya ingin mode hard itu bisa menggunakan 3 senjata, di level manapun." |
+| 27 Des 17.01 | "Memilih senjata terbaik untuk tiap kondisi memang menjadi salah satu tantangan tersendiri." |
+| 28 Des 01.52 | Nama game: Lengkara. "Gunakan nama itu saja. Sesuaikan nama repo" |
+
+## Katana
+
+| Tanggal | Keputusan |
+|---|---|
+| 27 Des 07.38 | "Biar saja damagenya tetap tapi terkena damage ketika tidak mengenai titik lemah" |
+| 27 Des 08.24 | Lompat ke titik lemah, atau mendarat dekat tempat raja mendarat lalu menebas lewat hitung cepat. |
+| 27 Des 08.38 | "Buat daerah tempat mendarat raja lebih kecil untuk serangan melee. Pendekar harus mendarat di luar daerah itu jika tidak ingin terkena damage." |
+| 27 Des 08.52 | Tebasan tidak perlu mensyaratkan lompatan melewati raja: "Tidak perlu. Nanti kita sesuaikan saja terrainnya." |
+| 27 Des 16.09 | "Jika katana mendarat di daerah hijau, lakukan QTE serang. Sesuaikan damagenya" |
+
+## Crossbow
+
+| Tanggal | Keputusan |
+|---|---|
+| 27 Des 08.24 | Tembakan penanda (damage kecil, menembus) sebelum musuh melompat, "bergerak lurus ke titik sasaran". Damage utama dari tembakan kristal. Hitung cepat hanya untuk menghindar. |
+
+## Staff
+
+| Tanggal | Keputusan |
+|---|---|
+| 27 Des 08.24 | Charge, dengan bonus damage bila titik puncak mengenai boss. Hitung cepat hanya untuk menghindar. |
+| 27 Des 15.44 | "Proyektil meledak di puncak dan meledak lebih dasyat jika kena target di puncak." |
+| 27 Des 15.46 | "Debris setelah meledak tetap melanjutkan perjalanan sesuai trajektori dan tetap berakhir di akar persamaan." |
+| 27 Des 16.02 | Damage sentuhan di luar puncak: "Tetap 12" |
+| 27 Des 16.36 | Memakai bentuk puncak y = a(x − xₚ)² + yₚ. "proyektil harus melalui 1 unit ke depan dan 1 unit ke atas (disitu adalah tempat ORB serangan staff). ORB terus mengikuti pemain disitu, visual akan terlihat jika sudah ada charge." |
+| 27 Des 16.42 | "Kristal melayang di tempat ORB". Bila lintasan tidak melaluinya, damagenya "signifikan lebih kecil". |
+| 27 Des 16.43 | "Jika tidak melewati kristal, ORB terbentuk di akar dari persamaan yang dibuat." |
+
+## Musuh, arena, dan cek poin
+
+| Tanggal | Keputusan |
+|---|---|
+| 27 Des 08.06 | "Naikkan damage balasan. Buat beberapa cek poin berdasarkan HP bos (misal tiap fase). HP pemain juga akan kembali ke HP tersisa sebelumnya ketika masuk ke fase itu." |
+| 27 Des 08.07 | Tentang cek poin dengan HP sedikit: "Resiko itu yang harus dihindari siswa, sehingga memotivasi untuk menerima damage sesedikit mungkin" |
+| 27 Des 12.22 | "Posisi pendekar tidak perlu diatur, pemain bebas menentukan posisi dengan cara melompat menggunakan katana" |
+| 27 Des 15.33 | "Buat agar bos selalu mengincar posisi pemain dan memiliki kemampuan untuk membuat pemain terpental. Tidak usah membuat terrain yang terlalu banyak penghalang kecuali sesuai dengan temanya. Gunakan saja bentuk arena yang serupa dengan versi sebelumnya" |
+| 27 Des 15.33 sampai 15.35 | "Ada juga beberapa skill dari musuh yang memang harus dilompati seperti tebasan menyapu tanah dll". Crossbow dan staff saat itu: "Pemain tetap bisa menembak, tapi harus terkena damage" |
+| 27 Des 16.25 | "Coba tambahkan musuh kecil di level 2" |
+| 27 Des 17.27 | "Atur agar arena bisa bergeser lebih jauh. Agar kebebasan bertambah, namun beri peringatan bahwa persamaan lebih mudah jika bertarung di sekitar origin stone" |
+
+## Aturan dari game sebelumnya yang masih dipakai di purwarupa
+
+- Angka pertarungan dibuat modular di satu berkas (23 Des).
+- Nama serangan dan aksi memakai bahasa Inggris (20 Des).
+- Hitungan bilangan ditulis dengan titik tengah, misalnya 7 · (−3), bukan tanda × (25 Des).
+- Hitbox tidak boleh dimasukkan ke game `permainan` tanpa izin khusus (26 Des).

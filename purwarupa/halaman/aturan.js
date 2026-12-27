@@ -1,0 +1,196 @@
+/* ATURAN + ANGKA pertarungan bebas Level 2: Dire Wolf, Moon Guard, lalu Werewolf King. Semua angka combat ada di sini. RANCANGAN, terpisah dari game.
+   Tidak ada soal, pilihan, atau pengecoh yang ditulis: cukup tempat raja, bayangan, daerah bahaya, dan hitboxnya. */
+'use strict';
+const _P = typeof module !== 'undefined' ? require('./hitbox-raja.js').POSE : POSE;
+const ATURAN = {
+  arena: 12.75, dekatOrigin: 5,          // dekatOrigin = sejauh ini dari Origin Stone angkanya masih kecil: di luar itu muncul peringatan, dan serangan musuh tidak melempar pendekar lebih jauh lagi
+  puncakMaks: 6,            // batas |x| untuk mendarat; lompatan lebih tinggi dari ini kena damage jatuh
+  tolAwal: 0.05, inti: 0.25,              // ketepatan titik berangkat; setengah lebar titik lemah
+  tingkat: {
+    mudah:  { nama: 'Mudah',  damageRaja: 0.6, waktu: 1.5,  kurva: true,  akar: true,  kotak: true },
+    normal: { nama: 'Normal', damageRaja: 1,   waktu: 1,    kurva: false, akar: true,  kotak: true },
+    sulit:  { nama: 'Sulit',  damageRaja: 1.3, waktu: 0.75, kurva: false, akar: false, kotak: false },
+  },
+  pendekar: { nyawa: 100 },
+  raja: { nyawa: 280, ganti: 140, cekPoin: [210, 140, 70] },// ganti = nyawa saat crossbow dibuang dan fase cakar dimulai; cekPoin = batas nyawa raja yang menyimpan cek poin (nyawa pendekar disimpan apa adanya)
+  /* musuh kecil sebelum raja; pertarungannya memakai aturan yang sama. balas = pengganti balasKatana, karena serangan mereka lebih ringan */
+  serigala: { nyawa: 90, balas: 15 }, penjaga: { nyawa: 100, balas: 20 },
+  senjata: {                             // damage: inti = titik lemah, badan = tubuh (staff: titik puncaknya di tubuh), lintas = lintasan staff menyentuh tubuh di luar puncak; jangkau = kelonggaran di badan; asal = jarak titik berangkat di depan kaki
+    katana:   { nama: 'Katana',   badan: 14, inti: 32, jangkau: 0,   asal: 0, tempo: 1 },
+    crossbow: { nama: 'Crossbow', badan: 14, inti: 30, jangkau: 0,    asal: 1, tempo: 0.8 },
+    staff:    { nama: 'Staff',    badan: 28, inti: 44, lintas: 12, jangkau: 0.5,  asal: 1, tinggi: 1, orbMeleset: 0.3, tempo: 1.1 },   // asal + tinggi = letak ORB terhadap kaki (aturan j): 1 kotak ke depan, 1 kotak ke atas; orbMeleset = pengali seluruh damage bila lintasannya tidak melewati ORB (aturan j: signifikan lebih kecil)
+  },
+  balasKatana: 30,                       // katana yang hanya mengenai tubuh langsung dibalas raja: nyawa pendekar berkurang sebesar ini (dikali damageRaja)
+  tebas: { soal: 3, damage: 10, daerah: 1.25, dekat: 2.25, tertimpa: 20 },   // mendarat dengan katana: kurang dari `daerah` kotak dari tempat raja mendarat = tertimpa (damage langsung); sampai `dekat` kotak = QTE tebas
+  pental: 3,                             // serangan raja yang mengenai tempat pendekar melemparnya sejauh ini (kotak), menjauhi raja; di tepi arena ia terlempar melewati raja
+  sapu: { tinggi: 1 },                   // serangan yang menyapu lantai: lompatan (katana atau Charge) setinggi ini lolos; yang menembak dari lantai pasti terkena damage dan terpental (aturan j)
+  penanda: 6,                            // damage panah penanda crossbow: lurus ke titik lemah di bayangan, ditembakkan sebelum raja bergerak, menembus tubuh dan medan
+  charge: 20, chargeMaks: 40, ultimate: 40, damageJatuh: 6, waktuHitung: 9,
+  bantuanSetelah: 2,                     // sekian giliran beruntun tanpa kena, satu atau dua nilai diisikan
+};
+/* SERANGAN RAJA. Jarak ditulis dari kaki pendekar (h), positif ke arah raja.
+   inti   = pilihan letak titik lemah [jarak, tinggi, dari, ke]. Letaknya dicari skrip/cari-letak.js supaya tidak ada satu lintasan yang kena titik lemah di banyak serangan; letak bayangan dihitung dari sini
+   dari   = tempat raja mulai, ke = tempat ia mendarat (tanpa "ke": raja diam di tempat, tidak perlu bayangan)
+   bahaya = daerah lantai yang terkena; damage = sekali kena; pendekar lalu terpental, jadi satu serangan hanya bisa mengenai sekali */
+const SERANGAN = {
+  mark:     { nama: "Hunter's Mark",  fase: 1, pose: 'xbow-bidik',  inti: [[4, 2], [5, 2]], bahaya: [[-20, 'inti']], damage: 12, sapu: true,
+              kata: 'Raja menembak rendah ke arahmu, menyusuri lantai. Lompati!' },
+  leap:     { nama: 'Moonlit Leap',   fase: 1, pose: 'xbow-lompat', inti: [[3, 3], [2, 3]], dari: 5.5, ke: -0.5, bahaya: [[-2, 1]], damage: 16,
+              kata: 'Raja melompat ke tempatmu berdiri.' },
+  volley:   { nama: 'Crimson Volley', fase: 1, pose: 'xbow-hentak', inti: [[3, 3], [4, 3, 3.5, 5.5]], dari: 2.5, ke: 4.5, bahaya: [[-1, 1], [3.75, 7.5]], damage: 16,
+              kata: 'Raja melompat mundur. Bola jatuh di tempatmu dan di sekitar tempatnya mendarat.' },
+  lunge:    { nama: 'Savage Lunge',   fase: 2, pose: 'terjang-2',   inti: [[5, 3], [5, 4]], dari: 5.5, ke: 0.5, bahaya: [[-1.5, 2.5]], damage: 18,
+              kata: 'Raja menerjang tempatmu berdiri.' },
+  crusher:  { nama: 'Gem Crusher',    fase: 2, pose: 'hantam-1',    inti: [[4, 4, 6.5, 4.5], [2, 4]], dari: 5, ke: 3, bahaya: [[-1, 'ke']], damage: 18,
+              kata: 'Raja menghantam lantai di depanmu. Getarannya sampai ke tempatmu.' },
+  crescent: { nama: 'Crescent Claw',  fase: 2, pose: 'cakar-1',     inti: [[4, 1.5], [3, 1.5]], bahaya: [[-20, 'inti']], damage: 14, sapu: true,
+              kata: 'Gelombang cakar menyapu lantai di depan raja. Lompati!' },
+};
+Object.assign(SERANGAN, {
+  pounce:   { nama: 'Moonlit Pounce', fase: 'serigala', pose: 'wolf-lompat', inti: [[3, 3], [2, 3]], dari: 5, ke: -0.5, bahaya: [[-1.5, 1]], damage: 10,
+              kata: 'Serigala menerkam tempatmu berdiri.' },
+  dash:     { nama: 'Wild Dash',      fase: 'serigala', pose: 'wolf-lari',   inti: [[2, 0.75], [3, 0.75]], dari: 5, ke: -2, bahaya: [[-20, 'inti']], damage: 10, sapu: true,
+              kata: 'Serigala berlari melewatimu, menyusuri lantai. Lompati!' },
+  howl:     { nama: 'Moon Howl',      fase: 'serigala', pose: 'wolf-lolong', inti: [[3, 0.75], [2, 0.75]], bahaya: [[-1, 1]], damage: 10,
+              kata: 'Serigala melolong. Cahaya bulan jatuh di tempatmu.' },
+  bash:     { nama: 'Shield Bash',    fase: 'penjaga',  pose: 'guard-dorong', inti: [[4, 1.25]], dari: 5, ke: 0.5, bahaya: [[-1.5, 2]], damage: 14,
+              kata: 'Penjaga mendorong perisainya ke tempatmu. Lewat di atas perisai!' },
+  halfmoon: { nama: 'Half-Moon Wave', fase: 'penjaga',  pose: 'guard-tancap', inti: [[4, 1], [3, 1]], bahaya: [[-20, 'inti']], damage: 12, sapu: true,
+              kata: 'Perisai menghantam lantai, gelombangnya menyapu ke arahmu. Lompati!' },
+  moonfall: { nama: 'Moonfall',       fase: 'penjaga',  pose: 'guard-dorong', inti: [[4, 3], [3, 3]], dari: 5, ke: 0.5, bahaya: [[-1.5, 2]], damage: 14,
+              kata: 'Penjaga melompat dan jatuh di tempatmu berdiri.' },
+});
+/* Tiap fase: urutan serangan dan musuhnya. nyawa musuh = ATURAN[musuh].nyawa */
+const URUTAN = { serigala: ['pounce', 'howl', 'dash'], penjaga: ['bash', 'halfmoon', 'moonfall'], 1: ['mark', 'leap', 'volley'], 2: ['lunge', 'crusher', 'crescent'] };
+
+/* Susun satu situasi. h = kaki pendekar, s = sisi raja (1 kanan, -1 kiri), v = varian letak titik lemah. null bila tidak muat di arena. */
+function situasi(id, h, s, v = 0) {
+  const S = SERANGAN[id], P = _P[S.pose], b = Math.round(h), [ix, iy, dr = S.dari, kt = S.ke] = S.inti[v % S.inti.length];
+  const inti = [b + s * ix, iy], bx = inti[0] + s * P.inti[0], by = iy - P.inti[1];     // raja menghadap pendekar: arah hadap = -s
+  const o = { id, s, h, S, inti, bayangan: { x: bx, y: Math.max(0, by), pose: S.pose }, gerak: S.ke !== undefined };
+  o.dari = o.gerak ? b + s * dr : bx; o.ke = o.gerak ? b + s * kt : bx; if (S.sapu && o.gerak) o.ke = Math.max(0.5 - ATURAN.arena, Math.min(ATURAN.arena - 0.5, o.ke));   // musuh yang berlari melewati pendekar berhenti di tepi arena
+  if (Math.max(Math.abs(o.dari), Math.abs(o.ke), Math.abs(bx)) > ATURAN.arena - 0.15) return null;
+  if (o.gerak) { const u = (bx - o.dari) / (o.ke - o.dari); if (u <= 0.05 || u >= 0.95) return null; o.uc = u; o.puncak = o.bayangan.y / (4 * u * (1 - u)); }
+  o.bahaya = S.bahaya.map(([p, q]) => [p, q === 'inti' ? ix : q === 'ke' ? kt + 1.5 : q]).map(([p, q]) => s > 0 ? [b + p, b + q] : [b - q, b - p]).map(([p, q]) => [Math.max(-0.65 - ATURAN.arena, p), Math.min(ATURAN.arena + 0.65, q)]);
+  o.daerahRaja = o.gerak ? [o.ke - ATURAN.tebas.daerah, o.ke + ATURAN.tebas.daerah] : null;   // daerah mendarat yang kecil, khusus katana
+  o.bahayaKatana = o.gerak ? [...o.bahaya.filter(([p, q]) => o.ke < p || o.ke > q), o.daerahRaja] : o.bahaya;
+  o.sapu = !!S.sapu; if (o.sapu) { o.daerahRaja = null; o.bahayaKatana = o.bahaya; }
+  const c = k => [bx - (s > 0 ? k[2] : -k[0]), o.bayangan.y + k[1], bx - (s > 0 ? k[0] : -k[2]), o.bayangan.y + k[3]], r = ATURAN.inti;
+  o.kebal = (P.kebal || []).map(c); o.badan = P.badan.map(c); o.kotakInti = [inti[0] - r, iy - r, inti[0] + r, iy + r];
+  return o;
+}
+const asal = (w, o) => ATURAN.senjata[w].asal ? Math.round(o.h) + o.s * ATURAN.senjata[w].asal : o.h;
+const E6 = 1e-6, dlm = (k, x, y, l = 0) => x >= k[0] - l - E6 && x <= k[2] + l + E6 && y >= k[1] - E6 && y <= k[3] + E6;
+const bahayaUntuk = (o, w) => w === 'katana' ? o.bahayaKatana : o.bahaya;
+const dalamBahaya = (o, x, w) => bahayaUntuk(o, w).some(([p, q]) => x > p - 0.05 && x < q + 0.05);
+
+/* Sapuan lantai: lolos hanya dengan melompat cukup tinggi, di mana pun pendekar mendarat. Titik lemah tidak menghentikannya karena gelombangnya sudah dilepas. */
+const BUNTU = ['penghalang', 'perisai', 'tersangkut'];   // lompatan yang berhenti di tengah jalan: pendekar kembali ke tempat berangkat
+const kenaSapu = (o, r) => !!o.sapu && !(r.lompat && !BUNTU.includes(r.jenis) && r.puncak[1] >= ATURAN.sapu.tinggi - 1e-6);
+/* Tempat jatuh setelah terpental: menjauhi raja (xr). Bila itu membawanya menjauh dari Origin Stone melewati dekatOrigin, ia terlempar melewati raja dan jatuh 2 kotak di belakangnya. Selalu bilangan bulat.
+   Jadi hanya lompatan pendekar sendiri yang bisa membawanya jauh. */
+function tempatPental(x, xr, s) { const d = Math.sign(x - xr) || -s, t = Math.round(x) + d * ATURAN.pental; const B = Math.floor(ATURAN.arena); return Math.abs(t) <= ATURAN.dekatOrigin || Math.abs(t) < Math.abs(x) ? t : Math.max(-B, Math.min(B, Math.round(x - d * Math.max(ATURAN.pental, Math.abs(x - xr) + 2)))); }
+const tertimpa = (o, x) => !!o.daerahRaja && x > o.daerahRaja[0] - E6 && x < o.daerahRaja[1] + E6, dekatRaja = (o, x) => !tertimpa(o, x) && Math.abs(x - o.ke) <= ATURAN.tebas.dekat + E6;
+/* Garis panah penanda: tempat ia menembus tubuh raja sebelum raja bergerak, atau null bila tidak melewatinya. */
+function penanda(o) {
+  const z = letakRaja(o, -1), B = kotakRaja(o, z), x0 = o.h, y0 = 1, [x1, y1] = o.inti;
+  for (let u = 0; u <= 1; u += 0.005) { const x = x0 + (x1 - x0) * u, y = y0 + (y1 - y0) * u; if (B.some(b => dlm(b, x, y))) return { u, x, y }; } return null;
+}
+const kotakRaja = (o, z, bagian = 'badan') => (_P[z.pose][bagian] || []).map(b => [z.x + (o.s > 0 ? -b[2] : b[0]), z.y + b[1], z.x + (o.s > 0 ? -b[0] : b[2]), z.y + b[3]]);
+/* Nilai satu serangan. Katana dan crossbow: [a, p, q] berarti y = a(x - p)(x - q), salah satu akarnya tempat berangkat.
+   Staff: [a, p, q] berarti y = a(x - p)^2 + q, dan lintasannya sebaiknya melewati ORB; bila tidak, ORB dibuat di akar persamaannya, di sisi pendekar (kecil = damage kecil, aturan j). aksi 'charge' = pendekar melompat dari kakinya memakai persamaan staff tanpa menyerang.
+   gagal: 'nol' | 'asal' | 'lembah' | 'arena'  -> tidak berangkat, giliran tidak terpakai
+   jenis: 'inti' | 'badan' | 'lintas' (staff, di luar puncak) | 'tebas' (katana mendarat di dekat raja) | 'penghalang' | 'perisai' (tertahan sebelum menyentuh tubuh) | 'lewat' | 'charge' | 'tersangkut' */
+function nilai([a, p, q], w, o, aksi = 'serang') {
+  const st = w === 'staff'; let x0 = aksi === 'charge' ? o.h : asal(w, o); const yAwal = st && aksi !== 'charge' ? ATURAN.senjata.staff.tinggi : 0, f = st ? x => a * (x - p) ** 2 + q : x => a * (x - p) * (x - q), T = ATURAN.tolAwal, W = ATURAN.senjata[w];
+  if (!a) return { gagal: 'nol', x0 };
+  const diP = Math.abs(p - x0) <= T, diQ = Math.abs(q - x0) <= T;
+  if (st && aksi === 'charge' && diP) return { gagal: 'nol', x0 };   // puncak tepat di atas tempat berangkat: tidak ada parabola yang memuat keduanya
+  const kecil = st && aksi !== 'charge' && (diP || Math.abs(f(x0) - yAwal) > T), xk = x0;
+  if (kecil) { if (a > 0) return { gagal: 'lembah', x0 }; if (q <= 0.05) return { gagal: 'akar', x0 }; x0 = p - (diP ? o.s : Math.sign(p - x0)) * Math.sqrt(-q / a); }   // ORB pindah ke akar yang lebih dulu dilewati
+  else if (st ? Math.abs(f(x0) - yAwal) > T : !diP && !diQ) return { gagal: 'asal', x0, y0: f(x0), yAwal };
+  const x2 = st ? p + Math.sign(p - x0) * Math.sqrt(Math.max(0, -q / a)) : diP ? q : p; if (a > 0) return { gagal: 'lembah', x0, x2 }; if (Math.abs(x2 - x0) < 0.25) return { gagal: 'nol', x0, x2 };
+  const lompat = w === 'katana' || aksi === 'charge'; if (lompat && Math.abs(x2) > ATURAN.arena) return { gagal: 'arena', x0, x2 };
+  const d = x2 > x0 ? 1 : -1, pun = st ? [p, q] : [(x0 + x2) / 2, f((x0 + x2) / 2)], akhir = x2;
+  const hasil = { x0, y0: st && !kecil ? yAwal : 0, kecil, xk, yk: f(xk), x2, d, f, puncak: pun, lompat, akhir, jenis: 'lewat', x: akhir, y: f(akhir) }, N = Math.ceil(Math.abs(akhir - x0) / 0.01);
+  hasil.hijau = w === 'katana' && lompat && aksi !== 'charge' && dekatRaja(o, x2);   // mendarat di daerah hijau selalu membuka QTE tebas, juga setelah kena di udara
+  const badan = l => (x, y) => o.badan.some(k => dlm(k, x, y, l));
+  const puncakKena = w !== 'staff' || aksi === 'charge' ? null : dlm(o.kotakInti, ...pun) ? 'inti' : o.badan.some(k => dlm([k[0], k[1] - W.jangkau, k[2], k[3] + W.jangkau], ...pun, W.jangkau)) ? 'badan' : null;
+  for (let i = 1, kena = null; i <= N; i++) {
+    const x = i === N ? akhir : x0 + d * i * 0.01, y = f(x), h = j => Object.assign(hasil, { jenis: j, x, y });
+    if (o.penghalang && dlm(o.penghalang.kotak, x, y) && !kena) return Object.assign(h('penghalang'), { akhir: x });
+    if (!kena && o.kebal.some(k => dlm(k, x, y))) return Object.assign(h(aksi === 'charge' ? 'tersangkut' : 'perisai'), { akhir: x });
+    if (aksi === 'charge') { if (badan(0)(x, y)) return Object.assign(h('tersangkut'), { akhir: x }); if (i === N) return h('charge'); continue; }
+    if (w === 'staff') {   // puncak di raja: bola meledak di puncaknya; bila tidak, ia meledak saat menyentuh tubuh
+      if (puncakKena && (x - pun[0]) * d >= -E6) return Object.assign(hasil, { jenis: puncakKena, x: pun[0], y: pun[1], akhir: pun[0] });
+      if (!puncakKena && badan(0)(x, y)) return Object.assign(h('lintas'), { akhir: x }); continue; }
+    if (dlm(o.kotakInti, x, y)) return h('inti');
+    if (!kena && badan(W.jangkau)(x, y)) kena = [x, y];
+    if (i === N && kena) return Object.assign(hasil, { jenis: 'badan', x: kena[0], y: kena[1] });
+  }
+  if (hasil.hijau) hasil.jenis = 'tebas';
+  return hasil;
+}
+/* Lama serangan (ms) mengikuti tinggi puncak seperti benda jatuh; mendatar bergerak dengan laju tetap. waktuKontak = saat menyentuh bayangan. */
+function waktu(r, w) {
+  const L = Math.abs(r.x2 - r.x0), D = (420 + 480 * Math.sqrt(Math.min(9, r.puncak[1]))) * ATURAN.senjata[w].tempo;
+  return { total: D, di: x => D * Math.abs(x - r.x0) / L };
+}
+/* Letak raja t ms setelah ia mulai bergerak. Di waktu kontaknya ia tepat berada di bayangan. */
+const LAMA = { pounce: 1050, dash: 1250, howl: 500, bash: 1100, halfmoon: 500, moonfall: 1100, leap: 1150, volley: 760, lunge: 980, crusher: 820, mark: 500, crescent: 500 };
+const waktuRaja = o => o.gerak ? LAMA[o.id] * o.uc : LAMA[o.id];
+function letakRaja(o, t) {
+  const B = o.bayangan; if (!o.gerak) return { x: B.x, y: B.y, pose: B.pose };   // raja yang diam sudah memakai pose kontaknya, jadi kotaknya cocok sejak awal
+  const u = Math.max(0, Math.min(1, t / LAMA[o.id])), x = o.dari + (o.ke - o.dari) * u, y = o.puncak * 4 * u * (1 - u), d = Math.abs(u - o.uc) * LAMA[o.id];
+  const mulai = { pounce: 'wolf-ancang', dash: 'wolf-ancang', bash: 'guard-siaga', moonfall: 'guard-tancap', leap: 'xbow-jongkok', volley: 'xbow-siaga', lunge: 'terjang-0', crusher: 'hantam-0' }[o.id], usai = { pounce: 'wolf-darat', dash: 'wolf-siaga', bash: 'guard-dorong', moonfall: 'guard-tancap', leap: 'xbow-siaga', volley: 'xbow-siaga', lunge: 'terjang-3', crusher: 'hantam-2' }[o.id];
+  if (t <= 0) return { x, y: 0, pose: mulai }; if (u >= 1) return { x, y: 0, pose: usai === 'terjang-3' ? 'darat-0' : usai };
+  if (o.id === 'lunge') return { x, y, pose: d < 150 ? 'terjang-2' : u < o.uc ? 'terjang-1' : 'terjang-3' };
+  return { x, y, pose: B.pose };
+}
+/* Selaraskan serangan dengan gerakan raja: keduanya diberangkatkan supaya bertemu di bayangan pada saat yang sama (kontak).
+   Lintasan yang meleset dari bayangan tetapi menyentuh raja yang sedang bergerak dihitung kena tubuh (serempet), supaya yang terlihat = yang dinilai. */
+function jadwal(r, w, o) {
+  if (r.jenis === 'tebas') return jadwalTebas(r, w, o);
+  const c = waktu(r, w), kena = ['inti', 'badan', 'lintas'].includes(r.jenis), lewat = (o.inti[0] - r.x0) * r.d > 0 && (r.akhir - o.inti[0]) * r.d > 0;
+  if (r.jenis === 'perisai') r.hijau = false;
+  const xs = kena ? r.x : lewat ? o.inti[0] : r.akhir, tk = c.di(xs), tr = waktuRaja(o), kontak = Math.max(tk, tr), j = { mulai: kontak - tk, raja: kontak - tr, kontak, lama: c.total, sampai: kontak - tk + c.di(r.akhir) };
+  if (r.jenis === 'lewat' && w !== 'staff') for (let t = 0; t < c.di(r.akhir); t += 8) {
+    const x = r.x0 + r.d * Math.abs(r.x2 - r.x0) * t / c.total, y = r.f(x), z = letakRaja(o, j.mulai + t - j.raja), s = o.s;
+    if (kotakRaja(o, z, 'kebal').some(k => dlm(k, x, y))) { Object.assign(r, { jenis: 'perisai', hijau: false, x, y, akhir: x }); j.kontak = j.mulai + t; break; }
+    if (_P[z.pose].badan.some(b => dlm([z.x + (s > 0 ? -b[2] : b[0]) + 0.15, z.y + b[1] + 0.15, z.x + (s > 0 ? -b[0] : b[2]) - 0.15, z.y + b[3] - 0.15], x, y))) { Object.assign(r, { jenis: 'badan', serempet: true, x, y }); j.kontak = j.mulai + t; break; }
+  }
+  return j;
+}
+/* Tebas: pendekar dan raja mendarat hampir bersamaan. Selisihnya dipilih supaya keduanya tidak bersentuhan di udara; bila tidak ada, serangan dihitung kena tubuh. */
+function jadwalTebas(r, w, o) {
+  const c = waktu(r, w), tr = o.gerak ? LAMA[o.id] : 0; let awal = null;
+  for (const g of o.gerak ? [80, 0, 160, -100, 240, -200, 350, -300, 500, -450, 700] : [0]) {   // g = pendekar mendarat sekian ms setelah raja
+    const m = Math.max(0, tr + g - c.total), raja = Math.max(0, c.total - tr - g), j = { mulai: m, raja, sampai: m + c.total, lama: c.total }; j.kontak = Math.max(j.sampai, raja + tr); let sentuh = null;
+    for (let t = 0; t < c.total && o.gerak; t += 12) { const x = r.x0 + r.d * Math.abs(r.x2 - r.x0) * t / c.total, y = r.f(x), z = letakRaja(o, m + t - raja); if (kotakRaja(o, z, 'kebal').some(k => dlm(k, x, y))) { sentuh = { t: m + t, x, y, perisai: true }; break; } if (kotakRaja(o, z).some(b => dlm([b[0] + 0.15, b[1] + 0.15, b[2] - 0.15, b[3] - 0.15], x, y))) { sentuh = { t: m + t, x, y }; break; } }
+    if (!sentuh) return j; awal ||= [j, sentuh];
+  }
+  const [j, k] = awal; Object.assign(r, k.perisai ? { jenis: 'perisai', hijau: false, x: k.x, y: k.y, akhir: k.x } : { jenis: 'badan', serempet: true, x: k.x, y: k.y }); j.kontak = k.t; return j;
+}
+/* Nilai a yang wajar untuk siswa; dipakai uji dan saat game mengisikan nilai. */
+const NILAI_A = [[1, 12], [1, 8], [1, 6], [1, 5], [1, 4], [1, 3], [2, 5], [1, 2], [3, 5], [2, 3], [3, 4], [1, 1], [4, 3], [3, 2], [2, 1], [3, 1]];
+/* Soal terpandu: buka 'a' (dua akar diberikan) atau 'x2' (a diberikan). Dicari sendiri dari situasinya, jadi tidak ada soal yang ditulis tangan. */
+function pandu(o, w, buka, jauh = 4) {
+  if (w === 'staff') return panduStaff(o); const x0 = asal(w, o), J = jauh, B = Math.floor(ATURAN.arena), L = []; for (let x = Math.max(-B, o.h - J - 2); x <= Math.min(B, o.h + J + 2); x++) if (Math.abs(x - x0) >= 2) L.push(x);
+  const calon = buka === 'a' ? L.map(q => ({ q, n: NILAI_A.map(([m, n]) => nilai([-m / n, x0, q], w, o)) })) : NILAI_A.filter(([m, n]) => n < 5).map(A => ({ A, n: L.map(q => nilai([-A[0] / A[1], x0, q], w, o)) }));
+  let best = null; for (const c of calon) { const k = c.n.filter(r => r.jenis === 'inti').length, b = c.n.filter(r => r.jenis === 'badan').length, n = c.n.length; if (!(k + b)) continue;
+    const skor = (k ? 2 : 0) - Math.abs((k + b) / n - 0.35) * 3 - (c.A ? (c.A[1] > 1 ? 0 : 0.2) + c.A[0] * 0.15 : 0); if (!best || skor > best.skor) best = { ...c, skor, k, b }; }
+  return best && best.k || jauh >= 5 ? best : pandu(o, w, buka, 5) || best;
+}
+/* Nilai a yang membuat titik puncak (xp, yp) melewati (x0, y0), sebagai [pembilang, penyebut] paling sederhana; null bila tidak muat di isian dua angka. */
+function aPuncak(xp, yp, x0, y0) { const v = (yp - y0) / (xp - x0) ** 2; if (!(v > 0 && v < 99)) return null; for (let n = 1; n <= 99; n++) if (Math.abs(v * n - Math.round(v * n)) < 1e-7) return Math.round(v * n) < 100 ? [Math.round(v * n), n] : null; return null; }
+const NILAI_YP = [1, 1.25, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6];
+/* Soal terpandu staff: satu titik puncak yang kena (titik lemah bila bisa) dengan nilai a yang sederhana. */
+function panduStaff(o) {
+  const x0 = asal('staff', o), y0 = ATURAN.senjata.staff.tinggi; let best = null;
+  for (let xp = o.h - 7; xp <= o.h + 7; xp++) for (const yp of NILAI_YP) { const A = xp === x0 ? null : aPuncak(xp, yp, x0, y0); if (!A) continue; const j = nilai([-A[0] / A[1], xp, yp], 'staff', o).jenis; if (j !== 'inti' && j !== 'badan') continue;
+    const k = +(j === 'inti'), skor = k * 100 - (xp === o.inti[0] && yp === o.inti[1] ? 0 : 10) - A[1] - A[0] * 0.5 - (Number.isInteger(yp) ? 0 : 2) - Math.abs(xp - o.inti[0]) * 3; if (!best || skor > best.skor) best = { xp, yp, A, skor, k, b: 1 - k }; }
+  return best;
+}
+/* Situasi adil: ketiga senjata punya jawaban sederhana yang mengenai titik lemah. Situasi lain tidak dipakai. */
+const adil = o => !!o && ['katana', 'crossbow', 'staff'].every(w => { const p = pandu(o, w, 'x2'); return p?.k > 0 || w === 'staff' && (o.kebal.length > 0 || o.inti[1] <= ATURAN.senjata.staff.tinggi) && p?.b > 0; });   // titik lemah di balik perisai atau tidak lebih tinggi dari ORB: titik puncak staff cukup mengenai tubuh
+if (typeof module !== 'undefined') module.exports = { ATURAN, SERANGAN, URUTAN, situasi, asal, nilai, waktu, jadwal, letakRaja, waktuRaja, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };

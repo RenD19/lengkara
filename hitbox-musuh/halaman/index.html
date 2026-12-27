@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Coba hitbox musuh</title>
+<meta name="claude:search" content="Halaman coba rancangan hitbox untuk setiap musuh game fungsi kuadrat. Pilih musuh dan senjata, tulis persamaan sendiri, lalu lihat apakah lintasannya mengenai tubuh, titik lemah, atau perisai. Arena piksel malam dengan grid dan 18 kartu musuh.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1d2347;--ink:#f5f1e3;--pudar:#c3c8e6;--papan:#2c3568;--garis:#5563a8;--badan:#62f08c;--inti:#ffd23c;--kebal:#ff7468;--biru:#8fdcff}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:20px 16px 48px}h1,h2{font-family:"Pixelify Sans","Atkinson Hyperlegible",sans-serif;font-weight:600;line-height:1.1;margin:0}h1{font-size:34px}h2{font-size:26px;margin-top:36px}
+p{margin:6px 0;max-width:70ch}.pudar{color:var(--pudar)}
+.atas{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px;margin-top:16px;align-items:start}
+#cv{width:100%;display:block;border:3px solid var(--garis);image-rendering:pixelated}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;padding:0;margin-bottom:6px}
+.baris{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;color:var(--ink);background:var(--papan);border:2px solid var(--garis);min-height:44px;padding:6px 14px;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:#1d2347;border-color:var(--ink);font-weight:700}
+#tembak{background:var(--inti);color:#1d2347;border-color:var(--inti);font-weight:700;flex:1 1 160px}
+:focus-visible{outline:3px solid var(--biru);outline-offset:2px}
+.rumus{font-size:20px;gap:4px}.rumus i{font-family:Georgia,serif}
+input[type=text]{font:inherit;font-size:19px;width:68px;height:44px;text-align:center;color:#1d2347;background:var(--ink);border:2px solid var(--ink)}
+.geser{display:flex;align-items:center;gap:6px}.geser button{width:44px;padding:0}.geser b{min-width:32px;text-align:center}
+#hasil{min-height:78px;padding:10px 12px;background:var(--papan);border:2px solid var(--garis);margin-top:12px}#hasil b{display:block;font-size:19px}
+.badan{color:var(--badan)}.inti{color:var(--inti)}.kebal,.salah{color:var(--kebal)}
+#daftar{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;margin-top:12px}
+#daftar button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;padding:8px;width:100%}#daftar canvas{width:100%;display:block;image-rendering:pixelated;background:#46508c}#daftar b,#daftar small{display:block}#daftar small{font-size:14px;color:var(--pudar)}#daftar button[aria-pressed=true] small{color:#3c4478}
+label.cek{display:flex;gap:8px;align-items:center;min-height:44px}label.cek input{width:20px;height:20px}
+@media(max-width:480px){#daftar{grid-template-columns:repeat(2,minmax(0,1fr))}.rumus{gap:2px;font-size:18px}input[type=text]{width:56px;font-size:17px}}
+@media(max-width:800px){.atas{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}}
+</style></head><body><main>
+<h1>Coba hitbox musuh</h1>
+<p class="pudar">Rancangan, belum ada di game. Tulis persamaan apa saja; serangan kena bila lintasannya menyentuh kotak musuh.</p>
+<div class="atas"><div><canvas id="cv" width="1144" height="832" role="img" aria-label="Arena dengan grid, musuh, dan lintasan"></canvas>
+<div id="hasil" role="status"></div></div>
+<div>
+<fieldset><legend>Senjata</legend><div class="baris" id="senjata"><button type="button" id="s-crossbow">Crossbow</button><button type="button" id="s-katana">Katana</button><button type="button" id="s-staff">Staff</button></div></fieldset>
+<fieldset><legend>Bentuk persamaan</legend><div class="baris" id="bentuk"><button type="button" id="b-akar">Akar</button><button type="button" id="b-puncak">Puncak</button><button type="button" id="b-umum">Umum</button></div></fieldset>
+<fieldset><legend>Persamaanmu</legend><div class="baris rumus" id="rumus"></div><p class="pudar">Pecahan boleh ditulis −1/2 atau −0,5.</p>
+<div class="baris"><button type="button" id="tembak">Serang</button><button type="button" id="contoh">Contoh titik lemah</button></div></fieldset>
+<fieldset><legend>Letak</legend><div class="baris"><span class="geser" id="g-awal"></span><span class="geser" id="g-x"></span><span class="geser" id="g-y"></span></div></fieldset>
+<label class="cek"><input type="checkbox" id="tampil" checked> Tampilkan kotak</label>
+</div></div>
+<h2>Kotak setiap musuh</h2>
+<p><span class="badan">Hijau</span>: tubuh, damage biasa. <span class="inti">Kuning</span>: titik lemah, damage lebih besar. <span class="kebal">Merah</span>: perisai, serangan tertahan. Senjata, ekor, dan jubah tidak dihitung.</p>
+<div id="daftar"></div>
+</main>
+<script src="data.js"></script><script src="hitbox.js"></script>
+<script>{
+const $=i=>document.getElementById(i),U=52,cv=$('cv'),g=cv.getContext('2d'),X0=-5.5,Y0=-1,Z=2,H=832;
+const WARNA={badan:'#62f08c',inti:'#ffd23c',kebal:'#ff7468'},IMG={},T=v=>String(Math.round(v*100)/100).replace('.',',').replace('-','−');
+let S={id:'direwolf',senjata:'crossbow',bentuk:'akar',awal:-3,x:3,y:0,isi:{akar:['-1/2','-3','3'],puncak:['-1/2','0','4'],umum:['-1/2','0','4,5']},tampil:true},anim=null,hasil=null;
+const SX=x=>(x-X0)*U*Z,SY=y=>H-(y-Y0)*U*Z;
+const baca=t=>{t=String(t).trim().replace(/−/g,'-').replace(',','.');const m=/^([+-]?\d*\.?\d+)(?:\/(\d*\.?\d+))?$/.exec(t);return m&&(!m[2]||+m[2])?+m[1]/(+m[2]||1):NaN};
+const abc=()=>{const [p,q,r]=S.isi[S.bentuk].map(baca);return S.bentuk==='akar'?[p,-p*(q+r),p*q*r]:S.bentuk==='puncak'?[p,-2*p*q,p*q*q+r]:[p,q,r]};
+const lepas=()=>[S.awal,S.senjata==='staff'?1:0],hadap=()=>S.x>=S.awal?-1:1;
+const uji=([a,b,c])=>periksa(x=>a*x*x+b*x+c,lepas(),kotakMusuh(S.id,S.x,S.y,hadap()),{senjata:S.senjata,puncak:a?[-b/2/a,c-b*b/4/a]:null});
+function sprite(c,k,x,y,balik,z){const i=IMG[k],m=GAMBAR[k];if(!i.naturalWidth)return;c.save();c.imageSmoothingEnabled=false;c.translate(x,y);if(balik)c.scale(-1,1);c.drawImage(i,-m[2]*z,-m[3]*z,m[0]*z,m[1]*z);c.restore()}
+function kotak(c,K,fx,fy,l){for(const j of ['badan','kebal','inti'])for(const k of K[j]){const a=[fx(k[0]),fy(k[3]),fx(k[2])-fx(k[0]),fy(k[1])-fy(k[3])];c.fillStyle=WARNA[j]+(j==='badan'?'22':'44');c.fillRect(...a);c.strokeStyle='#10142e';c.lineWidth=l+3;c.strokeRect(...a);c.strokeStyle=WARNA[j];c.lineWidth=l;c.strokeRect(...a)}}
+function gambar(){
+ g.fillStyle='#46508c';g.fillRect(0,0,1144,H);g.fillStyle='#343c70';for(let i=0;i<8;i++){const h=150+90*((i*37)%5)/4;g.fillRect(i*150-20,SY(0)-h,110,h)}
+ g.fillStyle='#262b52';g.fillRect(0,SY(0),1144,H);
+ g.font='700 24px "Atkinson Hyperlegible",sans-serif';g.textAlign='center';g.textBaseline='top';
+ for(let x=-5;x<=5;x++){g.fillStyle=x?'#ffffff30':'#ffffffa0';g.fillRect(SX(x)-1,0,x?2:3,H);g.fillStyle='#f5f1e3';g.fillText(T(x),SX(x)+(x?0:16),SY(0)+8)}
+ g.textAlign='right';g.textBaseline='middle';for(let y=1;y<7;y++){g.fillStyle='#ffffff30';g.fillRect(0,SY(y)-1,1144,2);g.fillStyle='#f5f1e3';g.fillText(T(y),SX(0)-8,SY(y))}g.fillStyle='#ffffffa0';g.fillRect(0,SY(0)-1,1144,3);
+ const s=hadap()<0?1:-1;
+ if(S.senjata==='crossbow'){sprite(g,'h-crossbow',SX(S.awal-s*1.1),SY(0),s<0,Z);sprite(g,'kristal',SX(S.awal),SY(0),false,Z)}else sprite(g,'h-'+S.senjata,SX(S.awal),SY(0),s<0,Z);
+ sprite(g,S.id,SX(S.x),SY(S.y),s<0,Z);
+ const K=kotakMusuh(S.id,S.x,S.y,hadap());if(S.tampil)kotak(g,K,SX,SY,4);
+ const [lx,ly]=lepas();g.fillStyle='#10142e';g.beginPath();g.arc(SX(lx),SY(ly),12,0,7);g.fill();g.fillStyle='#8fdcff';g.beginPath();g.arc(SX(lx),SY(ly),8,0,7);g.fill();
+ if(hasil){const [a,b,c]=hasil.k,f=x=>a*x*x+b*x+c,u=anim?anim.u:1,akhir=hasil.jenis==='awal'?null:hasil.x,w=WARNA[hasil.jenis]||'#ff9d94';
+  if(akhir===null){g.setLineDash([12,10]);jejak(f,X0,-X0,'#ff9d94');g.setLineDash([])}else{const x=lx+(akhir-lx)*u;jejak(f,lx,x,u<1?'#ffffff':w);g.fillStyle='#fff';g.beginPath();g.arc(SX(x),SY(f(x)),u<1?12:10,0,7);g.fill();g.strokeStyle='#10142e';g.lineWidth=3;g.stroke();
+   if(f(x)>7){g.fillStyle='#ffd23c';g.textAlign='center';g.textBaseline='top';g.fillText('▲ y = '+T(f(x)),SX(x),6)}}}
+}
+function jejak(f,a,b,w){for(const [l,c] of [[9,'#10142e'],[5,w]]){g.strokeStyle=c;g.lineWidth=l;g.beginPath();for(let i=0;i<=160;i++){const x=a+(b-a)*i/160;g.lineTo(SX(x),SY(f(x)))}g.stroke()}}
+const NAMA={crossbow:'crystal',katana:'pijakanmu',staff:'ujung tongkat'};
+function pesan(h){const n=HITBOX[S.id],[a,b,c]=h.k,f=x=>a*x*x+b*x+c,K=kotakMusuh(S.id,S.x,S.y,hadap()),atas=Math.max(...K.badan.map(k=>k[3])),p=[lepas()[0],lepas()[1]],y=f(S.x);
+ return {awal:['salah','Belum berangkat',`Di x = ${T(p[0])} persamaanmu bernilai y = ${T(f(p[0]))}, padahal ${NAMA[S.senjata]} di y = ${T(p[1])}.`],
+ tanah:['salah','Jatuh ke tanah',`Lintasanmu menyentuh tanah di x = ${T(h.x)} tanpa mengenai ${n.nama}.`+(y>atas?` Di x = ${T(S.x)} tingginya y = ${T(y)}, di atas kotak yang berakhir di y = ${T(atas)}.`:'')],
+ lewat:['salah','Tidak kena',S.senjata==='staff'?`Titik puncakmu (${T(h.x)}; ${T(h.y)}) belum berada di dalam kotak musuh.`:`Lintasanmu tidak pernah menyentuh kotak ${n.nama}.`],
+ kebal:['kebal','Tertahan',S.id==='moonguard'?`Perisainya menahan serangan di (${T(h.x)}; ${T(h.y)}). Lewat di atas y = 1,5 lalu turun ke bahunya.`:`Dada Ren kebal. Incar retakan di sayapnya.`],
+ badan:['badan','Kena tubuh',`Lintasanmu masuk ke tubuh ${n.nama} di (${T(h.x)}; ${T(h.y)}). Titik lemahnya: ${n.titikLemah}.`],
+ inti:['inti','Kena titik lemah!',`Lintasanmu melewati ${n.titikLemah} ${n.nama}. Damage lebih besar.`]}[h.jenis]}
+function tulis(k,j,t){const e=$('hasil');e.textContent='';const b=document.createElement('b');b.className=k;b.textContent=j;e.append(b,t)}
+function kosong(){hasil=null;anim=null;const u=UJI[S.id];tulis('',HITBOX[S.id].nama,`Tulis persamaan yang berangkat dari ${NAMA[S.senjata]} di (${T(lepas()[0])}, ${T(lepas()[1])}). Dengan crossbow, tebakan asal mengenai tubuhnya ${u[0]} dari 100 kali.`);gambar()}
+function serang(){const k=abc();if(k.some(v=>!Number.isFinite(v))||!k[0]){tulis('salah','Persamaan belum lengkap','Isi semua kotak dengan angka, dan a tidak boleh 0.');return}
+ hasil={...uji(k),k};const selesai=()=>{anim=null;gambar();tulis(...pesan(hasil))};if(hasil.jenis==='awal'||matchMedia('(prefers-reduced-motion:reduce)').matches)return selesai();
+ const h=hasil,t0=performance.now(),A=anim={u:0};tulis('','Meluncur…','');const maju=t=>{if(anim!==A||hasil!==h)return;A.u=Math.max(0,Math.min(1,(t-t0)/900));gambar();A.u<1?requestAnimationFrame(maju):selesai()};requestAnimationFrame(maju)}
+function contoh(){const s=hadap()<0?1:-1,P=[[1,6],[1,5],[1,4],[1,3],[2,5],[1,2],[3,5],[2,3],[3,4],[1,1],[4,3],[3,2],[2,1],[3,1],[4,1]],[lx,ly]=lepas(),L=[];
+ for(const [n,d] of P){const a=-n/d;if(S.senjata==='staff'){if(n!==1||d!==1)continue;for(let h=2;h<20;h++)for(let k=1.25;k<7;k+=.25){const v=lx+s*h/2,A=(ly-k)/(v-lx)**2;if(uji([A,-2*A*v,A*v*v+k]).jenis==='inti')L.push([A,v,k,'p',(h%2?6:0)+(k%1?k%.5?9:4:0)])}}else for(let i=2;i<24;i++){const r=lx+s*i/2;if(uji([a,-a*(lx+r),a*lx*r]).jenis==='inti')L.push([`-${n}/${d}`,lx,r,'a',(i%2?20:0)+n+d])}}
+ if(!L.length)return tulis('salah','Tidak ada contoh','Dari letak ini titik lemahnya tidak bisa dicapai dengan angka sederhana. Pindahkan musuh atau titik berangkatnya.');
+ L.sort((a,b)=>a[4]-b[4]);const [t,p,q,j]=L[0],a=typeof t==='number'?t:baca(t);let h,k;if(j==='a'){h=(p+q)/2;k=-a*((p-q)/2)**2}else{h=p;k=q}
+ const w=x=>String(Math.round(x*1e4)/1e4).replace('.',','),pec=x=>{for(let d=1;d<=1500;d++)if(Math.abs(x*d-Math.round(x*d))<1e-9)return d===1?w(x):Math.round(x*d)+'/'+d;return w(x)},A=pec(a);
+ if(j==='p'&&S.bentuk==='akar')S.bentuk='puncak';S.isi.puncak=[A,pec(h),pec(k)];S.isi.umum=[A,pec(-2*a*h),pec(a*h*h+k)];if(j==='a')S.isi.akar=[A,pec(p),pec(q)];segarkan();serang()}
+function segarkan(){for(const s of ['crossbow','katana','staff'])$('s-'+s).ariaPressed=S.senjata===s;for(const b of ['akar','puncak','umum'])$('b-'+b).ariaPressed=S.bentuk===b;$('tampil').checked=S.tampil;
+ const v=S.isi[S.bentuk],n=(i,l)=>`<input type="text" id="i${i}" autocomplete="off" aria-label="${l}">`,x='<i>x</i>';
+ $('rumus').innerHTML='<i>y</i> = '+(S.bentuk==='akar'?`${n(0,'a')}(${x} − ${n(1,'akar pertama')})(${x} − ${n(2,'akar kedua')})`:S.bentuk==='puncak'?`${n(0,'a')}(${x} − ${n(1,'x puncak')})² + ${n(2,'y puncak')}`:`${n(0,'a')}${x}² + ${n(1,'b')}${x} + ${n(2,'c')}`);
+ for(let i=0;i<3;i++){const e=$('i'+i);e.value=v[i].replace('-','−');e.oninput=()=>{S.isi[S.bentuk][i]=e.value};e.onkeydown=k=>{if(k.key==='Enter')serang()}}
+ geser('g-awal',{crossbow:'Crystal',katana:'Pijakan',staff:'Pijakan'}[S.senjata]+' x','awal',-5,5);geser('g-x','Musuh x','x',-5,5);const ud=HITBOX[S.id].udara;$('g-y').hidden=!ud;$('g-y').style.display=ud?'':'none';geser('g-y','Musuh y','y',1,5);
+ for(const b of $('daftar').children)b.ariaPressed=b.dataset.id===S.id;kosong()}
+function geser(el,t,k,a,b){const e=$(el);e.innerHTML=`<span></span><button type="button" id="${el}-k" aria-label="Kurangi ${t}">−</button><b></b><button type="button" id="${el}-t" aria-label="Tambah ${t}">+</button>`;e.firstChild.textContent=t;const tulisB=()=>e.querySelector('b').textContent=T(S[k]);tulisB();const jauh=v=>k==='y'||Math.abs((k==='x'?v:S.x)-(k==='awal'?v:S.awal))>=2;
+ const ubah=d=>{let v=S[k]+d;while(v>=a&&v<=b&&!jauh(v))v+=d;if(v<a||v>b)return;S[k]=v;tulisB();kosong()};$(el+'-k').onclick=()=>ubah(-1);$(el+'-t').onclick=()=>ubah(1)}
+for(const s of ['crossbow','katana','staff'])$('s-'+s).onclick=()=>{S.senjata=s;if(s==='staff'&&S.bentuk==='akar')S.bentuk='puncak';segarkan()};
+for(const b of ['akar','puncak','umum'])$('b-'+b).onclick=()=>{S.bentuk=b;segarkan()};
+$('tembak').onclick=serang;$('contoh').onclick=contoh;$('tampil').onchange=e=>{S.tampil=e.target.checked;gambar()};
+const ID=Object.keys(HITBOX).filter(k=>k!=='aturan');
+$('daftar').innerHTML=ID.map(k=>`<button type="button" data-id="${k}" id="m-${k}"><canvas width="400" height="300" aria-hidden="true"></canvas><b>${HITBOX[k].nama}</b><small>Level ${HITBOX[k].level} · titik lemah: ${HITBOX[k].titikLemah}</small></button>`).join('');
+function kartu(k){const c=$('m-'+k).firstChild.getContext('2d'),m=GAMBAR[k],z=Math.min(2.2,370/m[0],280/m[1]),ox=200-(m[0]/2-m[2])*z,oy=292-(m[1]-m[3])*z;c.clearRect(0,0,400,300);sprite(c,k,ox,oy,false,z);kotak(c,kotakMusuh(k,0,0),v=>ox+v*U*z,v=>oy-v*U*z,3)}
+$('daftar').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.id=b.dataset.id;const u=HITBOX[S.id].udara;S.y=u?(S.id==='ren-berserk'?2:3):0;if(S.id==='ren-berserk'){S.x=1;S.awal=-4}segarkan();cv.scrollIntoView({block:'center',behavior:'smooth'})};
+const mulai=d=>{if(d&&d.S&&HITBOX[d.S.id])S=d.S;segarkan()};
+for(const k of Object.keys(GAMBAR)){const i=IMG[k]=new Image();i.onload=()=>{if(HITBOX[k])kartu(k);gambar()};i.src='sprite/'+k+'.png'}
+window.claude?.hot?.snapshot(()=>({S}));if(window.claude?.hot?.ready)window.claude.hot.ready(mulai);else mulai(window.claude?.hot?.data);
+}</script></body></html>

@@ -1,0 +1,8 @@
+/* node uji-orb.js : apakah persamaan staff yang tidak melewati kristal (ORB di akar) bisa menjadi jalan pintas?
+   Untuk tiap situasi: damage terbaik lewat kristal, dibanding damage terbaik bila ORB terbentuk di akar, untuk a landai sampai curam. */
+const R = require('../halaman/aturan.js'), A = R.ATURAN, S = A.senjata.staff, D = { inti: S.inti, badan: S.badan, lintas: S.lintas };
+const LA = [[1, 20], [1, 8], [1, 4], [1, 2], [1, 1], [2, 1], [4, 1], [10, 1], [50, 1], [99, 1]], T = {}; let n = 0, lebih = 0, gagal = 0, terbalik = 0;
+for (const id in R.SERANGAN) for (let h = -12; h <= 12; h++) for (const s of [1, -1]) for (let v = 0; v < R.SERANGAN[id].inti.length; v++) { const o = R.situasi(id, h, s, v); if (!R.adil(o)) continue; n++; const p = R.pandu(o, 'staff'), penuh = p.k ? S.inti : S.badan;
+  for (const [m, k] of LA) { let best = 0; for (let xp = h - 7; xp <= h + 7; xp++) for (const yp of [0.5, 0.75, ...R.NILAI_YP]) { const r = R.nilai([-m / k, xp, yp], 'staff', o); if (r.gagal) { gagal++; continue; } if (!r.kecil) continue; if (Math.abs(r.f(r.x0)) > 1e-6 || Math.abs(r.f(r.x2)) > 1e-6 || (r.puncak[0] - r.x0) * r.d <= 0) terbalik++; R.jadwal(r, 'staff', o); best = Math.max(best, Math.round((D[r.jenis] || 0) * S.orbMeleset)); }
+    const t = T[m + '/' + k] = T[m + '/' + k] || { penuh: 0, kecil: 0 }; t.penuh += penuh; t.kecil += best; if (best >= penuh) lebih++; } }
+console.log('situasi', n, '| ORB di akar menyamai kristal:', lebih, '| gagal', gagal, '| akar salah', terbalik); for (const k in T) console.log('a = -' + k.padEnd(5), 'terbaik lewat kristal', (T[k].penuh / n).toFixed(1), '| terbaik ORB di akar', (T[k].kecil / n).toFixed(1));

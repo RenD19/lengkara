@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Duel bebas Level 2: Dire Wolf, Moon Guard, Werewolf King</title>
+<meta name="claude:search" content="Purwarupa pertarungan bebas melawan Dire Wolf, Moon Guard, lalu Werewolf King untuk belajar fungsi kuadrat. Pemain memilih katana, crossbow, atau staff, menyusun persamaan bentuk akar atau bentuk puncak, lalu mengenai bayangan musuh di titik kontak. Arena piksel kastil malam, dengan daftar hitbox tiap pose dan aturan rancangannya.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gaya.css"></head><body>
+<section id="duel" data-mode="buka" aria-label="Pertarungan">
+  <div id="arena"><canvas id="cv" role="img" aria-label="Arena dengan grid, pendekar, musuh, bayangan sasaran, dan daerah bahaya"></canvas>
+    <div id="layar">
+      <h1>Duel bebas Level 2</h1>
+      <p id="layarTeks">Kenai <b class="biru">bayangan</b> musuh: di situlah ia berada saat seranganmu tiba. <b class="kuning">Titik lemah</b> menghentikan serangannya. Dengan katana, kamu juga bisa menebas dari <b class="hijau">daerah hijau</b>. Jangan berakhir di <b class="merah">daerah merah</b>.</p>
+      <div class="baris" id="awal" role="group" aria-label="Mulai melawan"></div>
+      <div class="baris" id="tingkat" role="group" aria-label="Tingkat"></div>
+      <div class="baris"><button type="button" id="mulai" class="utama">Mulai</button><button type="button" id="mulai2" hidden>Mulai dari awal</button></div>
+    </div>
+  </div>
+  <div id="panel">
+    <div id="kiri"><p id="kata" role="status"></p><div id="rumus"></div><p id="sederhana"></p></div>
+    <div id="kanan"><div id="tombol"></div><div id="aksi"></div></div>
+  </div>
+</section>
+<main>
+  <h2>Tiga lawan berurutan</h2>
+  <ol>
+    <li><b>Dire Wolf</b> gesit dan rendah. Titik lemahnya kalung di dadanya.</li>
+    <li><b>Moon Guard</b> membawa perisai. Serangan yang menyentuh kotak biru perisai lebih dulu tertahan tanpa damage. Titik lemahnya pelindung bahu di belakang perisai, jadi lintasannya perlu lewat di atas perisai.</li>
+    <li><b>Werewolf King</b> dengan dua fase.</li>
+  </ol>
+  <p>HP pendekar kembali penuh setiap lawan baru datang. Crystal ULTIMATE dan tenaga Charge tetap terbawa. Bila tumbang, pertarungan diulang dari lawan itu. Di layar awal kamu bisa langsung memilih lawannya.</p>
+  <h2>Satu giliran</h2>
+  <ol id="alur">
+    <li><b>Musuh menunjukkan rencananya.</b> Bayangan biru, titik lemah kuning, dan daerah bahaya merah tampil sebelum siswa menjawab.</li>
+    <li><b>Siswa memilih senjata</b> dari ikon gear. Giliran pertama memakai katana, giliran berikutnya memakai senjata terakhir.</li>
+    <li><b>Siswa mengisi persamaannya:</b> a, x₁, dan x₂ untuk katana dan crossbow, atau a, xₚ, dan yₚ untuk staff, lalu menekan Serang, ULTIMATE, atau Charge. Semua lintasan yang kena diterima.</li>
+    <li><b>Keduanya bergerak bersamaan.</b> Waktu berangkatnya diatur supaya musuh dan serangan tiba di bayangan pada saat yang sama.</li>
+    <li><b>Musuh selalu mengincar tempat pendekar berdiri.</b> Bila giliran berakhir di daerah merah, dua soal menghindar muncul. Jawaban yang salah membuat pendekar kena damage dan terpental.</li>
+    <li><b>Sapuan lantai harus dilompati.</b> Wild Dash, Half-Moon Wave, Hunter's Mark, dan Crescent Claw hanya lolos dengan lompatan katana atau Charge setinggi 1 kotak. Crossbow dan staff tetap bisa menembak, tetapi pasti kena dan terpental.</li>
+    <li><b>Tebas.</b> Setiap kali katana mendarat di daerah hijau, tiga soal hitung cepat muncul, satu tebasan tiap jawaban benar. Ini berlaku juga setelah serangannya mengenai musuh di udara.</li>
+  </ol>
+  <h2>Cek poin</h2>
+  <p id="cek"></p>
+  <h2>Tiga senjata, dua bentuk persamaan</h2>
+  <div id="senjataTabel"></div>
+  <p>Katana dan crossbow memakai <i class="v">y</i> = <i class="v">a</i>(<i class="v">x</i> − <i class="v">x</i><sub>1</sub>)(<i class="v">x</i> − <i class="v">x</i><sub>2</sub>). Staff memakai <i class="v">y</i> = <i class="v">a</i>(<i class="v">x</i> − <i class="v">x</i><sub>p</sub>)<sup>2</sup> + <i class="v">y</i><sub>p</sub>, dan lintasannya perlu melewati ORB, tempat kristalnya melayang: 1 kotak di depan dan 1 kotak di atas kaki pendekar. Setelah titik puncaknya dipilih, hanya ada satu nilai <i class="v">a</i> yang melewati ORB. Bila tidak lewat, ORB terbentuk di akar persamaannya, di sisi pendekar, dan damagenya tinggal <span id="nOrb"></span>, termasuk tambahan Charge dan ULTIMATE. Garis merah menunjukkan selisihnya. Persamaan yang tidak punya dua akar belum bisa ditembakkan, dan giliran tidak hilang. ORB menyala dan mengikuti pendekar selama ada tenaga Charge.</p>
+  <p>Setelah ketiga senjata pernah kena, ULTIMATE terbuka (+<span id="nUlt"></span> damage).</p>
+  <h2>Serangan tiap musuh</h2>
+  <p>Tiap serangan hanya berisi tempat musuh, titik lemah, dan daerah bahaya. Arenanya datar tanpa penghalang, dari <i class="v">x</i> = −12 sampai 12, dan tampilannya bergeser mengikuti pertarungan. Origin Stone menandai (0, 0). Siswa bebas bertarung jauh darinya, tetapi angkanya membesar, jadi satu peringatan muncul saat ia pertama kali lebih dari 5 kotak dari sana. Serangan musuh tidak melemparnya lebih jauh dari batas itu; hanya lompatannya sendiri yang bisa. Tidak ada soal atau pengecoh yang ditulis.</p>
+  <div id="seranganTabel"></div>
+  <h2>Hitbox tiap pose</h2>
+  <p><b class="hijau">Hijau</b> adalah tubuh. <b class="kuning">Kuning</b> adalah titik lemah: kalung Dire Wolf, bahu belakang Moon Guard, lalu wajah Werewolf King selama memegang crossbow dan permata di cakarnya. <b class="biru">Biru</b> adalah perisai yang menahan serangan. Jubah, rambut, dan crossbow tidak dihitung.</p>
+  <div id="pose"></div>
+  <h2>Hasil uji komputer</h2>
+  <div id="uji"></div>
+</main>
+<script src="hitbox-raja.js"></script><script src="aturan.js"></script><script src="gambar.js"></script><script src="proyektil-vertex.js"></script><script src="duel.js"></script><script src="penjelasan.js"></script>
+</body></html>

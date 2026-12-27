@@ -1,0 +1,40 @@
+# Usulan Claude dan hal yang masih terbuka
+
+Belum ada yang disetujui j di halaman ini. Bila j setuju, pindahkan ke [keputusan.md](keputusan.md).
+
+## Sudah terpasang di purwarupa, menunggu j mencoba
+
+| Hal | Pilihan sekarang |
+|---|---|
+| Semua angka damage dan HP | Lihat [rancangan.md](rancangan.md); sumbernya `purwarupa/halaman/aturan.js` |
+| Balasan ke katana | 30 (raja), 15 (Dire Wolf), 20 (Moon Guard) |
+| Daerah mendarat musuh | 1,25 kotak ke tiap sisi; tebasan sampai 2,25 kotak |
+| Terpental | 3 kotak, tidak pernah membawa pendekar menjauh lewat 5 kotak dari Origin Stone |
+| Lolos dari sapuan | Lompatan setinggi 1 kotak |
+| Penembak saat sapuan | Tetap kena walau mengenai titik lemah |
+| Staff tanpa ORB | Damage 30%, termasuk Charge dan ULTIMATE; ORB di akar pada sisi pendekar |
+| Persamaan staff tanpa dua akar | Belum ditembakkan, giliran tidak hilang |
+| Cek poin raja | HP 210, 140, 70 |
+| Berganti lawan | HP pendekar penuh lagi; crystal dan Charge terbawa |
+| ULTIMATE | Terbuka setelah tiga senjata pernah kena, +40 |
+| Bantuan | Giliran 1 dan 2 hanya satu nilai; kembali setelah 2 giliran tanpa kena |
+| Tingkat kesulitan | Mudah, Normal, Sulit seperti di rancangan.md |
+
+## Diusulkan, belum terpasang
+
+- Anak judul "Duel Parabola". Lengkara berarti "mustahil" menurut [KBBI](https://kbbi.web.id/lengkara) dan jarang dikenal siswa, jadi anak judul menjelaskan isi gamenya.
+- Mendorong pendekar 2 kotak setelah 2 giliran di tempat yang sama. Diusulkan sebelum j meminta boss selalu mengincar dan membuat terpental, jadi mungkin tidak perlu lagi.
+- Arena Level 1, 3, dan 4 dari versi lama ([gambar](../arsip/arena-lama/)). Serangan musuh di gambar itu masih andaian.
+
+## Masalah yang sudah diketahui
+
+- **Satu lintasan masih terlalu sering berhasil.** Katana dengan a = −3 dan jarak akar 3,5 mengenai musuh di 83% dari 936 situasi, dan di 70% ia juga berakhir di tempat aman. Kebanyakan bisa jadi hanya kena tubuh, yang dibalas musuh.
+- **Tebasan bisa melewatkan latihan nilai a.** Pada Moonlit Leap dan Savage Lunge, lompatan 1 kotak pun cukup.
+- **Siswa lemah yang hanya memakai crossbow** tumbang 8,8 kali melawan raja di simulasi. Yang berganti senjata tumbang 0,2 kali.
+- **Titik lemah yang rendah** (Wild Dash, Moon Howl) tidak bisa dikenai puncak staff dengan damage penuh.
+- **Panah penanda** hanya melewati raja di 3 dari 6 serangannya.
+- **Pijakan di atas y = 0**, seperti di Level 3 lama, membuat kaki pendekar bukan akar. Bentuk akar saja tidak cukup di sana.
+
+## Belum diuji
+
+Siswa sungguhan, vivo Y21 asli, dan Smartboard. Semua angka hasil sejauh ini dari simulasi atau peramban komputer.
