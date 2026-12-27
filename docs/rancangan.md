@@ -56,7 +56,7 @@ ULTIMATE menambah 40.
 - Sapuan lantai harus dilompati: Wild Dash, Half-Moon Wave, Hunter's Mark, Crescent Claw. Crossbow dan staff tetap boleh menembak, tetapi pasti kena damage. **[j]**
 - Titik lemah menghentikan serangan musuh, kecuali sapuan yang sudah dilepas. **[usulan]**
 - Setiap pose punya hitbox sendiri. **[j]**
-- Kotak hitbox hanya tampil di versi uji coba. **[j]**
+- Kotak hitbox hanya tampil di versi uji coba. Bayangan musuh dan tanda titik lemah tetap terlihat di semua versi. **[j]**
 
 ## Arena
 
