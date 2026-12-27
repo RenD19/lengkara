@@ -29,7 +29,9 @@ i.v{font-family:Georgia,"Times New Roman",serif;font-style:italic}sub,sup{font-s
 #menu{position:absolute;z-index:5;left:0;right:0;bottom:calc(100% + 6px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;background:var(--bg);border:2px solid var(--emas)}#menu button{min-height:84px;line-height:1.2;padding:6px 4px}
 
 /* layar awal dan layar selesai: panel soal tidak dipakai, jadi arena memakai seluruh tinggi */
-#duel:is([data-mode=buka],[data-mode=usai]) #panel{display:none}#mulai{position:sticky;bottom:0;flex:none}#awal{display:flex;flex-direction:column;gap:10px}#awal .baris{align-items:center}#awal .baris b{flex-basis:100%;color:var(--pudar);font-weight:400;margin-bottom:-6px}
+#duel:is([data-mode=buka],[data-mode=usai]) #panel{display:none}
+/* layar pendek: tombol Mulai harus terlihat tanpa menggulir */
+@media(max-height:640px){#duel[data-mode=buka] #layarTeks,#ketTingkat{display:none}}#awal{display:flex;flex-direction:column;gap:10px}#awal .baris{align-items:center}#awal .baris b{flex-basis:100%;color:var(--pudar);font-weight:400;margin-bottom:-6px}
 /* Nenek Parabela: potret di samping kalimatnya */
 .nenek{display:flex;align-items:center;gap:10px;text-align:left;max-width:560px}.nenek>i{flex:none;width:64px;height:64px;background:#4a3350 url(sprite/potret-nenek.png) calc(var(--p)*-64px) 0;border:2px solid var(--garis);box-sizing:content-box;image-rendering:pixelated;transform:scaleX(-1)}
 #duel[data-mode=dialog] #tombol{visibility:hidden}

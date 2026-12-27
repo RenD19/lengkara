@@ -221,6 +221,6 @@ Permintaan j: "Masukkan level 1 ke versi uji coba. Termasuk tutorial nenek". Has
 | Siswa lemah | Terbantu | Katana saja: 4, 6, lalu 16 giliran untuk ketiga lawan; tumbang rata-rata 0,25 kali, hanya melawan shaman | ✅ simulasi |
 | Siswa kuat | Bisa melewati latihan | Katana saja: 2, 3, lalu 6 giliran; tombol Lewati latihan ada di tiap langkah | ✅ simulasi |
 | Lintasan yang selalu menang | Mungkin | Terbukti ada, lihat usulan.md | ⚠️ |
-| Perangkat | Layar awal perlu dicek di 360×670 | Muat tanpa gulir di 360×670, 820×1080, 1366×700; di 360×560 layar awal bisa digulir | ⏳ vivo Y21, Smartboard |
+| Perangkat | Layar awal perlu dicek di 360×670 | Muat tanpa gulir di 360×670, 820×1080, 1366×700; di 360×560 teks pembuka disembunyikan supaya tombol Mulai terlihat | ⏳ vivo Y21, Smartboard |
 
 HP Archer mula-mula 60: siswa kuat menang dalam 1,2 giliran sehingga soal terpandu kedua tidak pernah muncul. Dinaikkan ke 100, dan Petarung dari 90 ke 120.
