@@ -16,7 +16,7 @@ Belum ada yang disetujui j di halaman ini. Bila j setuju, pindahkan ke [keputusa
 | Persamaan staff tanpa dua akar | Belum ditembakkan, giliran tidak hilang |
 | Cek poin raja | HP 210, 140, 70 |
 | Berganti lawan | HP pendekar penuh lagi; crystal dan Charge terbawa |
-| ULTIMATE | +40, terbuka saat 4 slot combo penuh |
+| ULTIMATE | +30, terbuka saat 3 slot combo penuh |
 | Bantuan | Giliran 1 dan 2 hanya satu nilai; kembali setelah 2 giliran tanpa kena |
 | Senjata di Level 1 | Hanya katana di Mudah dan Normal. Tiga senjata di Sulit, mengikuti keinginan j agar Sulit memakai ketiganya di level mana pun |
 | HP lawan Level 1 | Goblin Archer 100, Goblin Petarung 120, Goblin Shaman 200 (terbang mulai 100) |

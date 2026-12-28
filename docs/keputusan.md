@@ -61,7 +61,7 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | Tanggal | Keputusan |
 |---|---|
 | 28 Des 12.12 | Combo dari bentuk lintasan berbeda dipasang di versi coba terpisah, termasuk Level 1 (pilihan di kartu). |
-| 28 Des 12.13 | Jumlah slot 4, dan serangan a > 0 memakai setengahnya, 2 slot. j: "Setuju" |
+| 28 Des 12.25 | "Ganti cost nya menjadi 1 charge combo saja. Combo tetap max 3" Biaya ini untuk serangan a > 0. Menggantikan persetujuan pukul 12.13 atas 4 slot dan biaya 2 slot. |
 
 ## Aturan dari game sebelumnya yang masih dipakai di purwarupa
 

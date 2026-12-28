@@ -32,8 +32,8 @@ const ATURAN = {
   pental: 3,                             // serangan raja yang mengenai tempat pendekar melemparnya sejauh ini (kotak), menjauhi raja; di tepi arena ia terlempar melewati raja
   sapu: { tinggi: 1 },                   // serangan yang menyapu lantai: lompatan (katana atau Charge) setinggi ini lolos; yang menembak dari lantai pasti terkena damage dan terpental (aturan j)
   penanda: 6,                            // damage panah penanda crossbow: lurus ke titik lemah di bayangan, ditembakkan sebelum raja bergerak, menembus tubuh dan medan
-  charge: 20, chargeMaks: 40, ultimate: 40, damageJatuh: 6, waktuHitung: 9,
-  combo: 4,                              // banyak slot combo (aturan j): sebanyak ini bentuk lintasan berbeda yang mengenai titik lemah membuka ULTIMATE
+  charge: 20, chargeMaks: 40, ultimate: 30, damageJatuh: 6, waktuHitung: 9,
+  combo: 3,                              // banyak slot combo (aturan j): sebanyak ini bentuk lintasan berbeda yang mengenai titik lemah membuka ULTIMATE
   bantuanSetelah: 2,                     // sekian giliran beruntun tanpa kena, satu atau dua nilai diisikan
 };
 /* SERANGAN RAJA. Jarak ditulis dari kaki pendekar (h), positif ke arah raja.

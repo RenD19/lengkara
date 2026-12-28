@@ -247,3 +247,7 @@ Giliran untuk tiga lawan, kuat / sedang / lemah (simulasi, 400 permainan; pengul
 | Pemahaman konsep dan motivasi naik | Belum terukur | menunggu siswa |
 
 Layar akhir kini menulis banyak bentuk berbeda dan ULTIMATE yang dipakai; giliran ULTIMATE pertama tersimpan di REKAP. Skrip: `skrip/combo.js`, `skrip/uji-combo.js`.
+
+### Kembali ke 3 slot (2026-12-28)
+
+j: "Ganti cost nya menjadi 1 charge combo saja. Combo tetap max 3". ULTIMATE menjadi 30, seperti di kartu yang dipilih j. Ini menggantikan 4 slot di atas; tampilan dan aturan pengisiannya sama. Simulasi (800 dan 400 permainan): Level 1 10,0 / 15,1 / 23,1 giliran, Level 2 11,4 / 15,0 / 22,2 untuk siswa kuat / sedang / lemah. Pengulang satu lintasan tetap 0 ULTIMATE. Biaya 1 slot untuk serangan a > 0 belum ikut disimulasikan.
