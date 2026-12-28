@@ -1,4 +1,4 @@
-# Purwarupa Lengkara: Level 1 dan 2
+# Purwarupa Lengkara: Level 1 sampai 3
 
 Buka `halaman/index.html` di peramban. Di bawah permainannya ada penjelasan aturan dan hitbox tiap pose.
 
@@ -7,6 +7,8 @@ Buka `halaman/index.html` di peramban. Di bawah permainannya ada penjelasan atur
 | `aturan.js` | Semua angka, serangan musuh, dan penilaian lintasan |
 | `hitbox-raja.js` | Hitbox tiap pose Dire Wolf, Moon Guard, dan Werewolf King |
 | `hitbox-level1.js` | Hitbox boneka jerami dan goblin Level 1 |
+| `hitbox-level3.js` | Hitbox Mountain Hawk, Griffin, dan Mountain Wyvern |
+| `gunung.js` | Level 3: arena gunung, batu dan bukit penghalang, dialog, penutup staff |
 | `latihan.js` | Latihan Nenek Parabela dan tombol Tanya Nenek |
 | `arena-level1.js` | Halaman Nenek, hutan goblin, dan jebakan gantung |
 | `duel.js` | Jalannya pertarungan dan isian persamaan |
@@ -23,7 +25,7 @@ Perlu Node. Skrip yang membuka peramban juga perlu Playwright.
 ```
 node skrip/uji.js rain step low         # semua persamaan untuk serangan yang disebut; tanpa nama = semuanya, beberapa menit
 node skrip/uji-orb.js                   # staff yang tidak melewati kristal
-node skrip/seimbang.js '{}' 1500 raja   # simulasi siswa di permainan pertama (katana saja); ULANG=1 = main ulang dengan ketiga senjata; juga archer, petarung, shaman, serigala, penjaga
+node skrip/seimbang.js '{}' 1500 raja   # simulasi siswa di permainan pertama (katana saja); ULANG=1 = main ulang dengan ketiga senjata; juga archer, petarung, shaman, serigala, penjaga, hawk, griffin, wyvern
 node skrip/ulang-bentuk.js penjaga katana 200   # siswa yang mengulang satu lintasan terus
 node skrip/bot.js /tmp/hasil/ archer    # memainkan halaman di 3 ukuran layar, mulai dari lawan ini
 node skrip/uji-combo.js /tmp/w/         # aturan combo di halaman, 3 ukuran layar

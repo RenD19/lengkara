@@ -58,10 +58,21 @@ Belum ada yang disetujui j di halaman ini. Bila j setuju, pindahkan ke [keputusa
 | Bila tidak ada tempat di arah itu | Boss berpindah sisi dulu, lalu mendorong atau menarik dari sana |
 | Kapan tidak marah | Saat berganti fase, tumbang, atau hanya kena tubuh dan tebasan. Musuh kecil tidak marah |
 
-Rancangan untuk boss yang belum ada di Lengkara:
+Rancangan tahap berikutnya (Twin Gust sudah terpasang di versi coba Level 3):
 
 - **Mountain Wyvern, Twin Gust:** dua kepakan berturut-turut, misalnya 3 satuan ke kiri lalu 1 satuan ke kanan. Siswa menjumlahkan dua bilangan bulat untuk menemukan tempat barunya. Jumlahnya tidak boleh 0.
 - **Ren, Echo:** ia meniru salah satu reaksi boss sebelumnya (Royal Roar, Soul Pull, Spirit Gale, atau Twin Gust), sesuai perannya sebagai gema. Namanya tampil lebih dulu supaya siswa bisa menebak arahnya.
+
+### Level 3 (versi coba terpisah)
+
+**Berbeda dari keputusan j 23 Des, perlu dipilih j.** Di game sebelumnya, pijakan bertingkat dipakai mulai Level 3 (platform batu melayang dan bukit buatan Mountain Wyvern). Di versi coba ini lantainya datar, dan platform serta bukit menjadi penghalang lintasan. Alasannya: siswa menulis bentuk akar, jadi kaki pendekar harus di y = 0. Bila pendekar berdiri di y = 2, kakinya bukan akar dan bentuk itu tidak bisa langsung dipakai. Pijakan bertingkat bisa dibuat bila siswa memakai bentuk puncak atau bentuk umum di Level 3.
+
+| Hal lain | Pilihan sekarang |
+|---|---|
+| Penutup staff | Meteor ke titik puncak di titik lemah. Rancangan lama memakai gapura batu |
+| Wing Gust dan kemarahan Wyvern | Mendorong bilangan bulat, tanpa damage |
+| Serangan menukik | Lintasan musuh terbuka ke atas (a > 0); siswa menyerang dari bawah dengan a < 0 atau lewat bawah tanah |
+| HP, damage, dan balasan | Lihat [rancangan.md](rancangan.md) |
 
 ## Bagian Level 1 lama yang belum masuk
 
@@ -82,6 +93,8 @@ Rancangan untuk boss yang belum ada di Lengkara:
 - **Satu lintasan masih terlalu sering berhasil.** Katana dengan a = −3 dan jarak akar 3,5 mengenai musuh di 83% dari 936 situasi, dan di 70% ia juga berakhir di tempat aman. Kebanyakan bisa jadi hanya kena tubuh, yang dibalas musuh.
 - **Tebasan bisa melewatkan latihan nilai a.** Pada Moonlit Leap dan Savage Lunge, lompatan 1 kotak pun cukup.
 - **Siswa lemah yang hanya memakai crossbow** tumbang 8,8 kali melawan raja di simulasi. Yang berganti senjata tumbang 0,2 kali.
+- **Level 3 juga punya lintasan yang sering kena.** Katana a = −1/3 dengan jarak akar 6½ mengenai musuh di 85% situasi Mountain Wyvern dan sekitar 64% seluruh Level 3. Siswa yang terus mengulangnya tetap kalah cepat: melawan Wyvern butuh 26 giliran dan tumbang 3,9 kali.
+- **Siswa lemah dengan satu senjata melawan Mountain Wyvern** tumbang 2,9 kali (katana) atau 4,1 kali (crossbow) di simulasi permainan pertama; yang berganti senjata 1,2 kali.
 - **Titik lemah yang rendah** (Wild Dash, Moon Howl) tidak bisa dikenai puncak staff dengan damage penuh.
 - **Panah penanda** hanya melewati raja di 3 dari 6 serangannya.
 - **Pijakan di atas y = 0**, seperti di Level 3 lama, membuat kaki pendekar bukan akar. Bentuk akar saja tidak cukup di sana.

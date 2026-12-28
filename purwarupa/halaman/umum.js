@@ -2,7 +2,7 @@
    Mudah: langkah 1 menulis bentuk asalnya (akar untuk katana dan crossbow, puncak untuk staff), langkah 2 menjabarkannya. Normal dan Sulit langsung a, b, c.
    Isian di G.E tetap satu tempat; persamaan() mengubahnya ke bentuk senjata, jadi serangan, combo, dan damage memakai aturan yang sama dengan mode rumus. */
 'use strict';
-const modeUmum = () => G.bentukSoal === 'umum' && G.fase !== 'latihan' && !G.khusus, bertahap = () => modeUmum() && G.tingkat === 'mudah';
+const modeUmum = () => G.bentukSoal === 'umum' && G.fase !== 'latihan' && G.fase !== 'penutup' && !G.khusus, bertahap = () => modeUmum() && G.tingkat === 'mudah';
 const isiUmum = () => modeUmum() && (!bertahap() || G.langkah === 2), menulisAsal = () => bertahap() && G.langkah !== 2;   // yang sedang diisi: a, b, c atau bentuk asalnya
 const staffKah = () => G.senjata === 'staff', x2_ = '<i class="v">x</i><sup>2</sup>';
 /* Isian sekarang sebagai [a, p, q] bentuk senjata; tanpa akar nyata p dan q tidak ada */

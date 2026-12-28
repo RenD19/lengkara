@@ -74,6 +74,21 @@ Terpasang 28 Des, angka dan serangannya [usulan] kecuali latihan Nenek dan uruta
 
 Low Shot, Charge Sweep, dan Soul Wave harus dilompati. Di hutan, jebakan gantung membatasi tinggi lompatan pada beberapa serangan. Tombol Tanya Nenek memberi langkah berikutnya tanpa menyebut jawabannya.
 
+### Level 3: Vertex Mount
+
+Terpasang 28 Des di versi coba terpisah. Urutan lawan dan desain gambarnya dari j di game sebelumnya. Serangan, angka, dan letaknya [usulan].
+
+| Lawan | HP | Balasan | Serangan |
+|---|---|---|---|
+| Mountain Hawk | 100 | 15 | Feather Volley, Diving Strike, Cliff Shelter |
+| Griffin | 130 | 20 | Sky Dive, Wing Gust (mendorong, tanpa damage), Talon Rush |
+| Mountain Wyvern | 260, badai mulai HP 130 | 25 | Boulder Drop, Peak Raise, Tail Tremor; lalu Summit Dive, Stone Barrier, Rockstorm |
+
+- Permainan pertama memakai katana dan crossbow. Staff didapat di serangan terakhir Mountain Wyvern. **[j]**
+- Batu melayang dan bukit adalah penghalang lintasan: harus dilewati di atas atau di bawahnya. Lantainya tetap datar. **[usulan]**
+- Mountain Wyvern marah dengan Twin Gust: dua dorongan bilangan bulat berturut-turut, siswa menjumlahkannya. **[usulan]**
+- Penutup: pada sisa HP 12 Mountain Wyvern hanya bisa dijatuhkan dengan titik puncak staff tepat di titik lemahnya. Tanpa batas waktu; setelah dua kali keliru titik puncaknya diisikan, dan a tetap dicari siswa. **[usulan]**
+
 ## Arena
 
 - Datar, tanpa penghalang tambahan kecuali sesuai tema. **[j]**
@@ -93,4 +108,4 @@ Low Shot, Charge Sweep, dan Soul Wave harus dilompati. Di hutan, jebakan gantung
 
 ## Belum dirancang
 
-Level 3 dan 4 dengan aturan ini, urutan mendapat senjata, cerita, lobby, dan suara. Bahan dari game sebelumnya bisa dipakai lagi bila j menginginkannya.
+Level 4 dengan aturan ini, cerita, lobby, dan suara. Bahan dari game sebelumnya bisa dipakai lagi bila j menginginkannya.

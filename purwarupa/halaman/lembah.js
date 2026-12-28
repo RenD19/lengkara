@@ -47,7 +47,7 @@ function gagalLembah(r, a) {   // alasan persamaan belum bisa dipakai
 }
 /* Dipanggil coba() untuk a > 0. true = sudah ditangani. */
 function cobaLembah(r, aksi) {
-  if (!r.lembah || G.fase === 'latihan') return false; if (!cukupLembah()) r = { ...r, gagal: 'slot' }; else if (aksi === 'ultimate') r = { ...r, gagal: 'ultimate' };
+  if (!r.lembah || G.fase === 'latihan') return false; if (G.fase === 'penutup') { G.REKAP.coba++; kataNenek(`${NAMA.a} positif membuka ke atas, jadi titik puncakmu menjadi titik terendah. Pakai ${NAMA.a} negatif.`, 2); return true; } if (!cukupLembah()) r = { ...r, gagal: 'slot' }; else if (aksi === 'ultimate') r = { ...r, gagal: 'ultimate' };
   if (r.gagal) { G.REKAP.coba++; if (r.gagal === 'asal') G.selisih = { x: r.x0, y: 0, ke: r.y0 }; const [a, b] = gagalLembah(r); kata(`<b class="merah">Belum bisa berangkat.</b> ${a}`, b); return true; }
   mainLembah(r).catch(e => { console.error(e); kata('Terjadi kesalahan. Tekan Mulai lagi.'); usai(false, true); }); return true;
 }
@@ -57,7 +57,7 @@ function hasilLembah(r, o) {
   const [ix, iy] = o.inti, w = G.senjata, b = v => tulis(Math.round(v * 100) / 100), t = `titik lemahnya di (${tulis(ix)}, ${tulis(iy)})`, benda = { katana: 'Tebasanmu', crossbow: 'Crystal', staff: 'Debris' }[w];
   const curam = !r.kecil && pengaliLembah(r.a, w) < 1 ? ` Damagenya ${persenLembah(r.a)}% karena ${NAMA.a} lebih dari ${tulis(A.lembah.penuh[w])}.` : '';
   if (r.jenis === 'inti') return `<b class="kuning">Titik lemah!</b> Serangan ${sebut()} terhenti.${r.kecil ? ` Damagenya kecil karena lintasanmu tidak melewati kristal di (${tulis(r.xk)}, ${A.senjata.staff.tinggi}).` : curam}`;
-  if (r.jenis === 'penghalang') return `<b class="merah">Menabrak jebakan</b> di sekitar ${x_} = ${tulis(Math.round(r.x * 2) / 2)}.`; if (r.jenis === 'perisai') return '<b class="merah">Tertahan perisai.</b> Seranganmu perlu keluar dari tanah di belakang perisai.';
+  if (r.jenis === 'penghalang') return kataHalang(r, o); if (r.jenis === 'perisai') return '<b class="merah">Tertahan perisai.</b> Seranganmu perlu keluar dari tanah di belakang perisai.';
   const pun = (ix - r.x2) * r.d >= 0 ? `Di ${x_} = ${tulis(ix)} tingginya ${b(r.f(ix))}, ${t}.` : `${benda} keluar dari tanah di ${x_} = ${b(r.x2)}, ${t}.`;
   return r.jenis === 'badan' ? `<b class="hijau">${r.serempet ? `Menyerempet ${sebut()} saat ia bergerak.` : 'Kena tubuh.'}</b> ${curam ? curam.slice(1) : pun}` : `<b class="merah">Tidak kena.</b> ${pun}`;
 }
@@ -76,21 +76,21 @@ async function mainLembah(r) {
     else { h.s = 'panah'; h.f = th < 0 ? 1 : th < 200 ? 2 : 0; const [x1, y1] = letakLembah(r, s + 0.1), habis = s >= (kena() ? r.sKena : r.sAkhir); G.peluru = th >= 0 && !habis ? { s: 'bautBiru', x, y, putar: Math.atan2(-(y1 - y), x1 - x), skala: 1.25 } : null; if (habis && kena()) L.s = r.sKena; }
   }, jalan = (a, b) => gerak(Math.max(0, b - a), (_, d) => susun(a + d));
   await jeda(260);   // arena mengecil dulu
-  if (w === 'crossbow') { await tembakPenanda(o); if (G.nyawaRaja <= 0) { G.lihat = false; G.judul = null; pasang(lawan().pose.kena[0]); await jeda(500); return menang(); } }
+  if (w === 'crossbow') { await tembakPenanda(o); if (rajaHabis()) { G.lihat = false; G.judul = null; pasang(lawan().pose.kena[0]); await jeda(500); return menang(); } }
   if (r.kecil) kata('<b class="merah">Kristal tidak dilewati.</b>', `ORB terbentuk di akar persamaanmu, ${x_} = ${tulis(Math.round(r.x0 * 100) / 100)}. Damagenya jauh lebih kecil.`);
   if (st) { h.s = 'rapal'; h.f = 2; await jeda(ProyektilVertex.LAMA.siap * 0.78); h.f = 3; await jeda(ProyektilVertex.LAMA.siap * 0.22); } else if (w === 'katana') { h.s = 'lompat'; h.f = 1; await jeda(160); h.f = 4; await jeda(200); }
   await jalan(0, J.kontak); let damage = 0, mati = false, dipakai = false; G.judul = null;
   if (kena()) {
-    const inti = r.jenis === 'inti'; L.warna = warna; damage = Math.round((W_[r.jenis] + K.tambah + G.simpan) * pengaliLembah(r.a, w, r.kecil)); dipakai = catat('lembah', w, r) === 'pakai'; G.REKAP[inti ? 'inti' : 'badan']++; G.nyawaRaja -= damage; mati = G.nyawaRaja <= 0; raja.putih = G.t + 130; G.goyang = G.t + (inti ? 320 : 200);
+    const inti = r.jenis === 'inti'; L.warna = warna; damage = Math.round((W_[r.jenis] + K.tambah + G.simpan) * pengaliLembah(r.a, w, r.kecil)); dipakai = catat('lembah', w, r) === 'pakai'; G.REKAP[inti ? 'inti' : 'badan']++; G.nyawaRaja -= damage; mati = rajaHabis(); raja.putih = G.t + 130; G.goyang = G.t + (inti ? 320 : 200);
     if (!st) G.fx.push({ s: w === 'katana' ? 'tebas' : 'bautBiru', f: w === 'katana' ? [0, 1, 2, 3] : [8, 9, 10, 11], d: 80, x: r.x, y: r.y, arah: r.d, t0: G.t, skala: 1.5 }); angkaDi(o.inti[0], o.inti[1] + 1, String(damage), inti ? '#ffd23c' : '#ffffff', inti ? 34 : 26); if (inti) G.judul = 'Titik lemah!'; kata(hasilLembah(r, o));
     if (r.sAkhir > r.sKena && w !== 'crossbow') await gerak((r.sAkhir - r.sKena) * J.cepat, (_, d) => { L.s = r.sKena + d / J.cepat; if (w === 'katana' && L.s >= r.sAkhir) L.tPenuh ??= G.t; }); await jeda(st && r.sPuncak === r.sKena ? 780 : 480); G.judul = null;
     const ganti = dekatGanti(); if (inti || mati || ganti) { henti = true; const [k0, k1] = lawan().pose.kena, x1 = raja.x, y1 = raja.y, x2 = Math.max(0.35 - A.arena, Math.min(A.arena - 0.35, x1 + r.d * 0.5)); pasang(k0); gerak(380, u => { raja.x = x1 + (x2 - x1) * u; raja.y = y1 * (1 - u * u); pasang(u < 0.5 ? k0 : k1); }); }
     if (ganti && !mati) { G.nyawaRaja = angkaLawan(G.fase).ganti; G.naikFase = true; }
-  } else { if (r.jenis === 'penghalang' && G.jebak) G.jebak.kena = G.t; if (r.jenis !== 'lewat') { G.goyang = G.t + 150; G.fx.push({ s: 'debu', f: [8, 9, 10, 11], d: 90, x: r.x, y: Math.max(0, r.y - 0.4), t0: G.t }); } kata(hasilLembah(r, o)); G.kosong++; }
+  } else { if (r.jenis === 'penghalang') tandaiHalang(); if (r.jenis !== 'lewat') { G.goyang = G.t + 150; G.fx.push({ s: 'debu', f: [8, 9, 10, 11], d: 90, x: r.x, y: Math.max(0, r.y - 0.4), t0: G.t }); } kata(hasilLembah(r, o)); G.kosong++; }
   const selesai = Math.max(J.kontak, kena() ? 0 : J.sampai, henti ? 0 : J.raja + lama); if (selesai > J.kontak) { const s1 = L.s; await gerak(selesai - J.kontak, (_, d) => { susun(J.kontak + d); L.s = Math.max(s1, L.s); }); } else await jeda(200);
   G.peluru = null; h.s = 'diam'; await jeda(350); G.lembah = null; G.selisih = null; G.titik = []; lihatBawah(null);
-  if (mati) return menang(); if (o.sapu) await sapuan(o, r, henti); else if (!henti) { G.lihat = true; await jeda(260); await balasan(o, 'crossbow', false, false); } G.lihat = false; if (G.nyawa <= 0) return tumbang(); h.s = 'diam';
-  if (dipakai) kata(`<b class="kuning">${namaLembah()} memakai ${K.slot} combo.</b>`, `Isi combo sekarang ${G.isi.size}.`); await jeda(dipakai ? 1500 : 1900); await marah(r); G.sisi = Math.sign(raja.x - h.x) || G.sisi; if (G.naikFase) await (G.fase === 'shaman' ? faseMurka() : faseCakar()); await giliran();
+  if (mati) return menang(); pasangBatu(null); if (o.sapu) await sapuan(o, r, henti); else if (!henti) { G.lihat = true; await jeda(260); await balasan(o, 'crossbow', false, false); } G.lihat = false; if (G.nyawa <= 0) return tumbang(); h.s = 'diam';
+  if (dipakai) kata(`<b class="kuning">${namaLembah()} memakai ${K.slot} combo.</b>`, `Isi combo sekarang ${G.isi.size}.`); await jeda(dipakai ? 1500 : 1900); await marah(r); G.sisi = Math.sign(raja.x - h.x) || G.sisi; if (G.naikFase) await gantiFase(); await giliran();
 }
 
 /* ---------- Gambar ---------- */

@@ -449,3 +449,33 @@ Simulasi 500 pertarungan, siswa kuat / sedang / lemah:
 Pembanding, BELUM dipasang: balasan raja 30 menjadi 20 atau 15 saat katana hanya mengenai tubuh. Siswa lemah 20,9 menjadi 18,5 atau 17,0 giliran, tumbang 1,65 menjadi 1,43 atau 1,35. Jadi balasan bukan penyebab utamanya.
 
 Simulasi tidak menghitung bantuan Tanya Nenek, yang sekarang ikut muncul di Level 2 selama hanya katana yang terbuka. Permainan otomatis Level 2 selesai 6 kali (permainan pertama dan main ulang, 3 ukuran layar) tanpa galat. Belum diuji: siswa, vivo Y21, Smartboard.
+
+## Perubahan 2026-12-28: Level 3 (versi coba terpisah)
+
+Permintaan j ada di [keputusan.md](keputusan.md), pilihan rancangannya di [usulan.md](usulan.md). Datanya di `aturan.js`, tampilannya di `halaman/gunung.js` dan `halaman/hitbox-level3.js`.
+
+Simulasi permainan pertama, katana dan crossbow bergantian, 400 pertarungan, siswa kuat / sedang / lemah:
+
+| Lawan | Giliran | Tumbang |
+|---|---|---|
+| Mountain Hawk | 3,3 / 4,2 / 5,8 | 0 / 0 / 0 |
+| Griffin | 4,1 / 4,8 / 6,4 | 0 / 0 / 0 |
+| Mountain Wyvern | 7,3 / 9,1 / 14,2 | 0 / 0,03 / 1,15 |
+
+Pembanding: Werewolf King di permainan pertama, siswa lemah 20,9 giliran dan tumbang 1,65. Main ulang dengan tiga senjata melawan Mountain Wyvern (300 pertarungan): 7,3 / 9,1 / 13,5 giliran, siswa lemah tumbang 0,12.
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Konsep menguat: sasaran tinggi, batu memaksa memeriksa y di x kedua | Batu menahan paling banyak 5% serangan di simulasi (Hawk dan Wyvern; Griffin 0%). Apakah siswa sungguh menghitung y di sana belum diketahui | ⏳ siswa |
+| Beban kognitif naik: crossbow baru dan batu datang bersamaan | Nenek mengenalkan crossbow, tukikan, platform, bukit, dan angin satu per satu saat pertama muncul | ⏳ siswa |
+| Hitung cepat berkurang | Siswa sedang mendapat 1,3 soal cepat per giliran melawan Griffin dan 0,3 melawan Hawk (tiga senjata) | ⚠️ benar untuk Hawk, tidak untuk Griffin |
+| Siswa lemah paling lama melawan Mountain Wyvern | 14,2 giliran dan tumbang 1,15, lebih ringan daripada Werewolf King karena sudah ada dua senjata. Dengan satu senjata saja: katana 29,3 giliran dan 2,9 tumbang; crossbow 19,7 dan 4,1 | ✅ simulasi |
+| Batu bisa menutup semua jawaban wajar | Setiap bentuk serangan, untuk kaki pendekar x = −5 sampai 5, punya jawaban titik lemah untuk katana dan crossbow. 1.864 situasi, 0 kontak tidak selaras | ✅ |
+| Satu lintasan bisa selalu kena | Katana a = −1/3 dengan jarak akar 6½ mengenai 85% situasi Mountain Wyvern. Mengulangnya kalah lama: Wyvern 26 giliran dan 3,9 tumbang, Griffin 6,3, Hawk 8,2 giliran | ⚠️ sering kena, tetapi tidak menguntungkan |
+| Akar yang sama tidak bisa diulang | Mountain Wyvern katana 41% menjadi 1,3% dan crossbow 27% menjadi 0,1%; saat badai 44% menjadi 0% dan 32% menjadi 0,1% | ✅ simulasi |
+| Mountain Wyvern memenuhi arena ponsel | 51 bentuk serangan dilihat di layar 360x670, 820x1080, dan 1366x700; permainan otomatis tidak keluar layar dan tanpa galat | ✅ halaman, ⏳ ponsel asli |
+| Motivasi naik | Tidak bisa dinilai simulasi | ⏳ siswa |
+
+Level 1 dan 2 tidak berubah: aturan lama dan baru memberi hasil sama pada 476.928 persamaan. Uji bentuk umum, tempo, kemarahan, dan bawah tanah lolos.
+
+Pantau saat dicoba siswa: apakah batu dibaca sebagai penghalang, berapa kali serangan tertahan batu, dan apakah titik puncak di penutup dibaca dari titik kuning atau ditebak. Belum diuji: siswa, vivo Y21, Smartboard.

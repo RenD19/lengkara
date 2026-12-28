@@ -104,6 +104,12 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | 28 Des 19.43 | Letak bayangan tidak digeser untuk staff: "Tidak usah, karena staff hanya terbuka setelah level 3. Staff hanya bisa digunakan di level 2 ketika telah menyelesaikan game dan melakukan mode hard." |
 | 28 Des 19.45 | "Kerangkanya sama. Crossbow setelah lwvel 2, staff setelah level 3. Play through replay bisa menggunakan senjata yang telah di unlock (atau story hard mode). Kesulitan di salah satu senjata pada level tertentu tidak bisa dihindari." |
 
+## Level 3
+
+| Tanggal | Keputusan |
+|---|---|
+| 28 Des 20.11 | "Buat level 3 di versi ini" (versi coba yang berisi serangan tertunda, serangan cepat, dan senjata terbuka bertahap) |
+
 ## Aturan dari game sebelumnya yang masih dipakai di purwarupa
 
 - Angka pertarungan dibuat modular di satu berkas (23 Des).

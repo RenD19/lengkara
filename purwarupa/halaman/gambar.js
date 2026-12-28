@@ -12,11 +12,17 @@ const ST = {
   goblin: kiri('goblin-siaga', 112, 88, 67, 87), goblinHindar: kiri('goblin-hindar', 112, 88, 67, 87), goblinTumbang: kiri('goblin-tumbang', 112, 88, 67, 87), goblinCharge: kiri('goblin-charge', 144, 88, 99, 87), goblinBacok: kiri('goblin-bacok', 144, 88, 99, 87),
   shaman: kiri('shaman-siaga', 176, 128, 92, 123), shamanTebas: kiri('shaman-tebas', 176, 128, 92, 123), shamanRapal: kiri('shaman-rapal', 176, 128, 92, 123), ...Object.fromEntries(['Lepas', 'Kena', 'Mundur', 'Murka', 'Terbang', 'Jatuh'].map(n => ['shaman' + n, kiri('shaman-' + n.toLowerCase(), 208, 128, 108, 123)])), shamanTumbang: kiri('shaman-tumbang', 208, 140, 108, 123),
   santai: { f: 'pendekar-santai', w: 128, h: 96, ax: 64, ay: 90 }, item: { f: 'pendekar-item', w: 128, h: 96, ax: 64, ay: 90 }, arwah: { f: 'efek-bola-arwah', w: 96, h: 128, ax: 62, ay: 65 }, gelombangTanah: { f: 'shockwave', w: 96, h: 85, ax: 48, ay: 70 }, gelombangArwah: { f: 'shockwave', w: 96, h: 85, ax: 48, ay: 70, tukar: 'ungu' }, panahArcher: { f: 'archer-panah', w: 34, h: 7, ax: 17, ay: 3, balik: true },
+  // Level 3. Pose terbang juga memakai titik di lantai sebagai acuan: ay = titik tubuhnya + jarak ke kaki
+  hawk: { f: 'hawk', w: 192, h: 128, ax: 103, ay: 107, axf: { 2: 82, 6: 96, 7: 96 }, ayf: { 6: 93, 7: 104 } },
+  griffin: { f: 'griffin', w: 192, h: 128, ax: 94, ay: 116, axf: { 2: 100, 3: 100, 4: 100, 5: 106, 6: 97, 7: 90, 8: 90, 9: 100, 10: 93, 11: 89, 14: 100, 15: 100 }, ayf: { 5: 118, 6: 114, 7: 113, 8: 106, 10: 110, 11: 108, 12: 115, 13: 115 } },
+  wyvern: { f: 'wyvern', w: 192, h: 256, ax: 112, ay: 196, axf: { 0: 120, 5: 120, 6: 96, 7: 128, 8: 96, 9: 118, 10: 102 }, ayf: { 0: 230, 5: 229, 6: 230, 7: 224, 8: 225, 9: 230, 10: 230 } },
+  angin: { f: 'gunung-efek-angin', w: 96, h: 80, ax: 48, ay: 40 }, batuJatuh: { f: 'gunung-efek-batu', w: 96, h: 80, ax: 48, ay: 40 }, bulu: { f: 'gunung-efek-bulu', w: 96, h: 80, ax: 48, ay: 40 }, duri: { f: 'gunung-naik', w: 96, h: 72, ax: 48, ay: 71 },
 };
 const IMG = {}, tunggu_ = []; const muat = f => IMG[f] || (IMG[f] = (() => { const i = new Image(); tunggu_.push(new Promise(r => { i.onload = i.onerror = r; })); i.src = 'sprite/' + f + '.png'; return i; })());
 for (const k in ST) ST[k].img = muat(ST[k].f);
 for (const n of ['gear', 'crystal', 'lair-langit', 'lair-jauh', 'lair-pilar', 'lair-panji', 'lair-takhta', 'lair-lantai', 'lair-bulan', 'lair-bulan-merah', 'lair-dinding-jendela', 'lair-pilar-patah', 'lair-pilar-rebah', 'lair-tembok-rendah', 'lair-awan-1', 'origin-stone', 'potret-nenek', 'halaman-nenek-duduk', 'halaman-rumah', 'halaman-pagar', 'halaman-rumput', 'halaman-sasaran', 'halaman-rak', 'halaman-level-1-mendatar', 'halaman-langit', 'efek-teleport',
-  ...['jauh', 'tanah', 'pangkal', 'batang', 'pos', 'totem', 'panji', 'gubuk', 'pagar', 'peti', 'batu-jamur', 'tunggul', 'tajuk', 'jebakan', 'jebakan-kena', 'jaring', 'tali', 'obor', 'trapper'].map(n => 'hutan-' + n)]) muat(n);
+  ...['jauh', 'tanah', 'pangkal', 'batang', 'pos', 'totem', 'panji', 'gubuk', 'pagar', 'peti', 'batu-jamur', 'tunggul', 'tajuk', 'jebakan', 'jebakan-kena', 'jaring', 'tali', 'obor', 'trapper'].map(n => 'hutan-' + n),
+  ...['langit', 'jauh', 'lantai', 'awan-1', 'awan-2', 'awan-3', 'apung-1', 'apung-2', 'apung-3', 'dinding-tebing', 'batu-salju', 'gapura-batu', 'pinus', 'menara-batu', 'tumpukan-batu', 'sarang', 'bukit-S', 'platform-M-a', 'naik', 'runtuh', 'tongkat'].map(n => 'gunung-' + n)]) muat(n);
 function warnai(img, cara) {   // salinan gambar dengan warna lain
   const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; const b = c.getContext('2d'); b.drawImage(img, 0, 0);
   if (cara[0] === '#') { b.globalCompositeOperation = 'source-in'; b.fillStyle = cara; b.fillRect(0, 0, c.width, c.height); return c; }
@@ -49,7 +55,7 @@ const bilangan = v => { const t = Math.abs(v), b = Math.floor(t + 1e-6), p = { 0
 
 const LATAR = [['dinding-jendela', -8.6], ['pilar', -6.9], ['panji', -5.8], ['tembok-rendah', -4.3], ['pilar-patah', -2.6], ['dinding-jendela', 1.6], ['pilar', 3.6], ['takhta', 5.4], ['panji', 7.2], ['pilar', 8.6], ['tembok-rendah', 10.6], ['pilar-patah', -10.8]];
 function latar() {
-  if (G.tempat === 'halaman') return latarHalaman(); if (G.tempat === 'hutan') return latarHutan();
+  if (G.tempat === 'halaman') return latarHalaman(); if (G.tempat === 'hutan') return latarHutan(); if (G.tempat === 'gunung') return latarGunung();
   const z = S / U, L = n => IMG['lair-' + n]; g.imageSmoothingEnabled = z < 1; g.fillStyle = '#2e3557'; g.fillRect(0, 0, W, H);
   const s = L('langit'); if (s.naturalWidth) { const k = Math.max(W / s.naturalWidth, OY / s.naturalHeight); g.drawImage(s, 0, 0, s.naturalWidth * k, OY + 1); }
   const b = L(G.merah ? 'bulan-merah' : 'bulan'); g.drawImage(b, W * 0.1, OY * 0.12, b.naturalWidth * z, b.naturalHeight * z);
@@ -76,11 +82,11 @@ function garis(f, a, b, w, putus) { for (const [l, c] of [[6, '#150b1bc0'], [3, 
 function rencana(o) {   // bayangan di titik kontak + jalur raja
   const P = POSE[o.bayangan.pose], tk = ATURAN.tingkat[G.tingkat];
   if (o.gerak) {
-    const L = o.ke - o.dari, f = x => { const u = (x - o.dari) / L; return o.puncak * 4 * u * (1 - u); }; g.globalAlpha = 0.75; garis(f, o.dari, o.ke, '#8fdcff', true); g.globalAlpha = 1;
-    const d = Math.sign(L), X = SX(o.ke), Y = OY - px(3); g.fillStyle = '#8fdcff'; g.beginPath(); g.moveTo(X, Y); g.lineTo(X - d * px(4) - px(7), Y - px(12)); g.lineTo(X - d * px(4) + px(7), Y - px(12)); g.fill();
+    const L = o.ke - o.dari, f = x => o.tinggi((x - o.dari) / L); g.globalAlpha = 0.75; garis(f, o.dari, o.ke, '#8fdcff', true); g.globalAlpha = 1;
+    const d = Math.sign(L), X = SX(o.ke), Y = SY(o.tinggi(1)) - px(3); g.fillStyle = '#8fdcff'; g.beginPath(); g.moveTo(X, Y); g.lineTo(X - d * px(4) - px(7), Y - px(12)); g.lineTo(X - d * px(4) + px(7), Y - px(12)); g.fill();
     const a = 0.6 + 0.14 * Math.sin(G.t / 300), d1 = px(2) / S; for (const [i, j] of [[d1, 0], [-d1, 0], [0, d1], [0, -d1]]) tempel(P.s, P.f, o.bayangan.x + i, o.bayangan.y + j, { arah: -o.s, warna: '#d6f3ff' }); tempel(P.s, P.f, o.bayangan.x, o.bayangan.y, { arah: -o.s, warna: '#2f6fae' }); tempel(P.s, P.f, o.bayangan.x, o.bayangan.y, { arah: -o.s, warna: '#57b8f0', alpha: a }); tempel(P.s, P.f, o.bayangan.x, o.bayangan.y, { arah: -o.s, alpha: 0.3 });
   }
-  batasJebakan(o); if (tk.kotak) for (const k of o.badan) kotak(k, '#62f08c', 1.5);
+  batasJebakan(o); batasBatu(o); if (tk.kotak) for (const k of o.badan) kotak(k, '#62f08c', 1.5);
   for (const k of o.kebal) kotak(k, '#8fdcff', 2, '#8fdcff30');   // perisai
   kotak(o.kotakInti, '#ffd23c', 2.5, '#ffd23c40');
   const [x, y] = o.inti; g.fillStyle = '#ffd23c'; g.beginPath(); g.arc(SX(x), SY(y), px(3.5), 0, 7); g.fill(); teks(`(${bilangan(x)}, ${bilangan(y)})`, SX(x), SY(y + ATURAN.inti) - px(12), '#ffd23c', 15);
@@ -115,7 +121,7 @@ function tepiArena() { for (const s of [-1, 1]) { const x = SX(s * (ATURAN.arena
 function penunjukOrigin() { const h = G.hero; if (Math.abs(h.x) <= ATURAN.dekatOrigin || !G.gridA || G.judul || G.mode === 'buka') return; const s = Math.sign(h.x), Y = px(112), X = s > 0 ? px(12) : W - px(12); g.fillStyle = '#96f0ff'; g.strokeStyle = '#150b1b'; g.lineWidth = px(3); g.beginPath(); g.moveTo(X, Y); g.lineTo(X + s * px(11), Y - px(8)); g.lineTo(X + s * px(11), Y + px(8)); g.closePath(); g.stroke(); g.fill(); teks('Origin Stone', X + s * px(18), Y, '#96f0ff', 13, s > 0 ? 'left' : 'right'); }
 function gambar() {
   if (!W) return; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.save(); if (G.goyang > G.t) g.translate((Math.random() - 0.5) * px(7), (Math.random() - 0.5) * px(5));
-  aturBawah(); kamera(); latar(); gambarTanah(); if (G.tempat === 'hutan') { gambarJebakan(); gambarTajuk(); } tepiArena(); batuOrigin(); grid(); gridBawah(); const o = G.o, r = G.raja, h = G.hero;
+  aturBawah(); kamera(); latar(); gambarTanah(); if (G.tempat === 'hutan') { gambarJebakan(); gambarTajuk(); } gambarBatu(); tepiArena(); batuOrigin(); grid(); gridBawah(); const o = G.o, r = G.raja, h = G.hero;
   if (o && G.lihat) bahaya(o); gear(); angkaSumbu(); angkaBawah();
   if (o && o.sapu && G.lihat && !G.main) {   // sapuan lantai: garis setinggi lompatan yang diperlukan
     const Y = SY(ATURAN.sapu.tinggi), [p, q] = o.bahaya[0]; g.strokeStyle = '#ff7a68'; g.lineWidth = px(2.5); g.setLineDash([px(9), px(6)]); g.beginPath(); g.moveTo(SX(p), Y); g.lineTo(SX(q), Y); g.stroke(); g.setLineDash([]); teks('Lompati!', SX(h.x), SY(h.y + 2.15), '#ff9d8f', 17);
@@ -132,7 +138,7 @@ function gambar() {
   if (G.selisih) { const { x, y, ke } = G.selisih, Y = Math.max(px(60), Math.min(H - px(8), SY(ke))); g.strokeStyle = '#ff7a68'; g.lineWidth = px(3); g.setLineDash([px(6), px(5)]); g.beginPath(); g.moveTo(SX(x), SY(y)); g.lineTo(SX(x), Y); g.stroke(); g.setLineDash([]); g.fillStyle = '#ff7a68'; g.beginPath(); g.arc(SX(x), Y, px(5), 0, 7); g.fill(); }   // lintasannya lewat di titik merah, bukan di tempat berangkat
   const m = G.sapuan; if (m && Math.abs(m.x) < 16) tempel(m.s, m.f[Math.floor(G.t / 70) % 4], m.x, m.y, { arah: m.arah, skala: m.skala });
   gambarLembah(); gambarVertex();
-  gambarMarah();
+  gambarMarah(); gambarLepas();
   const p = G.peluru; if (p) tempel(p.s, Math.floor(G.t / 80) % 4, p.x, p.y, { putar: p.putar, skala: p.skala || 1 });
   for (const e of G.fx) { const i = Math.floor((G.t - e.t0) / e.d); if (i < 0) continue; if (e.ke !== undefined) { const u = Math.min(1, (G.t - e.t0) / e.ms); tempel(e.s, e.f[i % e.f.length], e.x + (e.ke - e.x) * u, e.y + ((e.yk ?? e.y) - e.y) * u, { arah: e.arah, putar: e.putar, skala: e.skala }); } else if (i < e.f.length) tempel(e.s, e.f[i], e.x, e.y, { arah: e.arah, skala: e.skala }); }
   G.fx = G.fx.filter(e => G.t - e.t0 < (e.ms || e.d * e.f.length));
