@@ -38,6 +38,7 @@ const ATURAN = {
      titik terendahnya tidak dibatasi (aturan j); lihat = pilihan kedalaman arena yang terlihat, dan di bawah pilihan terakhir perjalanannya dipersingkat menjadi paling lama `terpendam` kotak; atas = setinggi ini serangannya menghilang; cepat = ms per kotak lintasan;
      penuh = a terbesar yang masih memberi damage penuh (permintaan j: interval damage penuh, lalu mengecil saat a makin besar), per senjata; staff lebih lebar karena a-nya ditentukan puncak dan kristal (disetujui j). Di atasnya seluruh damage dikali penuh / a, paling kecil `sisa` */
   lembah: { slot: 1, tambah: 10, penuh: { katana: 1, crossbow: 1, staff: 4 }, sisa: 0.3, lihat: [3.8, 6.8, 10.8], terpendam: 6, atas: 7, cepat: 85, nama: { katana: 'Rising Slash', crossbow: 'Burrow Shot', staff: 'Buried Meteor' } },
+  grafik: { langsung: 2, lihat: 2 },     // tingkat dengan kurva: true (dipilih j): grafik tampil saat diketik di sekian giliran pertama tiap musuh dan setelah bantuanSetelah giliran tanpa kena; selain itu lewat tombol Lihat lintasan, sekian kali per giliran
   bantuanSetelah: 2,                     // sekian giliran beruntun tanpa kena, satu atau dua nilai diisikan
 };
 /* SERANGAN RAJA. Jarak ditulis dari kaki pendekar (h), positif ke arah raja.

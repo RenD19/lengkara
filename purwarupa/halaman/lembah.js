@@ -36,7 +36,7 @@ function bidikanLembah() {   // dipanggil bidikan(); true bila persamaannya terb
   G.titik = [{ x: st ? o.h : x0, t: `(${bilangan(st ? o.h : x0)}, 0)`, w: '#8fdcff' }]; if (st) G.titik.push({ x: x0, y: yo, t: `(${bilangan(x0)}, ${yo})`, w: '#8fdcff', polos: true });
   if (T.akar && st && Number.isFinite(p) && Math.abs(p) <= 99) G.titik.push(q ? { x: p, y: q, t: '', w: '#ffffff' } : { x: p, t: 'xₚ', w: '#ffffff' });
   if (T.akar && !st) for (const [v, t] of [[p, 'x₁'], [q, 'x₂']]) if (Number.isFinite(v) && Math.abs(v - x0) > 0.05) G.titik.push({ x: v, t, w: '#ffffff' });
-  if (T.kurva && r) { if (r.jalur) G.jalurBidik = r.jalur; else if (st) { const l = Math.sqrt((ATURAN.lembah.atas - q) / a); if (l > 0) G.bidik = { f: x => a * (x - p) ** 2 + q, a: p - l, b: p + l }; } else G.bidik = { f: x => a * (x - p) * (x - q), a: Math.min(p, q), b: Math.max(p, q) }; }
+  if (grafikTampil() && r) { if (r.jalur) G.jalurBidik = r.jalur; else if (st) { const l = Math.sqrt((ATURAN.lembah.atas - q) / a); if (l > 0) G.bidik = { f: x => a * (x - p) ** 2 + q, a: p - l, b: p + l }; } else G.bidik = { f: x => a * (x - p) * (x - q), a: Math.min(p, q), b: Math.max(p, q) }; }
   return true;
 }
 function gagalLembah(r, a) {   // alasan persamaan belum bisa dipakai
