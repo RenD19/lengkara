@@ -27,7 +27,8 @@ const ATURAN = {
   lava: { damage: 10 },                  // katana atau Charge yang mendarat di antara dua pulau: damage, lalu kembali ke pulau tempat berangkat
   /* Skala Origin Stone di Level 4 (aturan j: berganti tiap 1 siklus = 2 giliran). 1 kotak = sx satuan mendatar dan sy satuan tegak. Hanya skala yang memberi katana dan crossbow jawaban a, b, c bulat (staff: penyebut sampai 4) yang dipakai; maks = batas |a|, |b|, |c| jawaban itu.
      sy paling besar 12: kekeliruan 1 satuan pada c tetap lebih besar daripada tolAwal. naik = pilihan tinggi titik asal di atas lantai pada wujud naga (Axis Lift) */
-  skala: { tiap: 2, sx: [1, 2, 3, 4, 5], sy: [1, 2, 3, 4, 5, 6, 8, 9, 10, 12], longgar: 3.5, maks: [12, 120, 400], naik: [1, 2] },
+  skala: { tiap: 1, sx: [1, 2, 3, 4, 5], sy: [1, 2, 3, 4, 5], maks: [12, 120, 400], naik: [1, 2],   /* sx, sy = satuan tiap kotak, diacak tiap giliran (keputusan j) */
+    penyebut: { a: 9, katana: 2, crossbow: 2, staff: 4 }, cukup: 2 },
   pulau: { kaki: 1.5, depan: 1.25, belakang: 2.5 },   // pulau pendekar, dan pulau musuh diukur dari titik lemahnya
   skyfall: { bantu: 2 },                 // penutup Level 4: setelah sekian kali meleset hanya c yang belum terisi
   /* Pijakan bertingkat (aturan j, mulai Level 3). lebar = dari kaki pendekar ke tepinya; tebal = tebal platform melayang; tiap = paling lama sekian giliran di ketinggian yang sama; awal = ketinggian pertama; bukit = fase yang pijakannya bukit buatan Mountain Wyvern (yang lain platform batu melayang).
@@ -436,21 +437,23 @@ function jawaban(o, w) {
     JAWAB[kunci] = L.some(l => l[1] === 'inti') ? L.filter(l => l[1] === 'inti') : L; }
   return JAWAB[kunci].map(([P]) => geser(P));
 }
-/* Katana dan crossbow: bulat. Staff: penyebut sampai 4, karena titik puncak dan ORB hampir menentukan satu nilai a (kesulitan di salah satu senjata diterima, aturan j) */
-const bulatKah = (v, w) => (w === 'staff' ? [1, 2, 3, 4] : [1]).some(n => Math.abs(v * n - Math.round(v * n)) < 1e-6);
-/* Jawaban yang bentuk umumnya bulat pada skala K, paling sederhana di depan */
+/* Bentuk umum yang wajar ditulis: a berpenyebut paling besar penyebut.a, sedangkan b dan c sampai penyebut senjatanya */
+const penyebut = (v, m) => { for (let n = 1; n <= m; n++) if (Math.abs(v * n - Math.round(v * n)) < 1e-6) return n; return 0; };
+/* Jawaban yang bentuk umumnya wajar pada skala K, paling sederhana di depan (pecahan dihitung lebih berat) */
 function jawabanBulat(o, w, K) {
-  const M = ATURAN.skala.maks, B = pakaiPuncak(w, o) ? 'puncak' : 'akar', L = []; for (const P of jawaban(o, w)) { const U = keSatuan(keUmum(P, w, o), 'umum', K).map(v => Math.round(v * 12) / 12 === Math.round(v * 12e5) / 12e5 ? Math.round(v * 12) / 12 : v); if (U.every((v, i) => bulatKah(v, w) && Math.abs(v) <= M[i])) L.push({ P, U, asal: keSatuan(P, B, K), berat: Math.abs(U[0]) * 4 + Math.abs(U[1]) + Math.abs(U[2]) / 4 + (U.every(v => bulatKah(v)) ? 0 : 6) }); }
+  const Z = ATURAN.skala, B = pakaiPuncak(w, o) ? 'puncak' : 'akar', L = []; for (const P of jawaban(o, w)) { const U = keSatuan(keUmum(P, w, o), 'umum', K), n = U.map((v, i) => Math.abs(v) <= Z.maks[i] ? penyebut(v, i ? Z.penyebut[w] : Z.penyebut.a) : 0); if (n.every(Boolean)) L.push({ P, U: U.map((v, i) => Math.round(v * n[i]) / n[i]), asal: keSatuan(P, B, K), berat: Math.abs(U[0]) * 4 + Math.abs(U[1]) + Math.abs(U[2]) / 4 + (n[0] > 1 ? 20 : 0) + 6 * n.filter((x, i) => i && x > 1).length + n[0] }); }
   return L.sort((a, b) => a.berat - b.berat).filter((l, i) => i > 5 || !['lava', 'gagal'].some(k => nilai(l.P, w, o)[k]));
 }
 /* Letak titik asal: di wujud naga sumbu x naik (Axis Lift), di wujud berserk Origin Stone ada di dada Ren */
 const titikAsal4 = (o, oy) => o.S.fase === 'naga' ? { ox: 0, oy } : o.S.fase === 'berserk' ? { ox: Math.round(o.bayangan.x), oy: 2 } : { ox: 0, oy: 0 };
-const muatSkala = (o, boleh, K) => boleh.map(w => jawabanBulat(o, w, K)[0]).every(Boolean);
-/* Skala baru untuk situasi ini: tiap senjata punya jawaban bulat, berbeda dari skala lama, dan angkanya termasuk yang paling kecil. null = situasi ini tidak dipakai. */
-function pilihSkala(o, boleh, lama, acak = Math.random) {
-  const Z = ATURAN.skala, L = []; for (const oy of o.S.fase === 'naga' ? Z.naik.filter(n => n !== lama?.oy) : [0]) for (const sx of Z.sx) for (const sy of Z.sy) { if (sx === lama?.sx && sy === lama?.sy) continue; const K = { sx, sy, ...titikAsal4(o, oy) }, J = boleh.map(w => jawabanBulat(o, w, K)[0]); if (J.every(Boolean)) L.push({ K, berat: Math.max(...J.map(j => j.berat)) }); }
-  L.sort((a, b) => a.berat - b.berat); const pilih = (P, m) => P.filter(l => l.berat <= L[0].berat * m + 6).slice(0, 5), lebar = L.length ? pilih(L.filter(l => l.K.sx > 1), Z.longgar) : [];   // sumbu x juga harus dibaca: separuh skala baru memakai sx > 1 bila ada yang angkanya masih wajar
-  const D = !L.length ? [] : lebar.length && acak() < 0.5 ? lebar : pilih(L, 2); return D.length ? D[Math.floor(acak() * D.length)].K : null;
+/* Skala K bisa dipakai bila senjata yang dipegang punya jawaban wajar, dan paling sedikit `cukup` senjata punya. Senjata sisanya boleh lebih sulit (aturan j). */
+const muatSkala = (o, boleh, K, pegang) => (!pegang || !!jawabanBulat(o, pegang, K)[0]) && boleh.filter(w => jawabanBulat(o, w, K)[0]).length >= Math.min(boleh.length, ATURAN.skala.cukup);
+/* Skala acak untuk giliran ini. daftar = bentuk serangan yang mungkin. Tiap nilai sx yang bisa dipakai berpeluang sama, lalu tiap sy; skala yang persis sama tidak muncul dua kali beruntun.
+   Hasilnya { K, muat } dengan muat = bentuk serangan yang cocok, atau null. */
+function pilihSkala(daftar, boleh, lama, pegang = null, acak = Math.random) {
+  const Z = ATURAN.skala, ac = L => L[Math.min(L.length - 1, Math.floor(acak() * L.length))], kocok = L => { L = [...L]; for (let i = L.length - 1; i > 0; i--) { const j = Math.min(i, Math.floor(acak() * (i + 1))); [L[i], L[j]] = [L[j], L[i]]; } return L; };
+  const naik = daftar[0]?.S.fase === 'naga' ? ac(Z.naik.filter(n => n !== lama?.oy)) : 0;
+  for (const sx of kocok(Z.sx)) for (const sy of kocok(Z.sy)) { if (sx === lama?.sx && sy === lama?.sy) continue; const muat = daftar.filter(o => muatSkala(o, boleh, { sx, sy, ...titikAsal4(o, naik) }, pegang)); if (muat.length) return { K: { sx, sy }, naik, muat }; } return null;
 }
 /* SERANGAN LEWAT BAWAH TANAH (a > 0). Hanya bagian di atas lantai yang bisa mengenai musuh.
    katana   = tebasan masuk ke tanah di kaki (akar pertama), keluar di akar kedua, lalu melanjutkan grafiknya ke atas dalam bentuk tebasan (aturan j)
@@ -493,4 +496,4 @@ function jadwalLembah(r, w, o) {
     if (kotakRaja(o, z).some(b => dlm([b[0] + 0.15, b[1] + 0.15, b[2] - 0.15, b[3] - 0.15], x, y))) { Object.assign(r, { jenis: 'badan', serempet: true, x, y, sKena: s }); break; } }
   j.kontak = Math.max(j.mulai + (r.jenis === 'lewat' ? r.sAkhir : r.sKena) * c, r.jenis === 'lewat' ? kontak : 0); j.sampai = j.mulai + r.sAkhir * c; return j;
 }
-if (typeof module !== 'undefined') module.exports = { GEMA, LEVEL4, PULAU, faseAsli, bertingkat, asalPuncak, SKALA1, keKotak, keSatuan, jawaban, jawabanBulat, muatSkala, pilihSkala, titikAsal4, diPulau, pilihBentuk, jejakBaru, samaBanyak, lintasanInti, pengaliLembah, nilaiLembah, letakLembah, jadwalLembah, kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, LEVEL3, levelFase, ultimateBoleh, kenaBatu, senjataBoleh, kenaJebakan, situasi, asal, nilai, keUmum, nilaiUmum, waktu, jadwal, letakRaja, waktuRaja, lamaGerak, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dorongMarah, jejakAkar, bisaDiulang, pilihKaki, permukaan, pakaiPuncak, tinggiAsal, pilihanYp, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };
+if (typeof module !== 'undefined') module.exports = { GEMA, LEVEL4, PULAU, faseAsli, bertingkat, asalPuncak, SKALA1, keKotak, keSatuan, jawaban, penyebut, jawabanBulat, muatSkala, pilihSkala, titikAsal4, diPulau, pilihBentuk, jejakBaru, samaBanyak, lintasanInti, pengaliLembah, nilaiLembah, letakLembah, jadwalLembah, kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, LEVEL3, levelFase, ultimateBoleh, kenaBatu, senjataBoleh, kenaJebakan, situasi, asal, nilai, keUmum, nilaiUmum, waktu, jadwal, letakRaja, waktuRaja, lamaGerak, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dorongMarah, jejakAkar, bisaDiulang, pilihKaki, permukaan, pakaiPuncak, tinggiAsal, pilihanYp, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };

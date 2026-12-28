@@ -12,17 +12,18 @@ function sumbu() { const k = G.skala, q = G.gel; if (!q) return { x: k.ox, y: k.
 
 /* ---------- Skala ---------- */
 const GAYA_SKALA = { gshaman: 'sedot', gmurka: 'sedot', gxbow: 'raung', gcakar: 'raung', gwyvern: 'hentak', gbadai: 'hentak', ksatria: 'raung', naga: 'hentak', berserk: 'sedot' }, WARNA_SKALA = { sedot: '#ffb648', raung: '#ff7a68', hentak: '#ffd9a0' };
-/* Bentuk serangan untuk giliran ini beserta skalanya. Skala yang sama dipakai ATURAN.skala.tiap giliran bila masih memberi jawaban bulat. */
+/* Bentuk serangan untuk giliran ini beserta skalanya. ATURAN.skala.tiap = berapa giliran satu skala dipakai (1 = diacak tiap giliran, keputusan j). */
 function pilihKawah(id, k, s, blh) {
-  let V = SERANGAN[id].inti.map((_, v) => situasi(id, G.hero.x, s, v, null, k)).filter(Boolean); if (G.sisaSkala > 0) { const T = V.map(o => [o, { ...G.skala, ...titikAsal4(o, G.skala.oy) }]).filter(([o, K]) => muatSkala(o, blh, K)); if (T.length) { const v = pilihBentuk(id, T.map(([o]) => o.v), blh, G.jejak), [o, K] = T.find(([o]) => o.v === v); return { o, K }; } }
-  while (V.length) { const v = pilihBentuk(id, V.map(o => o.v), blh, G.jejak), o = V.find(o => o.v === v), K = pilihSkala(o, blh, G.skala); if (K) return { o, K, baru: true }; V = V.filter(z => z !== o); } return null;
+  const V = SERANGAN[id].inti.map((_, v) => situasi(id, G.hero.x, s, v, null, k)).filter(Boolean), ambil = (L, K, oy, baru) => { const v = pilihBentuk(id, L.map(o => o.v), blh, G.jejak), o = L.find(o => o.v === v); return { o, K: { sx: K.sx, sy: K.sy, ...titikAsal4(o, oy) }, baru }; };
+  if (G.sisaSkala > 0) { const T = V.filter(o => muatSkala(o, blh, { ...G.skala, ...titikAsal4(o, G.skala.oy) }, G.senjata)); if (T.length) return ambil(T, G.skala, G.skala.oy, false); }
+  const P = pilihSkala(V, blh, G.skala, G.senjata); return P && ambil(P.muat, P.K, P.naik, true);
 }
 async function gantiSkala(K, baru) {
   const l = G.skala, sama = l.sx === K.sx && l.sy === K.sy && l.ox === K.ox && l.oy === K.oy; if (sama) return; const r = G.raja, P = POSE_MARAH[G.fase], gaya = GAYA_SKALA[G.fase] || 'raung', naik = l.oy !== K.oy;
-  G.skala = K; G.gel = { t0: G.t, ms: baru ? 900 : 450, x: r.x, lama: l, gaya: baru ? gaya : null }; if (!baru) { await jeda(480); G.gel = null; return; }
+  G.skala = K; G.gel = { t0: G.t, ms: baru ? G.REKAP.skala > 2 ? 650 : 900 : 450, x: r.x, lama: l, gaya: baru ? gaya : null }; if (!baru) { await jeda(480); G.gel = null; return; }
   const satu = `<b class="kuning">1 kotak = ${K.sx} satuan</b> mendatar, <b class="kuning">${K.sy} satuan</b> tegak.`; G.REKAP.skala = (G.REKAP.skala || 0) + 1; G.judul = G.fase === 'naga' && naik ? 'Axis Lift!' : 'Skala berubah!';
   kata(`${G.fase === 'naga' && naik ? 'Ren mengangkat titik asal, jadi lantai bukan lagi y = 0.' : `${Sebut()} mengubah skala Origin Stone.`}`.replace(' y ', ` ${y_} `), satu); G.goyang = G.t + 700; const s0 = r.s, f0 = r.f;
-  await gerak(900, () => { if (P) { r.s = P.s; r.f = P.f[Math.floor(G.t / 110) % P.f.length]; } }); r.s = s0; r.f = f0; await jeda(G.REKAP.skala <= 2 ? 1500 : 700); G.gel = null; G.judul = null;
+  await gerak(G.gel.ms, () => { if (P) { r.s = P.s; r.f = P.f[Math.floor(G.t / 110) % P.f.length]; } }); r.s = s0; r.f = f0; await jeda(G.REKAP.skala <= 2 ? 1500 : 250); G.gel = null; G.judul = null;
 }
 /* Skala yang berlaku di kotak x: gelombangnya melewati angka satu per satu */
 function skalaDi(x) { const q = G.gel; if (!q) return G.skala; const u = (G.t - q.t0) / q.ms, d = Math.abs(x - q.x); return (q.gaya === 'sedot' ? 14 * (1 - u) < d : 14 * u > d) || u >= 1 ? G.skala : q.lama; }
@@ -57,7 +58,7 @@ function latarKawah() {
 /* ---------- Penjelasan sekali per hal baru ---------- */
 const KENAL_KAWAH = [
   ['umum', () => true, () => `Di sini semua lintasan ditulis dalam <b class="kuning">bentuk umum</b> ${y_} = ${NAMA.a}${x2_} + ${NAMA.b}${x_} + ${NAMA.c}. ${bertahap() ? 'Tulis bentuk yang kamu kenal dulu, lalu jabarkan.' : 'Susun dari akar atau titik puncak di kertas, lalu jabarkan.'}`, 1],
-  ['skala', () => G.sisaSkala === 0 && G.REKAP.skala > 1, () => `Skalanya berganti tiap ${A.skala.tiap} giliran. Pakai <b class="kuning">angka di sumbu</b>, bukan banyaknya kotak.`, 2],
+  ['skala', () => G.sisaSkala === 0 && G.REKAP.skala > 1, () => `Skalanya berganti tiap ${A.skala.tiap > 1 ? A.skala.tiap + ' ' : ''}giliran. Pakai <b class="kuning">angka di sumbu</b>, bukan banyaknya kotak.`, 2],
   ['pulau', o => o.pulau && G.giliranLawan > 1, () => `Lantainya lava. Dengan katana, akar keduamu harus <b class="hijau">jatuh di pulau</b>.`, 4],
   ['angkat', o => G.fase === 'naga', o => `Kakimu di (${uX(o.h)}, ${uY(0)}), jadi bukan akar lagi. Pakai <b class="kuning">titik puncak</b>, lalu masukkan letak kakimu.`, 2],
   ['telan', o => G.fase === 'berserk', o => `Ren menelan Origin Stone: sekarang <b class="kuning">ia sendiri titik (0, 0)</b>. Badannya kebal, jadi incar retakan di sayapnya.`, 4],
