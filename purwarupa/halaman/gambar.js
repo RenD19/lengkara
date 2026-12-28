@@ -16,7 +16,7 @@ const ST = {
   hawk: { f: 'hawk', w: 192, h: 128, ax: 103, ay: 107, axf: { 2: 82, 6: 96, 7: 96 }, ayf: { 6: 93, 7: 104 } },
   griffin: { f: 'griffin', w: 192, h: 128, ax: 94, ay: 116, axf: { 2: 100, 3: 100, 4: 100, 5: 106, 6: 97, 7: 90, 8: 90, 9: 100, 10: 93, 11: 89, 14: 100, 15: 100 }, ayf: { 5: 118, 6: 114, 7: 113, 8: 106, 10: 110, 11: 108, 12: 115, 13: 115 } },
   wyvern: { f: 'wyvern', w: 192, h: 256, ax: 112, ay: 196, axf: { 0: 120, 5: 120, 6: 96, 7: 128, 8: 96, 9: 118, 10: 102 }, ayf: { 0: 230, 5: 229, 6: 230, 7: 224, 8: 225, 9: 230, 10: 230 } },
-  angin: { f: 'gunung-efek-angin', w: 96, h: 80, ax: 48, ay: 40 }, batuJatuh: { f: 'gunung-efek-batu', w: 96, h: 80, ax: 48, ay: 40 }, bulu: { f: 'gunung-efek-bulu', w: 96, h: 80, ax: 48, ay: 40 }, duri: { f: 'gunung-naik', w: 96, h: 72, ax: 48, ay: 71 },
+  angin: { f: 'gunung-efek-angin', w: 96, h: 80, ax: 48, ay: 40 }, batuJatuh: { f: 'gunung-efek-batu', w: 96, h: 80, ax: 48, ay: 40 }, bulu: { f: 'gunung-efek-bulu', w: 96, h: 80, ax: 48, ay: 40 }, crystalCerita: { f: 'crystal', w: 16, h: 24, ax: 8, ay: 12 }, xRebah: { f: 'crossbow-tergeletak', w: 100, h: 80, ax: 46, ay: 77 }, xMurni: { f: 'crossbow-murni', w: 92, h: 60, ax: 40, ay: 29 }, pemurnian: { f: 'efek-pemurnian', w: 40, h: 36, ax: 20, ay: 18 }, duri: { f: 'gunung-naik', w: 96, h: 72, ax: 48, ay: 71 },
 };
 const IMG = {}, tunggu_ = []; const muat = f => IMG[f] || (IMG[f] = (() => { const i = new Image(); tunggu_.push(new Promise(r => { i.onload = i.onerror = r; })); i.src = 'sprite/' + f + '.png'; return i; })());
 for (const k in ST) ST[k].img = muat(ST[k].f);
@@ -97,10 +97,12 @@ function tanda(x, t, w, y = 0, polos) {   // polos = hanya tulisannya (kristal s
   if (polos) return teks(t, SX(x), SY(y) + Math.max(px(22), S * 0.74), w, 13);
   if (y) { g.fillStyle = '#150b1b'; g.beginPath(); g.arc(SX(x), SY(y), px(8), 0, 7); g.fill(); g.strokeStyle = w; g.lineWidth = px(2.5); g.beginPath(); g.arc(SX(x), SY(y), px(5.5), 0, 7); g.stroke(); if (t) teks(t, SX(x), SY(y) + (G.pijak?.bawah > 0 && y > 1.5 ? Math.max(px(19), S * 1.02) : px(19)), w, 13); return; }
   g.fillStyle = '#150b1b'; g.beginPath(); g.arc(SX(x), OY, px(7), 0, 7); g.fill(); g.fillStyle = w; g.beginPath(); g.arc(SX(x), OY, px(4.5), 0, 7); g.fill(); if (t) teks(t, SX(x), OY + px(28), w, 14); }
-function gear() {   // gear melayang di belakang pendekar, memuat tiga crystal
-  if (senjataBoleh(G.fase, G.tingkat, G.ulang).length < 2) return;   // satu senjata saja: belum ada crystal untuk ULTIMATE
-  const h = G.hero, z = S / U, X = SX(h.x) - h.arah * 50 * z, Y = SY(h.y) - (80 + Math.sin(G.t / 420) * 1.5) * z, i = IMG.gear, c = IMG.crystal; g.save(); g.imageSmoothingEnabled = z < 1; g.translate(X - 24 * z, Y); g.scale(z, z); g.drawImage(i, 48, 0, 48, 48, 0, 0, 48, 48);
-  ['katana', 'crossbow', 'staff'].forEach((w, k) => { g.globalAlpha = k < G.isi.size ? 1 : 0.45; const [x, y] = [[10, 36], [38, 36], [24, 9]][k]; g.drawImage(c, k * 16, 0, 16, 24, x - 8, y - 23, 16, 24); }); g.globalAlpha = 1; g.drawImage(i, 336, 0, 48, 48, 0, 0, 48, 48); g.restore();
+/* Crystal di Busur Parabola: satu setelah tiap level. Di Level 1 busurnya masih padam (lore). */
+const punyaCrystal = () => senjataBoleh(G.fase, G.tingkat, G.ulang).length === 3 ? 3 : levelFase(G.fase) - 1 + (G.hadiah || 0);
+function gear() {   // Busur Parabola melayang di belakang pendekar
+  if (G.fase === 'latihan' && !G.hadiahBusur || G.mode === 'buka') return; const n = punyaCrystal(), padam = n ? 48 : 0;
+  const h = G.hero, z = S / U, X = SX(h.x) - h.arah * 50 * z, Y = SY(h.y) - (80 + Math.sin(G.t / 420) * 1.5) * z, i = IMG.gear, c = IMG.crystal; g.save(); g.imageSmoothingEnabled = z < 1; g.translate(X - 24 * z, Y); g.scale(z, z); g.drawImage(i, padam, 0, 48, 48, 0, 0, 48, 48);
+  ['katana', 'crossbow', 'staff'].slice(0, n).forEach((w, k) => { g.globalAlpha = k < G.isi.size ? 1 : 0.45; const [x, y] = [[10, 36], [38, 36], [24, 9]][k]; g.drawImage(c, k * 16, 0, 16, 24, x - 8, y - 23, 16, 24); }); g.globalAlpha = 1; g.drawImage(i, 288 + padam, 0, 48, 48, 0, 0, 48, 48); g.restore();
 }
 function bar(x, y, w, h, u, warna) { g.fillStyle = '#150b1b'; g.fillRect(x - px(2), y - px(2), w + px(4), h + px(4)); g.fillStyle = '#4a2a3a'; g.fillRect(x, y, w, h); g.fillStyle = warna; g.fillRect(x, y, w * Math.max(0, u), h); }
 /* Proyektil Staff of Vertex (proyektil-vertex.js). G.vertex diisi duel.js:
@@ -140,7 +142,7 @@ function gambar() {
   if (G.selisih) { const { x, y, ke } = G.selisih, Y = Math.max(px(60), Math.min(H - px(8), SY(ke))); g.strokeStyle = '#ff7a68'; g.lineWidth = px(3); g.setLineDash([px(6), px(5)]); g.beginPath(); g.moveTo(SX(x), SY(y)); g.lineTo(SX(x), Y); g.stroke(); g.setLineDash([]); g.fillStyle = '#ff7a68'; g.beginPath(); g.arc(SX(x), Y, px(5), 0, 7); g.fill(); }   // lintasannya lewat di titik merah, bukan di tempat berangkat
   const m = G.sapuan; if (m && Math.abs(m.x) < 16) tempel(m.s, m.f[Math.floor(G.t / 70) % 4], m.x, m.y, { arah: m.arah, skala: m.skala });
   gambarLembah(); gambarVertex();
-  gambarMarah(); gambarLepas();
+  gambarMarah(); gambarLepas(); gambarBenda();
   const p = G.peluru; if (p) tempel(p.s, Math.floor(G.t / 80) % 4, p.x, p.y, { putar: p.putar, skala: p.skala || 1 });
   for (const e of G.fx) { const i = Math.floor((G.t - e.t0) / e.d); if (i < 0) continue; if (e.ke !== undefined) { const u = Math.min(1, (G.t - e.t0) / e.ms); tempel(e.s, e.f[i % e.f.length], e.x + (e.ke - e.x) * u, e.y + ((e.yk ?? e.y) - e.y) * u, { arah: e.arah, putar: e.putar, skala: e.skala }); } else if (i < e.f.length) tempel(e.s, e.f[i], e.x, e.y, { arah: e.arah, skala: e.skala }); }
   G.fx = G.fx.filter(e => G.t - e.t0 < (e.ms || e.d * e.f.length));

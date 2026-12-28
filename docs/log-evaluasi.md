@@ -511,3 +511,18 @@ Ditemukan dan diperbaiki saat menguji: di main ulang, Wing Gust dan Summit Tremo
 Level 1 dan 2 tidak berubah: 635.904 persamaan memberi hasil sama. Permainan otomatis dari Archer, Dire Wolf, Hawk, Griffin (main ulang), dan Wyvern selesai di tiga ukuran layar tanpa galat dan tanpa teks yang meluap.
 
 Pantau saat dicoba siswa: berapa kali a ditolak sebelum benar, apakah siswa memasukkan letak kaki atau menebak, dan apa yang mereka lakukan saat titik lemah lebih rendah dari kaki. Belum diuji: siswa, vivo Y21, Smartboard.
+
+## Perubahan 2026-12-29: Level 1 sampai 3 mengikuti lore
+
+Permintaan j: "Coba sesuaikan levelnya dengan Lore." / "Semua level". Angka HP, damage, dan bentuk serangan tidak berubah.
+
+| Prediksi (briefing) | Hasil (uji otomatis, bukan siswa) | Status |
+|---|---|---|
+| Beban saat menghitung tetap | Percakapan hanya di luar giliran; panel soal dan arena tidak berubah ukuran | ⏳ siswa |
+| Bacaan bertambah | Level 1: 26 kalimat, 220 kata; Level 2: 22 kalimat, 166 kata; Level 3: 21 kalimat, 152 kata; kalimat terpanjang 15 kata | ⚠️ perlu dilihat di kelas |
+| Cerita tidak mengganggu setelah tumbang | Ulang dari cek poin dan "Main ulang" langsung ke soal; Lewati dan Esc bekerja | ✅ |
+| Kotak teks bisa menutupi tokoh di layar kecil | Tidak terjadi: kotak menutupi panel soal, bukan arena (360×670, 820×1080, 1366×700, tanpa luapan) | ✅ |
+| Konsep hampir netral | Sedikit menguat: pemurnian crossbow menambah dua soal akar tentang tanda, misalnya x + 2 = 0 jadi x = −2 | ⏳ siswa |
+| Motivasi naik | Belum terukur | ⏳ siswa |
+
+Cara mengukur di kelas: berapa siswa menekan Lewati, dan apakah mereka bisa menceritakan kembali siapa Ren.

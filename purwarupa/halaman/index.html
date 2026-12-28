@@ -17,13 +17,14 @@
       <div class="baris"><button type="button" id="mulai" class="utama">Mulai</button><button type="button" id="mulai2" hidden>Mulai dari awal</button></div>
     </div>
   </div>
+  <div id="cerita" role="group" aria-label="Percakapan"><span id="tempat"></span><button type="button" id="lewatiCerita">Lewati</button><button type="button" id="lanjut"><span id="potret"></span><span id="tulisan"><b id="namaTokoh"></b><span id="ucapan" aria-live="polite"></span></span><i id="panahLanjut"></i></button></div>
   <div id="panel">
     <div id="kiri"><p id="kata" role="status"></p><div id="rumus"></div><div id="hasil"><p id="sederhana"></p><button type="button" id="lihat" hidden></button></div></div>
     <div id="kanan"><div id="tombol"></div><div id="aksi"></div></div>
   </div>
 </section>
 <main>
-  <h2>Level 1: belajar, lalu tiga lawan</h2>
+  <h2>Level 1: halaman Nenek dan Hutan Perbatasan</h2>
   <ol>
     <li><b>Latihan Nenek Parabela</b> dengan boneka jerami: membaca lantai angka, mengisi dua akar, menghitung <i class="v">a</i> dari satu titik, lalu satu serangan utuh dengan katana. Tanpa damage dan tanpa batas waktu, dan bisa dilewati.</li>
     <li><b>Goblin Archer</b> di halaman Nenek. Damagenya kecil dan pendekar tidak bisa tumbang.</li>
@@ -31,7 +32,7 @@
     <li><b>Goblin Shaman</b> dengan dua fase. Pada HP <span id="nMurka"></span> ia terbang, jadi tidak ada daerah hijau di bawahnya.</li>
   </ol>
   <p>Di permainan pertama, Level 1 dan 2 hanya memakai katana. Crossbow didapat setelah Level 2 dan staff setelah Level 3. Saat main ulang atau di Sulit, senjata yang sudah terbuka bisa dipakai di semua level. Tombol "Tanya Nenek" menunjukkan langkah berikutnya tanpa menyebut jawabannya.</p>
-  <h2>Level 2: tiga lawan berurutan</h2>
+  <h2>Level 2: Reruntuhan di Tebing</h2>
   <ol>
     <li><b>Dire Wolf</b> gesit dan rendah. Titik lemahnya kalung di dadanya.</li>
     <li><b>Moon Guard</b> membawa perisai. Serangan yang menyentuh kotak biru perisai lebih dulu tertahan tanpa damage. Titik lemahnya pelindung bahu di belakang perisai, jadi lintasannya perlu lewat di atas perisai.</li>
@@ -45,6 +46,7 @@
   </ol>
   <p>Di Level 3 pendekar berdiri di <b>pijakan bertingkat</b>: platform batu melayang saat melawan Mountain Hawk dan Griffin, dan bukit buatan Mountain Wyvern saat melawannya. Tingginya 0, 1, atau 2, dan berganti paling lama setiap dua giliran. Kaki pendekar tidak lagi di <i class="v">y</i> = 0, jadi bukan akar. Karena itu katana dan crossbow juga memakai bentuk puncak: siswa memilih titik puncak, lalu memasukkan letak kakinya untuk mencari <i class="v">a</i>. Nilai <i class="v">a</i> yang keliru membuat lintasannya tidak melewati kaki, sehingga serangan belum berangkat dan giliran tidak hilang. Dengan katana, pendekar juga boleh mendarat di atas batu.</p>
   <p>Batu dan bukit menghalangi semua senjata, jadi lintasan perlu diperiksa di dua tempat: di batunya dan di titik lemahnya. Serangan lewat bawah tanah lolos di bawah bukit. Di permainan pertama, Level 3 memakai katana dan crossbow. Staff of Vertex baru dipegang untuk serangan terakhir: satu soal tentang titik puncak, tanpa bahaya dan tanpa batas waktu.</p>
+  <p>Setiap lawan punya percakapan pendek sebelum dan sesudah bertarung. Percakapan hanya tampil sekali, tidak diulang setelah tumbang, tidak tampil di main ulang, dan bisa dilewati (tombol Lewati atau Esc). Di akhir Level 2 crossbow raja dimurnikan dengan membaca dua akar.</p>
   <p>HP pendekar kembali penuh setiap lawan baru datang. Isi combo dan tenaga Charge tetap terbawa. Bila tumbang, pertarungan diulang dari lawan itu. Di layar awal kamu bisa langsung memilih lawannya.</p>
   <h2>Satu giliran</h2>
   <ol id="alur">
@@ -86,5 +88,5 @@
   <h2>Hasil uji komputer</h2>
   <div id="uji"></div>
 </main>
-<script src="hitbox-raja.js"></script><script src="hitbox-level1.js"></script><script src="hitbox-level3.js"></script><script src="aturan.js"></script><script src="gambar.js"></script><script src="arena-level1.js"></script><script src="proyektil-vertex.js"></script><script src="lembah.js"></script><script src="latihan.js"></script><script src="umum.js"></script><script src="marah.js"></script><script src="gunung.js"></script><script src="tempo.js"></script><script src="duel.js"></script><script src="penjelasan.js"></script>
+<script src="hitbox-raja.js"></script><script src="hitbox-level1.js"></script><script src="hitbox-level3.js"></script><script src="aturan.js"></script><script src="gambar.js"></script><script src="arena-level1.js"></script><script src="proyektil-vertex.js"></script><script src="lembah.js"></script><script src="latihan.js"></script><script src="cerita.js"></script><script src="umum.js"></script><script src="marah.js"></script><script src="gunung.js"></script><script src="tempo.js"></script><script src="duel.js"></script><script src="penjelasan.js"></script>
 </body></html>

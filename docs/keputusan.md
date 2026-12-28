@@ -112,6 +112,12 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | 29 Des 03.36 | Memilih "Pijakan bertingkat" untuk lantai Level 3 (kartu pilihan: datar atau bertingkat), sesuai keputusan 23 Des |
 | 29 Des 03.57 | "Coba buat untuk pijakan bertingkat di cabang baru kemudian deploy" (cabang `claude/level3-pijakan-bertingkat`, halaman coba tersendiri; versi lantai datar tetap ada) |
 
+## Lore
+
+| Tanggal | Keputusan |
+|---|---|
+| 29 Des 05.10 | "Coba sesuaikan levelnya dengan Lore." Cakupannya: "Semua level". Dipasang di versi coba pijakan bertingkat. Lore dan naskah percakapan sudah disetujui 25 Des 10.37 di game sebelumnya. |
+
 ## Aturan dari game sebelumnya yang masih dipakai di purwarupa
 
 - Angka pertarungan dibuat modular di satu berkas (23 Des).

@@ -82,6 +82,19 @@ Lantai Level 3 bertingkat sesuai pilihan j (29 Des). Versi lantai datar tetap ad
 | Serangan menukik | Lintasan musuh terbuka ke atas (a > 0); siswa menyerang dari bawah dengan a < 0 atau lewat bawah tanah |
 | HP, damage, dan balasan | Lihat [rancangan.md](rancangan.md) |
 
+### Cerita Level 1 sampai 3 (versi coba terpisah)
+
+Naskah disalin dari game sebelumnya (disetujui j). Pilihan Claude, belum ditanggapi j:
+
+- Empat kalimat petunjuk Nenek diganti karena menunjuk cara main lama: Goblin Archer (akar kedua = tempat mendarat), Moon Guard (lewat di atas perisai), Werewolf King (incar crystal merahnya), Mountain Hawk (pilih titik puncak, hitung a dari kaki). Kalimat lain tidak diubah.
+- Percakapan memakai "Kotak bawah" pilihan j, diletakkan menutupi panel soal supaya kedua tokoh tetap terlihat. Tampil sekali: tidak diulang setelah tumbang, tidak tampil di "Main ulang", dan bisa dilewati.
+- Akhir Level 1: Curve Crystal lepas, energinya menumbangkan Shaman, lalu Nenek menenangkannya dan Busur Parabola menyala.
+- Akhir Level 2: crossbow dimurnikan lewat dua soal akar, tanpa batas waktu dan tanpa damage.
+- Akhir Level 3: Nenek baru mengaku tongkat itu miliknya setelah wyvern tenang.
+- Busur Parabola terlihat padam selama Level 1 dan memuat satu crystal lagi setelah tiap level.
+- Perbedaan yang dibiarkan: menurut lore, ULTIMATE baru bisa dikendalikan setelah Curve Crystal didapat. Di Lengkara combo dan ULTIMATE sudah ada sejak Level 1.
+- Belum dipakai: adegan cerita bergambar di balik percakapan (perlu izin khusus j untuk PR).
+
 ## Bagian Level 1 lama yang belum masuk
 
 - Lintasan terbuka ke atas (a > 0) untuk menangkis Diving Orb. Duel bebas kini punya serangan a > 0, tetapi menangkis bola belum ada.

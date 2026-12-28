@@ -60,18 +60,17 @@ function kataHalang(r, o) {
   const bukit = B.bawah === 0; return `<b class="merah">Menabrak ${bukit ? 'bukit batu' : 'batu melayang'}</b> di sekitar ${x_} = ${x}. Tinggimu di sana ${tulis(Math.max(0, Math.round(r.y * 4) / 4))}, ${bukit ? `puncak bukitnya ${tulis(B.atas)}` : `batasnya ${tulis(B.bawah - (r.lompat ? A.tubuhJebakan : 0))}`}.`;
 }
 
-/* ---------- Penjelasan sekali per hal baru, dan percakapan antar lawan ---------- */
+/* ---------- Penjelasan sekali per hal baru, percakapan antar lawan ada di cerita.js ---------- */
 const KENAL_GUNUNG = [
   ['pijakan', o => o.k > 0, o => `Kamu berdiri di (${tulis(o.h)}, ${o.k}), jadi kakimu <b>bukan akar</b>. Pilih titik puncak (${NAMA.xp}, ${NAMA.yp}), lalu masukkan letak kakimu untuk mencari ${NAMA.a}.`, 1],
   ['rendah', o => o.k >= o.inti[1] && o.k > 0 && G.giliran > 2, () => 'Titik lemahnya <b class="kuning">tidak lebih tinggi dari kakimu</b>. Taruh titik puncak di antara kalian, supaya lintasannya turun ke sana.', 2],
-  ['crossbow', () => boleh().includes('crossbow') && !G.ulang && G.tingkat !== 'sulit', () => `<b class="kuning">Crossbow</b> itu sekarang milikmu. Buka lewat ikon gear. Crystalnya berangkat <b>1 kotak di depan kakimu</b>, setinggi pijakanmu.`, 5],
+  ['crossbow', () => boleh().includes('crossbow') && !G.ulang && G.tingkat !== 'sulit', () => `<b class="kuning">Magic Crossbow</b> yang sudah murni itu milikmu. Buka lewat ikon gear. Crystalnya berangkat <b>1 kotak di depan kakimu</b>, setinggi pijakanmu.`, 5],
   ['tukik', o => o.tukik, () => 'Sambarannya turun lalu naik lagi: parabola yang <b class="biru">terbuka ke atas</b>. Serang bayangannya di dekat titik terendahnya.', 2],
   ['platform', o => o.batu && o.batu.bawah > 0, () => 'Batu melayang menghalangi jalanmu. Lintasanmu harus lewat <b class="merah">di bawah garis putus-putus</b>, atau mendarat di atas batunya.', 4],
   ['bukit', o => o.batu && o.batu.bawah === 0, o => `Bukit itu setinggi ${tulis(o.batu.atas)}. Tinggimu harus <b class="merah">lebih dari itu</b> di ${x_} = ${tulis(o.batu.kiri)} dan di ${x_} = ${tulis(o.batu.kanan)}. Dengan katana, kamu juga boleh mendarat di puncaknya.`, 1],
   ['angin', o => o.id === 'gust', () => 'Angin itu tidak melukaimu, tetapi menghempaskanmu. Tempat berangkatmu berubah, jadi hitung lagi dari sana.', 1],
 ];
 async function kenalkanGunung(o) { const k = KENAL_GUNUNG.find(([n, ada]) => !G.kenal.has(n) && ada(o)); if (!k) return; G.kenal.add(k[0]); await dialog(k[2](o), { potret: k[3], tombol: ['Mengerti'] }); }
-const ANTAR_GUNUNG = { hawk: ['Batunya menjadi liar karena Vertex Crystal ada di puncak. Teruslah naik. Griffin sudah menunggumu.', 0], griffin: ['Dulu Mountain Wyvern menggendong murid-muridku ke puncak ini. Retakannya menyala, ia sedang kesakitan. Tolong tenangkan dia.', 4] };
 
 /* ---------- Mountain Wyvern mengudara ---------- */
 async function faseBadai() {
@@ -92,7 +91,7 @@ async function penutupStaff() {
   Object.assign(h, { x: xt, y: 0, s: 'rapal', f: 1, arah: s }); G.tongkat = null; G.fase = 'penutup'; G.senjata = 'staff'; G.orb = null; await jeda(300); h.f = 2; G.fx.push({ s: 'bautBiru', f: [8, 9, 10, 11], d: 90, x: xt + s * 0.5, y: 1.4, t0: G.t, skala: 1.8 }); G.goyang = G.t + 200; G.judul = 'Staff of Vertex'; await jeda(900); h.s = 'diam';
   const o = situasi('penutup', xt, s); { const [xa, ya] = [r.x, r.y]; r.arah = Math.sign(o.bayangan.x - xa) || -s; await gerak(700, u => { pasang('wyvern-terbang'); r.x = xa + (o.bayangan.x - xa) * u; r.y = ya + (o.bayangan.y - ya) * u; }); r.arah = -s; pasang('wyvern-raung'); }
   G.judul = null; const [xo, yo] = [asal('staff', o), A.senjata.staff.tinggi];
-  await dialog('Itu tongkat lamaku, Staff of Vertex. Ia dekat dengan crystal wyvern, jadi hanya tongkat itu yang bisa melepaskannya.', { potret: 4 });
+  await dialog('Tongkat itu… Staff of Vertex! Ia dekat dengan crystal wyvern, jadi hanya tongkat itu yang bisa melepaskannya.', { potret: 4 });
   await dialog(`Bentuknya sama seperti yang kamu pakai di gunung ini. Bedanya, <b class="kuning">titik puncaknya sendiri</b> yang harus kena: meteornya meledak tepat di sana.`, { rumus: `${y_} = <i class="v">a</i>(${x_} − ${NAMA.xp})<sup>2</sup> + ${NAMA.yp}` });
   await dialog(`Kristalnya melayang di (${tulis(xo)}, ${yo}), dan lintasanmu harus melewatinya. Jadi hanya ada satu nilai ${NAMA.a} yang cocok.`, { potret: 2, tombol: ['Coba'] });
   G.bisaTanya = true; G.kosong = 0;
@@ -104,7 +103,7 @@ async function penutupStaff() {
     await dialog(hasil.kecil ? `Lintasanmu tidak melewati kristal. Di ${x_} = ${tulis(xo)} tingginya ${tulis(Math.round(hasil.yk * 100) / 100)}, seharusnya ${yo}.` : `Titik puncakmu (${tulis(hasil.puncak[0])}, ${tulis(Math.round(hasil.puncak[1] * 100) / 100)}) belum mengenai wyvern.`, { potret: 2, tombol: ['Coba lagi'] });
   }
   G.bisaTanya = false; G.usaiSerang = null; G.lihat = false; G.o = null; G.vertex = null; G.kurva = null; G.titik = []; G.nyawaRaja = 0; mode('gerak'); $('rumus').innerHTML = ''; $('sederhana').innerHTML = ''; { const y = r.y; await gerak(600, u => { pasang('wyvern-jatuh'); r.y = y * (1 - u * u); }); } r.y = 0; pasang('wyvern-kalah'); G.goyang = G.t + 400; for (const i of [-1, 1]) G.fx.push({ s: 'debu', f: [8, 9, 10, 11], d: 90, x: r.x + i, y: 0, t0: G.t, skala: 1.5 });
-  kata('<b class="hijau">Vertex Crystal terlepas.</b> Retakan di tubuh wyvern padam, dan ia tenang kembali.'); G.lepas = { x: r.x, y: 1, t0: G.t }; await jeda(1500); G.lepas = null; G.isi.clear(); tampilCombo(); G.judul = 'Staff of Vertex didapat'; await dialog('Tongkat itu milikmu sekarang. Dari persamaannya, <b class="kuning">titik puncaknya langsung terbaca</b>. Kita jemput Ren.', { potret: 3, tombol: ['Selesai'] }); G.judul = null; usai(true);
+  kata('<b class="hijau">Vertex Crystal terlepas.</b> Retakan di tubuh wyvern padam, dan ia tenang kembali.'); G.lepas = { x: r.x, y: 1, t0: G.t }; await jeda(1500); G.lepas = null; G.isi.clear(); tampilCombo(); G.judul = 'Staff of Vertex didapat'; await dialog('Dari persamaan tongkat itu, <b class="kuning">titik puncaknya langsung terbaca</b>. Kamu memakainya dengan tepat.', { potret: 3 }); G.judul = null; await cerita('wyvern', 'sesudah'); usai(true);
 }
 /* Petunjuk untuk bentuk puncak; tidak menyebut jawabannya */
 function tanyaPuncak() {

@@ -7,7 +7,7 @@ for(let t=0;t<900;t++){const k=await p.evaluate(()=>({m:G.mode,kata:$('kata').te
  (await p.evaluate(()=>[...document.querySelectorAll('#panel,#kata,#rumus,#sederhana,#tombol button,#aksi button,.nenek span')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>(e.id||e.className||e.tagName)+':'+e.textContent.slice(0,50)))).forEach(x=>luap.add(x));
  if(await p.evaluate(()=>$('duel').scrollHeight-$('duel').clientHeight)>1)luap.add('tinggi '+k.kata.slice(0,30));
  if((k.m==='susun'||k.m==='dialog'||k.m==='hitung')&&k.kata!==lama){lama=k.kata;log.push(`${n} [${k.m}] ${k.j} | ${k.kata}`);await p.evaluate(()=>{G.laju=0});await p.waitForTimeout(60);await p.screenshot({path:`/tmp/w/${tag}-${String(n++).padStart(2,'0')}.png`});await p.evaluate(()=>{G.laju=5})}
- if(k.m==='dialog'){await p.click('[data-d="0"]');continue}
+ if(k.m==='dialog'){if(await p.evaluate(()=>$('duel').dataset.mode==='cerita')){log.push('cerita: '+await p.evaluate(()=>$('ucapan').textContent));await p.waitForTimeout(260);await p.click('#lanjut');continue}await p.click('[data-d="0"]');continue}
  if(k.m==='hitung'){await p.evaluate(()=>{const t=document.querySelector('.soal').textContent.replace(/−/g,'-').replace('·','*').replace(':','/').replace('= ?','');const v=eval(t.replace(/- ?\(/,'-('));G.jawab([...document.querySelectorAll('#tombol button')].findIndex(b=>+b.textContent.replace('−','-')===v))});await p.waitForTimeout(60);continue}
  if(k.m==='susun'){mc++;await p.evaluate(sl=>{const isi=(k,v)=>{const e=dari(v);G.pilih=k;G.segar=true;const c=t=>{document.querySelector(`#tombol [data-t="${t}"]`).click()};for(const x of e.num)c(x);if(e.neg!==G.E[k].neg)c('-');if(e.den){c('/');for(const x of e.den)c(x)}};
   window.cn=(window.cn||0)+1;const salah=sl&&window.cn%2===1;

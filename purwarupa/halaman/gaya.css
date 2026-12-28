@@ -58,3 +58,14 @@ table,tbody,tr,td{display:block}thead{display:none}tr{padding:10px 0;border-bott
 @media(max-height:760px){#layar{gap:8px}#awal{gap:6px}}
 @media(max-width:400px){#duel[data-mode=buka] #ketMain,#duel[data-mode=usai] :is(#ketMain,#ketBentuk,#ketTingkat){display:none}#awal .baris{gap:5px}#awal .baris b{flex-basis:auto;margin:0}#awal button{padding:4px 6px;font-size:15px}}
 #layar>.baris:last-child{position:sticky;bottom:-16px;z-index:1;width:100%;justify-content:center;padding:8px 0 16px;margin-bottom:-16px;background:linear-gradient(#170d1d00,#170d1d 10px)}
+/* PERCAKAPAN: kotak bawah (pilihan j), menutupi panel soal sehingga arena tidak berubah ukuran dan kedua tokoh tetap terlihat */
+#duel{position:relative}#duel:not([data-mode=cerita]) #cerita{display:none}#duel[data-mode=cerita] #panel{visibility:hidden}
+#cerita{--w:#ff9c86;position:absolute;z-index:6;left:0;right:0;bottom:0;display:flex}#cerita[data-siapa=pendekar]{--w:#ffd34a}#cerita[data-siapa=nenek]{--w:#6fd8c4}
+#lanjut{flex:1;position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,28px);padding:14px clamp(12px,3vw,40px) 18px;text-align:left;color:#f1e3c6;background:#14262b;border:0;border-top:4px solid var(--w)}
+#potret{flex:none;width:clamp(104px,16vw,176px);height:clamp(100px,14vw,150px);display:block}#potret img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;image-rendering:pixelated;display:block}
+#potret.nenekBesar{width:clamp(96px,12vw,144px);height:clamp(96px,12vw,144px);background:url(sprite/potret-nenek.png) calc(var(--p)*20%) 0/600% 100%;image-rendering:pixelated}
+#cerita[data-siapa=musuh] #lanjut{flex-direction:row-reverse}#cerita[data-siapa=musuh] #potret{transform:scaleX(-1)}
+#tulisan{flex:0 1 640px;font-size:clamp(20px,2.3vw,30px);line-height:1.35}#namaTokoh{display:block;font:600 1.05em/1.2 "Pixelify Sans","Atkinson Hyperlegible",sans-serif;color:var(--w);margin-bottom:4px}#ucapan{display:block;text-wrap:pretty;min-height:2.7em}
+#panahLanjut{position:absolute;right:14px;bottom:12px;width:16px;height:10px;background:var(--w);clip-path:polygon(0 0,100% 0,50% 100%)}
+#tempat,#lewatiCerita{position:absolute;bottom:calc(100% + 8px)}#tempat{left:8px;padding:6px 12px;font:600 18px/1.3 "Pixelify Sans","Atkinson Hyperlegible",sans-serif;color:var(--bg);background:var(--emas)}#lewatiCerita{right:8px;background:#17292e}
+@media(max-width:400px){#ucapan{min-height:4.05em}#tempat{font-size:15px}}

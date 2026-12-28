@@ -8,6 +8,7 @@ Buka `halaman/index.html` di peramban. Di bawah permainannya ada penjelasan atur
 | `hitbox-raja.js` | Hitbox tiap pose Dire Wolf, Moon Guard, dan Werewolf King |
 | `hitbox-level1.js` | Hitbox boneka jerami dan goblin Level 1 |
 | `hitbox-level3.js` | Hitbox Mountain Hawk, Griffin, dan Mountain Wyvern |
+| `cerita.js` | Naskah percakapan tiap lawan, kotak percakapan, dan hadiah tiap akhir level |
 | `gunung.js` | Level 3: arena gunung, pijakan bertingkat, batu dan bukit penghalang, dialog, penutup staff |
 | `latihan.js` | Latihan Nenek Parabela dan tombol Tanya Nenek |
 | `arena-level1.js` | Halaman Nenek, hutan goblin, dan jebakan gantung |
