@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="gaya.css"></head><body>
 <section id="duel" data-mode="buka" aria-label="Pertarungan">
   <div id="arena"><canvas id="cv" role="img" aria-label="Arena dengan grid, pendekar, musuh, bayangan sasaran, dan daerah bahaya"></canvas>
+    <div id="combo" role="group" aria-label="Combo" hidden></div>
     <div id="layar">
       <h1>Lengkara</h1>
       <p id="layarTeks">Kenai <b class="biru">bayangan</b> musuh: di situlah ia berada saat seranganmu tiba. <b class="kuning">Titik lemah</b> menghentikan serangannya. Dengan katana, kamu juga bisa menebas dari <b class="hijau">daerah hijau</b>. Jangan berakhir di <b class="merah">daerah merah</b>.</p>
@@ -34,7 +35,7 @@
     <li><b>Moon Guard</b> membawa perisai. Serangan yang menyentuh kotak biru perisai lebih dulu tertahan tanpa damage. Titik lemahnya pelindung bahu di belakang perisai, jadi lintasannya perlu lewat di atas perisai.</li>
     <li><b>Werewolf King</b> dengan dua fase.</li>
   </ol>
-  <p>HP pendekar kembali penuh setiap lawan baru datang. Crystal ULTIMATE dan tenaga Charge tetap terbawa. Bila tumbang, pertarungan diulang dari lawan itu. Di layar awal kamu bisa langsung memilih lawannya.</p>
+  <p>HP pendekar kembali penuh setiap lawan baru datang. Isi combo dan tenaga Charge tetap terbawa. Bila tumbang, pertarungan diulang dari lawan itu. Di layar awal kamu bisa langsung memilih lawannya.</p>
   <h2>Satu giliran</h2>
   <ol id="alur">
     <li><b>Musuh menunjukkan rencananya.</b> Bayangan biru, titik lemah kuning, dan daerah bahaya merah tampil sebelum siswa menjawab.</li>
@@ -50,7 +51,9 @@
   <h2>Tiga senjata, dua bentuk persamaan</h2>
   <div id="senjataTabel"></div>
   <p>Katana dan crossbow memakai <i class="v">y</i> = <i class="v">a</i>(<i class="v">x</i> − <i class="v">x</i><sub>1</sub>)(<i class="v">x</i> − <i class="v">x</i><sub>2</sub>). Staff memakai <i class="v">y</i> = <i class="v">a</i>(<i class="v">x</i> − <i class="v">x</i><sub>p</sub>)<sup>2</sup> + <i class="v">y</i><sub>p</sub>, dan lintasannya perlu melewati ORB, tempat kristalnya melayang: 1 kotak di depan dan 1 kotak di atas kaki pendekar. Setelah titik puncaknya dipilih, hanya ada satu nilai <i class="v">a</i> yang melewati ORB. Bila tidak lewat, ORB terbentuk di akar persamaannya, di sisi pendekar, dan damagenya tinggal <span id="nOrb"></span>, termasuk tambahan Charge dan ULTIMATE. Garis merah menunjukkan selisihnya. Persamaan yang tidak punya dua akar belum bisa ditembakkan, dan giliran tidak hilang. ORB menyala dan mengikuti pendekar selama ada tenaga Charge.</p>
-  <p>Setelah ketiga senjata pernah kena, ULTIMATE terbuka (+<span id="nUlt"></span> damage).</p>
+  <h2>Combo</h2>
+  <p><span class="nCombo"></span> slot di kiri atas arena terisi bila siswa mengenai <b class="kuning">titik lemah</b> dengan bentuk lintasan yang belum ada di sana. Bentuk ditentukan nilai <i class="v">a</i> dan jarak kedua akarnya, jadi lintasan yang hanya digeser atau dibalik arahnya tetap dianggap sama. Kena tubuh, tebasan, dan meleset tidak mengisi dan tidak mengurangi combo.</p>
+  <p>Combo yang penuh membuka ULTIMATE (+<span id="nUlt"></span> damage), juga di Level 1. Slot kosong lagi setelah ULTIMATE kena, dan tetap terisi bila ULTIMATE meleset.</p>
   <h2>Serangan tiap musuh</h2>
   <p>Tiap serangan hanya berisi tempat musuh, titik lemah, dan daerah bahaya. Arenanya datar, dan hanya hutan goblin yang punya jebakan gantung, dari <i class="v">x</i> = −12 sampai 12, dan tampilannya bergeser mengikuti pertarungan. Origin Stone menandai (0, 0). Siswa bebas bertarung jauh darinya, tetapi angkanya membesar, jadi satu peringatan muncul saat ia pertama kali lebih dari 5 kotak dari sana. Serangan musuh tidak melemparnya lebih jauh dari batas itu; hanya lompatannya sendiri yang bisa. Tidak ada soal atau pengecoh yang ditulis.</p>
   <div id="seranganTabel"></div>

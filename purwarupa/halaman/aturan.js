@@ -33,6 +33,7 @@ const ATURAN = {
   sapu: { tinggi: 1 },                   // serangan yang menyapu lantai: lompatan (katana atau Charge) setinggi ini lolos; yang menembak dari lantai pasti terkena damage dan terpental (aturan j)
   penanda: 6,                            // damage panah penanda crossbow: lurus ke titik lemah di bayangan, ditembakkan sebelum raja bergerak, menembus tubuh dan medan
   charge: 20, chargeMaks: 40, ultimate: 40, damageJatuh: 6, waktuHitung: 9,
+  combo: 4,                              // banyak slot combo (aturan j): sebanyak ini bentuk lintasan berbeda yang mengenai titik lemah membuka ULTIMATE
   bantuanSetelah: 2,                     // sekian giliran beruntun tanpa kena, satu atau dua nilai diisikan
 };
 /* SERANGAN RAJA. Jarak ditulis dari kaki pendekar (h), positif ke arah raja.
@@ -126,6 +127,15 @@ const E6 = 1e-6, dlm = (k, x, y, l = 0) => x >= k[0] - l - E6 && x <= k[2] + l +
 /* Jebakan gantung: pendekar menabrak dengan kepalanya, jadi batas lintasan kakinya lebih rendah dari duri; panah dan meteor hanya satu titik. */
 const kenaJebakan = (o, x, y, lompat) => !!o.jebakan && x > o.jebakan.kiri - 0.01 && x < o.jebakan.kanan + 0.01 && y > (lompat ? o.jebakan.batas : o.jebakan.bawah) + E6;
 const bahayaUntuk = (o, w) => w === 'katana' ? o.bahayaKatana : o.bahaya;
+/* Combo: bentuk lintasan = nilai a dan jarak kedua akarnya. Digeser, dibalik arahnya, atau memakai senjata lain tetap bentuk yang sama. */
+const kunciBentuk = r => `${r.a.toFixed(3)}|${r.lebar.toFixed(1)}`;
+/* Akibat satu serangan yang kena pada slot combo (Map: kunci -> { a, lebar }): 'pakai' | 'baru' | 'sama' | null. Hanya titik lemah yang mengisi; tubuh, tebasan, dan meleset tidak mengubah apa pun. */
+function isiCombo(isi, r, ultimate) {
+  if (ultimate) return pakaiCombo(isi, ATURAN.combo); if (r.jenis !== 'inti' || isi.size >= ATURAN.combo) return null;
+  const k = kunciBentuk(r); if (isi.has(k)) return 'sama'; isi.set(k, { a: r.a, lebar: r.lebar }); return 'baru';
+}
+/* Memakai n slot, yang paling lama terisi lebih dulu; null bila isinya kurang. ULTIMATE memakai semuanya. */
+function pakaiCombo(isi, n) { if (isi.size < n) return null; for (const k of [...isi.keys()].slice(0, n)) isi.delete(k); return 'pakai'; }
 const dalamBahaya = (o, x, w) => bahayaUntuk(o, w).some(([p, q]) => x > p - 0.05 && x < q + 0.05);
 
 /* Sapuan lantai: lolos hanya dengan melompat cukup tinggi, di mana pun pendekar mendarat. Titik lemah tidak menghentikannya karena gelombangnya sudah dilepas. */
@@ -156,7 +166,7 @@ function nilai([a, p, q], w, o, aksi = 'serang') {
   const x2 = st ? p + Math.sign(p - x0) * Math.sqrt(Math.max(0, -q / a)) : diP ? q : p; if (a > 0) return { gagal: 'lembah', x0, x2 }; if (Math.abs(x2 - x0) < 0.25) return { gagal: 'nol', x0, x2 };
   const lompat = w === 'katana' || aksi === 'charge'; if (lompat && Math.abs(x2) > ATURAN.arena) return { gagal: 'arena', x0, x2 };
   const d = x2 > x0 ? 1 : -1, pun = st ? [p, q] : [(x0 + x2) / 2, f((x0 + x2) / 2)], akhir = x2;
-  const hasil = { x0, y0: st && !kecil ? yAwal : 0, kecil, xk, yk: f(xk), x2, d, f, puncak: pun, lompat, akhir, jenis: 'lewat', x: akhir, y: f(akhir) }, N = Math.ceil(Math.abs(akhir - x0) / 0.01);
+  const hasil = { a, lebar: Math.abs(x2 - (st ? 2 * p - x2 : x0)), x0, y0: st && !kecil ? yAwal : 0, kecil, xk, yk: f(xk), x2, d, f, puncak: pun, lompat, akhir, jenis: 'lewat', x: akhir, y: f(akhir) }, N = Math.ceil(Math.abs(akhir - x0) / 0.01);
   hasil.hijau = w === 'katana' && lompat && aksi !== 'charge' && dekatRaja(o, x2);   // mendarat di daerah hijau selalu membuka QTE tebas, juga setelah kena di udara
   const badan = l => (x, y) => o.badan.some(k => dlm(k, x, y, l));
   const puncakKena = w !== 'staff' || aksi === 'charge' ? null : dlm(o.kotakInti, ...pun) ? 'inti' : o.badan.some(k => dlm([k[0], k[1] - W.jangkau, k[2], k[3] + W.jangkau], ...pun, W.jangkau)) ? 'badan' : null;
@@ -238,4 +248,4 @@ function panduStaff(o) {
 }
 /* Situasi adil: ketiga senjata punya jawaban sederhana yang mengenai titik lemah. Situasi lain tidak dipakai. */
 const adil = (o, boleh = ['katana', 'crossbow', 'staff']) => !!o && boleh.every(w => { const p = pandu(o, w, 'x2'); return p?.k > 0 || w === 'staff' && (o.kebal.length > 0 || o.inti[1] <= ATURAN.senjata.staff.tinggi) && p?.b > 0; });   // titik lemah di balik perisai atau tidak lebih tinggi dari ORB: titik puncak staff cukup mengenai tubuh
-if (typeof module !== 'undefined') module.exports = { ATURAN, SERANGAN, URUTAN, LEVEL1, senjataBoleh, kenaJebakan, situasi, asal, nilai, waktu, jadwal, letakRaja, waktuRaja, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };
+if (typeof module !== 'undefined') module.exports = { kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, senjataBoleh, kenaJebakan, situasi, asal, nilai, waktu, jadwal, letakRaja, waktuRaja, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };
