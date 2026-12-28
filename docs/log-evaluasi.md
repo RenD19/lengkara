@@ -235,7 +235,7 @@ Giliran untuk tiga lawan, kuat / sedang / lemah (simulasi, 400 permainan; pengul
 |---|---|---|
 | Tanpa combo | 12,0 / 17,5 / 26,6 | 13,0 / 17,1 / 25,4 |
 | Syarat lama: 3 senjata, ULTIMATE 40 | 11,9 / 17,4 / 26,2 | 11,5 / 14,9 / 22,6 |
-| 4 slot, ULTIMATE 40 (terpasang) | 10,9 / 15,5 / 23,6 | 11,8 / 15,1 / 22,6 |
+| 4 slot, ULTIMATE 40 (sempat terpasang, lihat 3 slot di bawah) | 10,9 / 15,5 / 23,6 | 11,8 / 15,1 / 22,6 |
 | 4 slot, ULTIMATE 30 | 10,9 / 16,1 / 24,0 | 12,0 / 15,3 / 23,2 |
 
 | Prediksi (briefing) | Hasil | Status |
