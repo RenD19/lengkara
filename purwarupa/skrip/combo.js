@@ -2,9 +2,10 @@
    Satu permainan = tiga lawan berurutan; HP pendekar penuh lagi di tiap lawan, isi combo dan Charge terbawa.
    Alur giliran = seimbang.js dan ulang-bentuk.js; yang ditambahkan hanya aturan combo. Tingkat Normal: Level 1 katana saja, Level 2 bebas memilih senjata.
    Siswa kuat/sedang/lemah sadar combo (memilih lintasan yang juga mengisi combo). "ulang" = satu bentuk terbaik terus-menerus, tanpa salah tulis. */
-const R = require(process.argv[2] + '/purwarupa/halaman/aturan.js'), A = R.ATURAN, S = A.senjata, LV = process.argv[3], LAWAN = LV === '1' ? ['archer', 'petarung', 'shaman'] : ['serigala', 'penjaga', 'raja'], N = +(process.argv[4] || 600), NA = R.NILAI_A, SLOT = +(process.env.SLOT || A.combo || 3);   // SLOT = banyak slot combo
+const R = require(process.argv[2] + '/purwarupa/halaman/aturan.js'), A = R.ATURAN, S = A.senjata, LV = process.argv[3], LAWAN = process.env.LAWAN ? process.env.LAWAN.split(',') : LV === '1' ? ['archer', 'petarung', 'shaman'] : ['serigala', 'penjaga', 'raja'], N = +(process.argv[4] || 600), NA = R.NILAI_A, SLOT = +(process.env.SLOT || A.combo || 3);   // SLOT = banyak slot combo
 let M, bal; const L1 = LV === '1', W = L1 ? ['k'] : ['k', 'x', 's'], NW = { k: 'katana', x: 'crossbow', s: 'staff', c: 'staff', K: 'katana', X: 'crossbow', S: 'staff' }, boleh = L1 ? ['katana'] : Object.values(NW).slice(0, 3);
 const LEMBAH = +(process.env.LEMBAH || 0);   // serangan a > 0 (huruf besar K, X, S): 0 tidak dipakai, 1 dipakai bila lebih baik daripada menabung untuk ULTIMATE, 2 dipakai setiap kali lebih baik daripada serangan biasa
+/* LAWAN=raja membatasi lawannya */
 const CURAM = +(process.env.CURAM || 0);   // siswa selalu menulis a sebesar ini untuk katana dan crossbow, jadi hanya perlu memilih akar kedua di bawah titik lemah
 const GAYA = { kuat: { p: 0.9, q: 0.95, K: 4 }, sedang: { p: 0.6, q: 0.75, K: 8 }, lemah: { p: 0.35, q: 0.5, K: 16 } }, ac = L => L[Math.floor(Math.random() * L.length)];
 const HANYA_SISWA = !!process.env.SISWA;   // lewati siswa pengulang (bagian terlama)

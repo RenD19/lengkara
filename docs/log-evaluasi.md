@@ -225,6 +225,33 @@ Permintaan j: "Masukkan level 1 ke versi uji coba. Termasuk tutorial nenek". Has
 
 HP Archer mula-mula 60: siswa kuat menang dalam 1,2 giliran sehingga soal terpandu kedua tidak pernah muncul. Dinaikkan ke 100, dan Petarung dari 90 ke 120.
 
+## Versi coba 2026-12-28: variasi bentuk serangan (belum terbit)
+
+Permintaan j: "Bagaimana jika bentuk serangan dari musuh yang diberi variasi?", lalu "Rancang dan uji". Damage tidak diubah. Tiap serangan Level 1 dan 2 punya 3 atau 4 bentuk. Angka di bawah dari simulasi tingkat Normal, bukan dari siswa.
+
+Siswa pengulang = selalu memakai satu lintasan terbaik melawan lawan itu, ditulis tanpa salah (500 pertarungan, katana). "Kena lagi" = setelah kena titik lemah, lintasan yang sama kena titik lemah lagi di giliran berikutnya.
+
+| Lawan | Giliran, dulu | Giliran, variasi | Kena lagi, dulu | Kena lagi, variasi |
+|---|---|---|---|---|
+| Goblin Archer | 2,2 | 4,0 | 84% | 24% |
+| Goblin Petarung | 4,6 | 6,0 | 50% | 0% |
+| Goblin Shaman | 9,2 | 13,7 | 25% | 14% |
+| Dire Wolf | 3,5 | 3,9 | 100% | 66% |
+| Moon Guard | 3,0 | 5,9 | 100% | 2% |
+| Werewolf King | 16,6 | 21,8 | 43% | 35% |
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Lintasan lama meleset, jadi persamaan perlu dihitung ulang | Berlaku di lima lawan; di Dire Wolf hanya sedikit, karena dua dari tiga serangannya rendah (y = 0,75) | ⚠️ simulasi |
+| Siswa lemah 1 sampai 3 giliran lebih lama | Paling banyak 0,6 giliran lebih lama (600 pertarungan). Melawan raja dengan berganti senjata, tumbang rata-rata 0,19 menjadi 0,36 kali; katana saja 1,42 menjadi 1,99 | ❌ giliran meleset (lebih ringan), ⚠️ tumbang naik |
+| Siswa kuat hampir sama | Selisih paling banyak 0,3 giliran untuk katana dan berganti senjata | ✅ simulasi |
+| Ada senjata yang jadi terlalu lemah | Siswa lemah yang hanya memakai crossbow melawan Moon Guard: 11,2 menjadi 12,8 giliran. Senjata lain hampir sama | ⚠️ |
+| Bayangan jauh atau tinggi keluar layar | 78 bentuk muat di 1366×700, 820×1080, dan 360×670 saat pendekar di x = −2 | ✅ |
+| Serangan dan musuh tetap bertemu di bayangan | 3.068 situasi, 0 tidak selaras; soal terpandu selalu ada | ✅ |
+| Beban kognitif naik sedikit, motivasi naik | Perlu siswa | ⏳ |
+
+Pelajaran: mengacak bentuk saja sudah menolong. Memilih bentuk dengan urutan tetap membuat pola yang bisa dimanfaatkan, jadi pilihannya tetap acak dan hanya diberatkan. Siswa dengan dua lintasan yang dipilih tepat masih cepat, dan itu wajar karena ia membaca letak titik lemahnya.
+
 ## Combo 4 slot dari bentuk lintasan berbeda (2026-12-28, versi coba terpisah)
 
 j memilih memasangnya, termasuk di Level 1, lalu menyetujui 4 slot supaya serangan a > 0 bisa memakai setengahnya. Kajian awal memakai 3 slot dan ULTIMATE 30. Dengan 4 slot, ULTIMATE kembali 40 supaya lama Level 2 tidak berubah.
@@ -312,3 +339,20 @@ Persen dari 1.912 situasi yang punya jawaban titik lemah di dalam interval (akar
 Interval staff lalu dilebarkan sampai a ≤ 4 (j: "Setuju"), jadi 72% situasi punya jawaban damage penuh. Level 2 (120 permainan, kuat / sedang / lemah): 10,8 / 15,0 / 21,7 giliran, tanpa a > 0 11,4 / 14,9 / 22,3. Siswa lemah tumbang 0,44, tanpa a > 0 0,41.
 
 Skrip: `CURAM=10` di `skrip/combo.js`, `skrip/uji-lembah.js [id]`, `skrip/uji-lembah-halaman.js`, `skrip/combo.js` dengan `LEMBAH=1` atau `2`.
+
+## Versi coba gabungan: variasi, combo, dan a > 0 (2026-12-28)
+
+j: "Gabungkan". Simulasi giliran, siswa kuat / sedang / lemah, combo 3, a > 0 dipakai bila lebih baik daripada menabung (Level 1 200 permainan, raja 300):
+
+| Lawan | Tanpa variasi | Dengan variasi |
+|---|---|---|
+| Level 1, tiga lawan | 10,2 / 14,2 / 20,6 | 10,5 / 14,3 / 21,5 |
+| Werewolf King saja | 6,4 / 8,6 / 12,3 | 6,9 / 8,9 / 12,8 |
+| Tumbang melawan Werewolf King | 0,00 / 0,02 / 0,29 | 0,00 / 0,07 / 0,36 |
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Siswa lemah lebih sering tumbang melawan raja | 0,29 menjadi 0,36 per permainan | sesuai simulasi, pantau |
+| Lebih sering membaca titik lemah dan mengisi combo dengan bentuk baru | ULTIMATE melawan raja, siswa kuat 0,82 menjadi 1,13; siswa sedang dan lemah hampir sama | sebagian, menunggu siswa |
+
+3.068 situasi: 0 kontak tidak selaras. Jawaban titik lemah di dalam interval damage penuh: katana 100%, crossbow 87% (tanpa variasi 92%), staff 69% (tanpa variasi 72%).

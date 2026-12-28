@@ -73,6 +73,7 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | 28 Des 12.40 | "Titik terendah paling dalam tidak perlu diatur." (batas y = −6 dihapus) |
 | 28 Des 13.54 | "Damagenya mengecil saat a makin besar.. Berikan interval untuk damage penuh" |
 | 28 Des 14.10 | "Setuju": interval khusus staff dilebarkan sampai a ≤ 4; katana dan crossbow tetap 0 < a ≤ 1 |
+| 28 Des 14.58 | "Gabungkan": variasi serangan musuh, combo, dan serangan a > 0 menjadi satu versi coba. Bukan izin terbit |
 
 ## Aturan dari game sebelumnya yang masih dipakai di purwarupa
 
