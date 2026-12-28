@@ -5,9 +5,9 @@ const cukupLembah = () => G.fase !== 'latihan' && G.isi.size >= ATURAN.lembah.sl
 const zona = () => G.bawahTanah ? 'crossbow' : G.senjata;   // pendekar tidak melompat, jadi daerah bahayanya sama seperti saat menembak
 
 /* Damage titik lemah untuk isian sekarang, dan keterangan intervalnya di bawah persamaan */
-const damageLembah = (a, kecil) => Math.round((A.senjata[G.senjata].inti + A.lembah.tambah + G.simpan) * pengaliLembah(a, kecil));
-const persenLembah = a => Math.round(pengaliLembah(a) * 100);
-function tulisInterval(a) { const K = A.lembah, lebih = pengaliLembah(a) < 1; $('sederhana').insertAdjacentHTML('beforeend', `<span class="interval${lebih ? ' lebih' : ''}">Damage penuh: 0 &lt; ${NAMA.a} ≤ ${tulis(K.penuh)}${lebih ? `. Sekarang ${persenLembah(a)}%` : ''}</span>`); }
+const damageLembah = (a, kecil) => Math.round((A.senjata[G.senjata].inti + A.lembah.tambah + G.simpan) * pengaliLembah(a, G.senjata, kecil));
+const persenLembah = a => Math.round(pengaliLembah(a, G.senjata) * 100);
+function tulisInterval(a) { const K = A.lembah, lebih = pengaliLembah(a, G.senjata) < 1; $('sederhana').insertAdjacentHTML('beforeend', `<span class="interval${lebih ? ' lebih' : ''}">Damage penuh: 0 &lt; ${NAMA.a} ≤ ${tulis(K.penuh[G.senjata])}${lebih ? `. Sekarang ${persenLembah(a)}%` : ''}</span>`); }
 
 /* ---------- Arena di bawah lantai ---------- */
 Object.assign(G, { bawah: 0, tujuBawah: 0, tTuju: 0, bawahTanah: false, lembah: null, jalurBidik: null });
@@ -55,7 +55,7 @@ function cobaLembah(r, aksi) {
 /* ---------- Jalannya serangan ---------- */
 function hasilLembah(r, o) {
   const [ix, iy] = o.inti, w = G.senjata, b = v => tulis(Math.round(v * 100) / 100), t = `titik lemahnya di (${tulis(ix)}, ${tulis(iy)})`, benda = { katana: 'Tebasanmu', crossbow: 'Crystal', staff: 'Debris' }[w];
-  const curam = !r.kecil && pengaliLembah(r.a) < 1 ? ` Damagenya ${persenLembah(r.a)}% karena ${NAMA.a} lebih dari ${tulis(A.lembah.penuh)}.` : '';
+  const curam = !r.kecil && pengaliLembah(r.a, w) < 1 ? ` Damagenya ${persenLembah(r.a)}% karena ${NAMA.a} lebih dari ${tulis(A.lembah.penuh[w])}.` : '';
   if (r.jenis === 'inti') return `<b class="kuning">Titik lemah!</b> Serangan ${sebut()} terhenti.${r.kecil ? ` Damagenya kecil karena lintasanmu tidak melewati kristal di (${tulis(r.xk)}, ${A.senjata.staff.tinggi}).` : curam}`;
   if (r.jenis === 'penghalang') return `<b class="merah">Menabrak jebakan</b> di sekitar ${x_} = ${tulis(Math.round(r.x * 2) / 2)}.`; if (r.jenis === 'perisai') return '<b class="merah">Tertahan perisai.</b> Seranganmu perlu keluar dari tanah di belakang perisai.';
   const pun = (ix - r.x2) * r.d >= 0 ? `Di ${x_} = ${tulis(ix)} tingginya ${b(r.f(ix))}, ${t}.` : `${benda} keluar dari tanah di ${x_} = ${b(r.x2)}, ${t}.`;
@@ -81,7 +81,7 @@ async function mainLembah(r) {
   if (st) { h.s = 'rapal'; h.f = 2; await jeda(ProyektilVertex.LAMA.siap * 0.78); h.f = 3; await jeda(ProyektilVertex.LAMA.siap * 0.22); } else if (w === 'katana') { h.s = 'lompat'; h.f = 1; await jeda(160); h.f = 4; await jeda(200); }
   await jalan(0, J.kontak); let damage = 0, mati = false, dipakai = false; G.judul = null;
   if (kena()) {
-    const inti = r.jenis === 'inti'; L.warna = warna; damage = Math.round((W_[r.jenis] + K.tambah + G.simpan) * pengaliLembah(r.a, r.kecil)); dipakai = catat('lembah', w, r) === 'pakai'; G.REKAP[inti ? 'inti' : 'badan']++; G.nyawaRaja -= damage; mati = G.nyawaRaja <= 0; raja.putih = G.t + 130; G.goyang = G.t + (inti ? 320 : 200);
+    const inti = r.jenis === 'inti'; L.warna = warna; damage = Math.round((W_[r.jenis] + K.tambah + G.simpan) * pengaliLembah(r.a, w, r.kecil)); dipakai = catat('lembah', w, r) === 'pakai'; G.REKAP[inti ? 'inti' : 'badan']++; G.nyawaRaja -= damage; mati = G.nyawaRaja <= 0; raja.putih = G.t + 130; G.goyang = G.t + (inti ? 320 : 200);
     if (!st) G.fx.push({ s: w === 'katana' ? 'tebas' : 'bautBiru', f: w === 'katana' ? [0, 1, 2, 3] : [8, 9, 10, 11], d: 80, x: r.x, y: r.y, arah: r.d, t0: G.t, skala: 1.5 }); angkaDi(o.inti[0], o.inti[1] + 1, String(damage), inti ? '#ffd23c' : '#ffffff', inti ? 34 : 26); if (inti) G.judul = 'Titik lemah!'; kata(hasilLembah(r, o));
     if (r.sAkhir > r.sKena && w !== 'crossbow') await gerak((r.sAkhir - r.sKena) * J.cepat, (_, d) => { L.s = r.sKena + d / J.cepat; if (w === 'katana' && L.s >= r.sAkhir) L.tPenuh ??= G.t; }); await jeda(st && r.sPuncak === r.sKena ? 780 : 480); G.judul = null;
     const ganti = dekatGanti(); if (inti || mati || ganti) { henti = true; const [k0, k1] = lawan().pose.kena, x1 = raja.x, y1 = raja.y, x2 = Math.max(0.35 - A.arena, Math.min(A.arena - 0.35, x1 + r.d * 0.5)); pasang(k0); gerak(380, u => { raja.x = x1 + (x2 - x1) * u; raja.y = y1 * (1 - u * u); pasang(u < 0.5 ? k0 : k1); }); }

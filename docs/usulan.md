@@ -31,7 +31,7 @@ Belum ada yang disetujui j di halaman ini. Bila j setuju, pindahkan ke [keputusa
 |---|---|
 | Nama | Rising Slash (katana), Burrow Shot (crossbow), Buried Meteor (staff) |
 | Damage | Titik lemah dan tubuh senjata itu +10, sepertiga ULTIMATE; debris staff sekuat ledakan puncaknya |
-| Interval damage penuh | 0 < a ≤ 1 untuk ketiga senjata; di atasnya damage dikali 1/a, paling kecil 30%. Interval dan persentasenya terlihat di bawah persamaan sebelum menyerang |
+| Interval damage penuh | 0 < a ≤ 1 (katana, crossbow) dan 0 < a ≤ 4 (staff, disetujui j); di atasnya damage dikali batas/a, paling kecil 30%. Interval dan persentasenya terlihat di bawah persamaan sebelum menyerang |
 | Pemakaian slot | Slot tertua terpakai hanya bila kena; serangan ini tidak mengisi combo |
 | Cara memakai | Menulis a positif; tombol Serang berubah nama dan slot yang terpakai berwarna biru. Tidak ada tombol khusus |
 | Tampilan lintasan dalam | Arena mengecil sampai sekitar y = −10 (ponsel −6); yang lebih dalam keluar dari tepi bawah dengan tanda nilai y, dan perjalanannya dipersingkat |

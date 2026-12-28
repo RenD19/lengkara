@@ -36,8 +36,8 @@ const ATURAN = {
   combo: 3,                              // banyak slot combo (aturan j): sebanyak ini bentuk lintasan berbeda yang mengenai titik lemah membuka ULTIMATE
   /* Serangan lewat bawah tanah, dipakai bila a > 0 (permintaan j). slot = isi combo yang dipakai (aturan j); tambah = damage di atas nilai titik lemah / tubuh senjatanya, untuk semua senjata (sepertiga ULTIMATE, jadi satu slot sama nilainya di keduanya);
      titik terendahnya tidak dibatasi (aturan j); lihat = pilihan kedalaman arena yang terlihat, dan di bawah pilihan terakhir perjalanannya dipersingkat menjadi paling lama `terpendam` kotak; atas = setinggi ini serangannya menghilang; cepat = ms per kotak lintasan;
-     penuh = a terbesar yang masih memberi damage penuh (permintaan j: interval damage penuh, lalu mengecil saat a makin besar). Di atasnya seluruh damage dikali penuh / a, paling kecil `sisa` */
-  lembah: { slot: 1, tambah: 10, penuh: 1, sisa: 0.3, lihat: [3.8, 6.8, 10.8], terpendam: 6, atas: 7, cepat: 85, nama: { katana: 'Rising Slash', crossbow: 'Burrow Shot', staff: 'Buried Meteor' } },
+     penuh = a terbesar yang masih memberi damage penuh (permintaan j: interval damage penuh, lalu mengecil saat a makin besar), per senjata; staff lebih lebar karena a-nya ditentukan puncak dan kristal (disetujui j). Di atasnya seluruh damage dikali penuh / a, paling kecil `sisa` */
+  lembah: { slot: 1, tambah: 10, penuh: { katana: 1, crossbow: 1, staff: 4 }, sisa: 0.3, lihat: [3.8, 6.8, 10.8], terpendam: 6, atas: 7, cepat: 85, nama: { katana: 'Rising Slash', crossbow: 'Burrow Shot', staff: 'Buried Meteor' } },
   bantuanSetelah: 2,                     // sekian giliran beruntun tanpa kena, satu atau dua nilai diisikan
 };
 /* SERANGAN RAJA. Jarak ditulis dari kaki pendekar (h), positif ke arah raja.
@@ -282,7 +282,7 @@ function nilaiLembah([a, p, q], w, o) {
   return r;
 }
 /* Pengali damage serangan a > 0: 1 di dalam interval 0 < a <= penuh. kecil = lintasan staff tidak melewati ORB; yang berlaku pengali yang lebih kecil, tidak dikalikan dua kali */
-function pengaliLembah(a, kecil) { const K = ATURAN.lembah; return Math.min(a > K.penuh + E6 ? Math.max(K.sisa, K.penuh / a) : 1, kecil ? ATURAN.senjata.staff.orbMeleset : 1); }
+function pengaliLembah(a, w, kecil) { const K = ATURAN.lembah, b = K.penuh[w]; return Math.min(a > b + E6 ? Math.max(K.sisa, b / a) : 1, kecil ? ATURAN.senjata.staff.orbMeleset : 1); }
 /* Letak kepala serangan setelah menempuh jarak s */
 function letakLembah(r, s) { const J = r.jalur; let a = 0, b = J.length - 1; while (a < b) { const m = (a + b) >> 1; if (J[m][2] < s) a = m + 1; else b = m; } return J[a]; }
 /* Sama seperti jadwal(): serangan dan musuh bertemu di bayangan pada saat yang sama; lintasan yang meleset dari bayangan tetapi menyentuh musuh yang bergerak dihitung kena tubuh. */

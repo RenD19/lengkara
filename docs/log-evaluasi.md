@@ -309,4 +309,6 @@ Persen dari 1.912 situasi yang punya jawaban titik lemah di dalam interval (akar
 | Ada situasi tanpa jawaban di dalam interval | Katana 0%, crossbow 8%, staff 51%, karena a staff ditentukan oleh puncak dan kristal | staff perlu dipantau |
 | Tulisan terlalu penuh di ponsel | Muat di 360x670, 820x1080, dan 1366x700 | sesuai, vivo Y21 belum |
 
+Interval staff lalu dilebarkan sampai a ≤ 4 (j: "Setuju"), jadi 72% situasi punya jawaban damage penuh. Level 2 (120 permainan, kuat / sedang / lemah): 10,8 / 15,0 / 21,7 giliran, tanpa a > 0 11,4 / 14,9 / 22,3. Siswa lemah tumbang 0,44, tanpa a > 0 0,41.
+
 Skrip: `CURAM=10` di `skrip/combo.js`, `skrip/uji-lembah.js [id]`, `skrip/uji-lembah-halaman.js`, `skrip/combo.js` dengan `LEMBAH=1` atau `2`.
