@@ -30,7 +30,8 @@ Dokumen ini menjelaskan rancangan seperti yang berjalan di purwarupa per 2026-12
 - Lintasan staff harus melewati kristal (ORB), 1 kotak di depan dan 1 kotak di atas pendekar. Bila tidak, ORB terbentuk di akar persamaannya dan damagenya jauh lebih kecil. **[j]**
 - Charge memakai persamaan staff untuk melompat dan menyimpan tenaga. ORB terlihat selama ada tenaga. **[j]**
 - Isian pecahan ditulis bersusun, pembilang di atas penyebut. **[j]**
-- ULTIMATE terbuka setelah ketiga senjata pernah kena. **[usulan]**
+- Combo punya 4 slot. **[j]** Slot terisi bila serangan mengenai titik lemah dengan bentuk lintasan yang belum ada di sana. Bentuk = nilai a dan jarak kedua akar, jadi lintasan yang digeser tetap sama. Kena tubuh, tebasan, dan meleset tidak mengubah slot. **[j]**
+- Slot penuh membuka ULTIMATE di semua level. Isinya terbawa ke lawan berikutnya. **[j]**
 
 ### Damage sekarang
 

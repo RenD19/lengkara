@@ -22,6 +22,9 @@ node skrip/uji.js rain step low         # semua persamaan untuk serangan yang di
 node skrip/uji-orb.js                   # staff yang tidak melewati kristal
 node skrip/seimbang.js '{}' 1500 raja   # simulasi siswa; juga archer, petarung, shaman, serigala, penjaga
 node skrip/bot.js /tmp/hasil/ archer    # memainkan halaman di 3 ukuran layar, mulai dari lawan ini
+node skrip/uji-combo.js /tmp/w/         # aturan combo di halaman, 3 ukuran layar
+ATURAN=3 node skrip/combo.js $PWD/.. 1 400   # simulasi combo Level 1 (2 = Level 2); SLOT, ULT, SISWA=1
+node skrip/gabung.js /tmp/coba.html     # satu berkas untuk versi coba terpisah
 node skrip/uji-latihan.js 360 670 salah B   # memainkan latihan Nenek; foto ke /tmp/w/
 ```
 

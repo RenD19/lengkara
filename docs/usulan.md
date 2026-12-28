@@ -16,7 +16,7 @@ Belum ada yang disetujui j di halaman ini. Bila j setuju, pindahkan ke [keputusa
 | Persamaan staff tanpa dua akar | Belum ditembakkan, giliran tidak hilang |
 | Cek poin raja | HP 210, 140, 70 |
 | Berganti lawan | HP pendekar penuh lagi; crystal dan Charge terbawa |
-| ULTIMATE | Terbuka setelah tiga senjata pernah kena, +40 |
+| ULTIMATE | +40, terbuka saat 4 slot combo penuh |
 | Bantuan | Giliran 1 dan 2 hanya satu nilai; kembali setelah 2 giliran tanpa kena |
 | Senjata di Level 1 | Hanya katana di Mudah dan Normal. Tiga senjata di Sulit, mengikuti keinginan j agar Sulit memakai ketiganya di level mana pun |
 | HP lawan Level 1 | Goblin Archer 100, Goblin Petarung 120, Goblin Shaman 200 (terbang mulai 100) |
@@ -28,7 +28,7 @@ Belum ada yang disetujui j di halaman ini. Bila j setuju, pindahkan ke [keputusa
 ## Bagian Level 1 lama yang belum masuk
 
 - Lintasan terbuka ke atas (a > 0) untuk menangkis Diving Orb. Aturan duel bebas belum menerima a > 0, jadi serangan itu sekarang dihindari dengan lompatan biasa.
-- Crystal, tutorial kombo, dan ULTIMATE di Level 1.
+- Crystal dan tutorial kombo di Level 1.
 - Percakapan cerita, cut-in, dan suara.
 
 ## Diusulkan, belum terpasang

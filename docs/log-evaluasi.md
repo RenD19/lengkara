@@ -224,3 +224,26 @@ Permintaan j: "Masukkan level 1 ke versi uji coba. Termasuk tutorial nenek". Has
 | Perangkat | Layar awal perlu dicek di 360×670 | Muat tanpa gulir di 360×670, 820×1080, 1366×700; di 360×560 teks pembuka disembunyikan supaya tombol Mulai terlihat | ⏳ vivo Y21, Smartboard |
 
 HP Archer mula-mula 60: siswa kuat menang dalam 1,2 giliran sehingga soal terpandu kedua tidak pernah muncul. Dinaikkan ke 100, dan Petarung dari 90 ke 120.
+
+## Combo 4 slot dari bentuk lintasan berbeda (2026-12-28, versi coba terpisah)
+
+j memilih memasangnya, termasuk di Level 1, lalu menyetujui 4 slot supaya serangan a > 0 bisa memakai setengahnya. Kajian awal memakai 3 slot dan ULTIMATE 30. Dengan 4 slot, ULTIMATE kembali 40 supaya lama Level 2 tidak berubah.
+
+Giliran untuk tiga lawan, kuat / sedang / lemah (simulasi, 400 permainan; pengulang 100 sampai 200):
+
+| Aturan | Level 1 | Level 2 |
+|---|---|---|
+| Tanpa combo | 12,0 / 17,5 / 26,6 | 13,0 / 17,1 / 25,4 |
+| Syarat lama: 3 senjata, ULTIMATE 40 | 11,9 / 17,4 / 26,2 | 11,5 / 14,9 / 22,6 |
+| 4 slot, ULTIMATE 40 (terpasang) | 10,9 / 15,5 / 23,6 | 11,8 / 15,1 / 22,6 |
+| 4 slot, ULTIMATE 30 | 10,9 / 16,1 / 24,0 | 12,0 / 15,3 / 23,2 |
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Pengulang satu lintasan tidak mendapat hadiah | 0 ULTIMATE di kedua level; tetap menang dalam 23 dan 28 giliran | sesuai simulasi |
+| Siswa lemah terbantu di Level 1 | 26,6 menjadi 23,6 giliran, 1,1 ULTIMATE per level | sesuai simulasi |
+| Slot sempit di ponsel | Muat di 360x670, juga di 820x1080 dan 1366x700; menutupi angka 8 dan 9 di sumbu y ponsel | sesuai, vivo Y21 belum |
+| Siswa mengerti kenapa slot tidak terisi | Pesan dan slot merah muncul; pemahaman belum terukur | menunggu siswa |
+| Pemahaman konsep dan motivasi naik | Belum terukur | menunggu siswa |
+
+Layar akhir kini menulis banyak bentuk berbeda dan ULTIMATE yang dipakai; giliran ULTIMATE pertama tersimpan di REKAP. Skrip: `skrip/combo.js`, `skrip/uji-combo.js`.

@@ -56,6 +56,13 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | 27 Des 17.27 | "Atur agar arena bisa bergeser lebih jauh. Agar kebebasan bertambah, namun beri peringatan bahwa persamaan lebih mudah jika bertarung di sekitar origin stone" |
 | 28 Des 02.07 | "Masukkan level 1 ke versi uji coba. Termasuk tutorial nenek" |
 
+## Combo
+
+| Tanggal | Keputusan |
+|---|---|
+| 28 Des 12.12 | Combo dari bentuk lintasan berbeda dipasang di versi coba terpisah, termasuk Level 1 (pilihan di kartu). |
+| 28 Des 12.13 | Jumlah slot 4, dan serangan a > 0 memakai setengahnya, 2 slot. j: "Setuju" |
+
 ## Aturan dari game sebelumnya yang masih dipakai di purwarupa
 
 - Angka pertarungan dibuat modular di satu berkas (23 Des).
