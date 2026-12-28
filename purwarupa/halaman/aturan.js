@@ -38,6 +38,11 @@ const ATURAN = {
      titik terendahnya tidak dibatasi (aturan j); lihat = pilihan kedalaman arena yang terlihat, dan di bawah pilihan terakhir perjalanannya dipersingkat menjadi paling lama `terpendam` kotak; atas = setinggi ini serangannya menghilang; cepat = ms per kotak lintasan;
      penuh = a terbesar yang masih memberi damage penuh (permintaan j: interval damage penuh, lalu mengecil saat a makin besar), per senjata; staff lebih lebar karena a-nya ditentukan puncak dan kristal (disetujui j). Di atasnya seluruh damage dikali penuh / a, paling kecil `sisa` */
   lembah: { slot: 1, tambah: 10, penuh: { katana: 1, crossbow: 1, staff: 4 }, sisa: 0.3, lihat: [3.8, 6.8, 10.8], terpendam: 6, atas: 7, cepat: 85, nama: { katana: 'Rising Slash', crossbow: 'Burrow Shot', staff: 'Buried Meteor' } },
+  /* Reaksi marah boss setelah titik lemahnya kena (permintaan j): pendekar bergeser, selalu bilangan bulat dan tanpa damage, sebelum siswa menulis persamaan berikutnya. Kunci = fase boss; musuh kecil tidak punya.
+     arah: 'jauh' = menjauhi boss, 'dekat' = tertarik ke boss, 'acak' = kiri atau kanan. satuan = [paling dekat, paling jauh]. jarak = tempat boss muncul bila harus pindah sisi dulu; ingat = banyak persamaan terakhir yang akarnya dihindari */
+  marah: { jarak: 4.5, ingat: 3,
+    shaman: { nama: 'Soul Pull',   arah: 'dekat', satuan: [1, 2] }, murka: { nama: 'Spirit Gale', arah: 'acak', satuan: [1, 3] },
+    1:      { nama: 'Royal Roar',  arah: 'jauh',  satuan: [1, 3] }, 2:     { nama: 'Royal Roar',  arah: 'jauh', satuan: [1, 3] } },
   grafik: { langsung: 2, lihat: 2 },     // tingkat dengan kurva: true (dipilih j): grafik tampil saat diketik di sekian giliran pertama tiap musuh dan setelah bantuanSetelah giliran tanpa kena; selain itu lewat tombol Lihat lintasan, sekian kali per giliran
   bantuanSetelah: 2,                     // sekian giliran beruntun tanpa kena, satu atau dua nilai diisikan
 };
@@ -149,6 +154,21 @@ const kenaSapu = (o, r) => !!o.sapu && !(r.lompat && !BUNTU.includes(r.jenis) &&
 /* Tempat jatuh setelah terpental: menjauhi raja (xr). Bila itu membawanya menjauh dari Origin Stone melewati dekatOrigin, ia terlempar melewati raja dan jatuh 2 kotak di belakangnya. Selalu bilangan bulat.
    Jadi hanya lompatan pendekar sendiri yang bisa membawanya jauh. */
 function tempatPental(x, xr, s) { const d = Math.sign(x - xr) || -s, t = Math.round(x) + d * ATURAN.pental; const B = Math.floor(ATURAN.arena); return Math.abs(t) <= ATURAN.dekatOrigin || Math.abs(t) < Math.abs(x) ? t : Math.max(-B, Math.min(B, Math.round(x - d * Math.max(ATURAN.pental, Math.abs(x - xr) + 2)))); }
+/* Tujuan dorongan (j): mencegah persamaan dengan akar yang sama dipakai berulang kali. jejakAkar = yang perlu diingat dari satu persamaan: kedua akarnya, dan tempat ia setinggi ORB (tempat berangkat staff). */
+function jejakAkar(r) { const [p, q] = r.puncak, di = y => { const v = (y - q) / r.a; return v >= 0 ? [p - Math.sqrt(v), p + Math.sqrt(v)] : []; }; return { akar: di(0), orb: di(ATURAN.senjata.staff.tinggi) }; }
+/* Persamaan lama itu masih bisa berangkat bila pendekar berdiri di t, ke arah mana pun ia menghadap */
+const bisaDiulang = (e, t, boleh) => boleh.some(w => { const n = ATURAN.senjata[w].asal; return (w === 'staff' ? e.orb : e.akar).some(x => Math.abs(Math.abs(x - t) - n) <= ATURAN.tolAwal + E6); });
+/* Reaksi marah boss di fase itu: { n: banyak satuan, d: arah (-1 kiri, 1 kanan), ke: tempat baru pendekar, boss: tempat boss saat marah, pindah: boss berpindah sisi dulu }; null bila musuh ini tidak punya.
+   lama = jejakAkar() serangan yang mengenai titik lemah, terbaru di depan. Tempat yang membuat persamaan terbaru bisa dipakai lagi dihindari, lalu yang membuat persamaan sebelumnya bisa dipakai lagi.
+   Seperti terpental, dorongannya tidak membawa pendekar menjauh melewati dekatOrigin. Bila arah biasanya tidak punya tempat yang baik, boss berpindah ke sisi lain dulu. */
+function dorongMarah(fase, x, xr, s, lama = [], boleh = Object.keys(ATURAN.senjata), acak = Math.random) {
+  const K = ATURAN.marah, M = K[fase]; if (!M) return null; const jauh = Math.sign(x - xr) || -s, B = Math.floor(ATURAN.arena), biasa = M.arah === 'jauh' ? jauh : -jauh, L = [];
+  for (const d of [-1, 1]) for (let n = M.satuan[0]; n <= M.satuan[1]; n++) { const t = x + d * n; if (Math.abs(t) > B || Math.abs(t) > ATURAN.dekatOrigin && Math.abs(t) >= Math.abs(x)) continue;
+    const pindah = M.arah !== 'acak' && (d !== biasa || M.arah === 'dekat' && n > Math.abs(x - xr) - 1);   // yang tertarik berhenti sebelum menyentuh boss
+    L.push({ d, n, pindah, nilai: lama.reduce((v, e, i) => v + (bisaDiulang(e, t, boleh) ? i ? 1 : 100 : 0), 0) + (pindah ? 10 : 0) }); }
+  const min = Math.min(...L.map(l => l.nilai)), C = L.filter(l => l.nilai === min), { d, n, pindah } = C[Math.min(C.length - 1, Math.floor(acak() * C.length))];
+  return { nama: M.nama, n, d, ke: x + d * n, pindah, boss: pindah ? Math.max(-B, Math.min(B, x + (M.arah === 'dekat' ? d : -d) * K.jarak)) : xr };
+}
 const tertimpa = (o, x) => !!o.daerahRaja && x > o.daerahRaja[0] - E6 && x < o.daerahRaja[1] + E6, dekatRaja = (o, x) => !o.terbang && !tertimpa(o, x) && Math.abs(x - o.ke) <= ATURAN.tebas.dekat + E6;
 /* Garis panah penanda: tempat ia menembus tubuh raja sebelum raja bergerak, atau null bila tidak melewatinya. */
 function penanda(o) {
@@ -314,4 +334,4 @@ function jadwalLembah(r, w, o) {
     if (kotakRaja(o, z).some(b => dlm([b[0] + 0.15, b[1] + 0.15, b[2] - 0.15, b[3] - 0.15], x, y))) { Object.assign(r, { jenis: 'badan', serempet: true, x, y, sKena: s }); break; } }
   j.kontak = Math.max(j.mulai + (r.jenis === 'lewat' ? r.sAkhir : r.sKena) * c, r.jenis === 'lewat' ? kontak : 0); j.sampai = j.mulai + r.sAkhir * c; return j;
 }
-if (typeof module !== 'undefined') module.exports = { pilihBentuk, jejakBaru, samaBanyak, lintasanInti, pengaliLembah, nilaiLembah, letakLembah, jadwalLembah, kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, senjataBoleh, kenaJebakan, situasi, asal, nilai, keUmum, nilaiUmum, waktu, jadwal, letakRaja, waktuRaja, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };
+if (typeof module !== 'undefined') module.exports = { pilihBentuk, jejakBaru, samaBanyak, lintasanInti, pengaliLembah, nilaiLembah, letakLembah, jadwalLembah, kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, senjataBoleh, kenaJebakan, situasi, asal, nilai, keUmum, nilaiUmum, waktu, jadwal, letakRaja, waktuRaja, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dorongMarah, jejakAkar, bisaDiulang, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };

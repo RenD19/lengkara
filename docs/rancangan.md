@@ -57,6 +57,7 @@ ULTIMATE menambah 30.
 - Musuh selalu mengincar tempat pendekar dan bisa membuatnya terpental. **[j]**
 - Sapuan lantai harus dilompati: Wild Dash, Half-Moon Wave, Hunter's Mark, Crescent Claw. Crossbow dan staff tetap boleh menembak, tetapi pasti kena damage. **[j]**
 - Titik lemah menghentikan serangan musuh, kecuali sapuan yang sudah dilepas. **[usulan]**
+- Boss marah tiap titik lemahnya kena dan menggeser pendekar dengan bilangan bulat, tanpa damage, supaya akar yang sama tidak bisa dipakai berulang kali. Tiap boss punya caranya sendiri: Soul Pull, Spirit Gale, Royal Roar. **[j]** Nama, arah Goblin Shaman, dan tempat jatuhnya **[usulan]**.
 - Setiap pose punya hitbox sendiri. **[j]**
 - Kotak hitbox hanya tampil di versi uji coba. Bayangan musuh dan tanda titik lemah tetap terlihat di semua versi. **[j]**
 

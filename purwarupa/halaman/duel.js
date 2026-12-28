@@ -200,7 +200,7 @@ async function main(r, aksi) {
   if (mati) return menang(); if (o.sapu && G.nyawa > 0) await sapuan(o, r, henti); else if (!henti) { G.lihat = true; await jeda(260); if (G.nyawa > 0) await balasan(o, w, dibalas, r.lompat && !buntu); } G.lihat = false; if (G.nyawa <= 0) return tumbang(); if (h.s !== 'diam') h.s = 'diam';
   if (combo === 'baru') kata(comboPenuh() ? '<b class="kuning">Combo penuh!</b> ULTIMATE siap dipakai kapan saja.' : `<b class="kuning">Combo ${G.isi.size}/${A.combo}.</b> Kenai titik lemah lagi dengan bentuk lintasan yang berbeda.`, G.isi.size === A.lembah.slot && `${NAMA.a} positif sekarang membuka ${namaLembah()}, serangan lewat bawah tanah.`);
   if (combo === 'sama') kata('<b class="kuning">Bentuk ini sudah ada di combo.</b>', 'Lintasan yang hanya digeser tetap berbentuk sama. Coba jarak akar lain.');
-  await jeda(damage && !combo ? 900 : combo === 'sama' ? 2600 : 1900); G.sisi = Math.sign(raja.x - h.x) || G.sisi; if (G.naikFase) await (G.fase === 'shaman' ? faseMurka() : faseCakar()); await giliran();
+  await jeda(damage && !combo ? 900 : combo === 'sama' ? 2600 : 1900); await marah(r); G.sisi = Math.sign(raja.x - h.x) || G.sisi; if (G.naikFase) await (G.fase === 'shaman' ? faseMurka() : faseCakar()); await giliran();
 }
 /* Mendarat di daerah hijau: tiap hitung cepat yang benar = satu tebasan. pertama = belum ada serangan yang kena, jadi tenaga Charge dan ULTIMATE dipakai di tebasan pertama. */
 async function qteTebas(o, aksi, pertama) {

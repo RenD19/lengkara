@@ -46,6 +46,22 @@ Belum ada yang disetujui j di halaman ini. Bila j setuju, pindahkan ke [keputusa
 | Bentuk umum di Normal dan Sulit | Langsung a, b, c. Giliran pertama hanya c, giliran bantuan b dan c |
 | Pemilihan mode | Tombol "Bentuk soal" di layar awal; Latihan Nenek tetap bentuk akar |
 
+### Boss marah (versi coba terpisah)
+
+| Hal | Pilihan sekarang |
+|---|---|
+| Goblin Shaman | Soul Pull: tertarik 1 sampai 2 satuan mendekati shaman |
+| Goblin Shaman terbang | Spirit Gale: 1 sampai 3 satuan ke kiri atau kanan |
+| Werewolf King, kedua fase | Royal Roar: 1 sampai 3 satuan menjauhi raja (arah dan jarak dari j) |
+| Tempat jatuh | Acak di antara tempat yang membuat akar serangan tadi tidak bisa dipakai lagi; tidak menjauh lewat 5 kotak dari Origin Stone |
+| Bila tidak ada tempat di arah itu | Boss berpindah sisi dulu, lalu mendorong atau menarik dari sana |
+| Kapan tidak marah | Saat berganti fase, tumbang, atau hanya kena tubuh dan tebasan. Musuh kecil tidak marah |
+
+Rancangan untuk boss yang belum ada di Lengkara:
+
+- **Mountain Wyvern, Twin Gust:** dua kepakan berturut-turut, misalnya 3 satuan ke kiri lalu 1 satuan ke kanan. Siswa menjumlahkan dua bilangan bulat untuk menemukan tempat barunya. Jumlahnya tidak boleh 0.
+- **Ren, Echo:** ia meniru salah satu reaksi boss sebelumnya (Royal Roar, Soul Pull, Spirit Gale, atau Twin Gust), sesuai perannya sebagai gema. Namanya tampil lebih dulu supaya siswa bisa menebak arahnya.
+
 ## Bagian Level 1 lama yang belum masuk
 
 - Lintasan terbuka ke atas (a > 0) untuk menangkis Diving Orb. Duel bebas kini punya serangan a > 0, tetapi menangkis bola belum ada.

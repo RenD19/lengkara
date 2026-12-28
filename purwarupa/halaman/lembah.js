@@ -90,7 +90,7 @@ async function mainLembah(r) {
   const selesai = Math.max(J.kontak, kena() ? 0 : J.sampai, henti ? 0 : J.raja + lama); if (selesai > J.kontak) { const s1 = L.s; await gerak(selesai - J.kontak, (_, d) => { susun(J.kontak + d); L.s = Math.max(s1, L.s); }); } else await jeda(200);
   G.peluru = null; h.s = 'diam'; await jeda(350); G.lembah = null; G.selisih = null; G.titik = []; lihatBawah(null);
   if (mati) return menang(); if (o.sapu) await sapuan(o, r, henti); else if (!henti) { G.lihat = true; await jeda(260); await balasan(o, 'crossbow', false, false); } G.lihat = false; if (G.nyawa <= 0) return tumbang(); h.s = 'diam';
-  if (dipakai) kata(`<b class="kuning">${namaLembah()} memakai ${K.slot} combo.</b>`, `Isi combo sekarang ${G.isi.size}.`); await jeda(dipakai ? 1500 : 1900); G.sisi = Math.sign(raja.x - h.x) || G.sisi; if (G.naikFase) await (G.fase === 'shaman' ? faseMurka() : faseCakar()); await giliran();
+  if (dipakai) kata(`<b class="kuning">${namaLembah()} memakai ${K.slot} combo.</b>`, `Isi combo sekarang ${G.isi.size}.`); await jeda(dipakai ? 1500 : 1900); await marah(r); G.sisi = Math.sign(raja.x - h.x) || G.sisi; if (G.naikFase) await (G.fase === 'shaman' ? faseMurka() : faseCakar()); await giliran();
 }
 
 /* ---------- Gambar ---------- */

@@ -372,3 +372,37 @@ Permintaan j ada di [keputusan.md](keputusan.md). Pilihan ganda dibatalkan sebel
 | Menjabarkan menguatkan pemahaman | Belum terukur | ⏳ siswa |
 
 Belum diuji: siswa, vivo Y21, Smartboard.
+
+## Perubahan 2026-12-28: boss marah setelah titik lemahnya kena (versi coba terpisah)
+
+Permintaan dan tujuan j ada di [keputusan.md](keputusan.md): mencegah persamaan dengan akar yang sama dipakai berulang kali. Angkanya di `ATURAN.marah`, aturannya di `dorongMarah()`.
+
+Persen serangan yang mengenai titik lemah dan akarnya masih bisa mengenai musuh lagi di giliran berikutnya, nilai a boleh diganti (`skrip/ulang-akar.js`, 1.740 giliran per sel):
+
+| Boss, senjata | Tanpa dorongan | Dorongan acak murni | Dorongan yang menghindari akar lama (dipasang) |
+|---|---|---|---|
+| Goblin Shaman, katana | 88 | 0 | 0 |
+| Goblin Shaman terbang, katana | 86 | 0,1 | 0 |
+| Werewolf King fase crossbow, katana / crossbow / staff | 81 / 29 / 16 | 16 / 0,9 / 0,3 | 2,3 / 0 / 0 |
+| Werewolf King fase cakar, katana / crossbow / staff | 91 / 67 / 53 | 26 / 6 / 2,5 | 1,8 / 0,5 / 0 |
+
+Tanpa dorongan, katana selalu berdiri di akar kedua, jadi persamaan yang sama bisa dipakai untuk melompat balik. Dorongan acak murni kadang mengembalikan pendekar ke salah satu akarnya, atau ke 1 kotak dari sana sehingga crossbow bisa memakainya. Sisa sekitar 2% terjadi bila semua tempat yang muat bermasalah.
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Membantu crossbow dan staff; katana sudah berpindah tiap lompatan | Meleset untuk katana: justru katana yang paling mudah mengulang akar (81 sampai 91%) | ❌ meleset, manfaatnya lebih besar |
+| Lama pertarungan dan tumbang hampir sama | Raja, siswa kuat / sedang / lemah yang berganti senjata: 7,4 / 9,7 / 14,7 menjadi 7,4 / 9,6 / 14,7 giliran. Hanya katana: 7,7 / 11,0 / 22,0 menjadi 7,7 / 11,0 / 21,7. Shaman berbeda paling banyak 0,2 giliran | ✅ simulasi |
+| Pendekar makin jauh dari Origin Stone | Hanya katana, siswa kuat: giliran di luar 5 kotak 22% menjadi 39% (raja) dan 19% menjadi 30% (shaman). Siswa sedang dan lemah tetap | ⚠️ sebagian |
+| Jeda animasi terasa lambat | 2,3 detik tiap boss marah | ⏳ siswa |
+| Terasa seperti hukuman | Belum terukur | ⏳ siswa |
+| Halaman berjalan | 145 kali marah di tiga ukuran layar: semua gesernya bilangan bulat sesuai aturan, HP pendekar tidak berubah, 0 galat | ✅ |
+
+Celah yang tersisa:
+
+- Persamaan yang lebih lama. Dengan katana melawan raja, salah satu dari 4 persamaan sebelumnya masih mengenai musuh persis sama di 44 sampai 46% giliran (tanpa dorongan 32 sampai 40%). Siswa perlu mengingat dan memilih yang cocok. Mengingat 5 persamaan, atau lebih sering memindahkan raja, tidak memperbaikinya.
+- Bentuk yang sama (a dan jarak akar) tetap bisa digeser ke akar baru. Itu tugas variasi serangan dan combo.
+- Jarak ke boss di giliran berikutnya ditentukan serangan berikutnya, bukan dorongan, jadi katana tidak dirugikan.
+
+Pelajaran: periksa juga akar kedua. Tempat mendarat adalah tempat berangkat yang sah untuk persamaan yang sama.
+
+Skrip: `skrip/ulang-akar.js`, `skrip/uji-marah.js`; `MARAH=0` pada `seimbang.js`, `combo.js`, dan `ulang-bentuk.js` mematikan dorongan. Belum diuji: siswa, vivo Y21, Smartboard.

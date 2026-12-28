@@ -83,6 +83,14 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | 28 Des 18.23 | Grafik di Mudah: "Langsung, lalu dibatasi" (pilihan di kartu): langsung di 2 giliran pertama tiap musuh, lalu tombol Lihat lintasan 2 kali per giliran |
 | 28 Des 18.24 | "Staff juga menggunakan bentuk umum di mode bentuk umum. Karena posisi kristal dan memastikan titik lemah di puncak sudah pasti dilakukan, lanjutnya hanya menjabarkan" |
 
+## Boss marah setelah titik lemahnya kena
+
+| Tanggal | Keputusan |
+|---|---|
+| 28 Des 18.52 | "Raja marah tiap kena titik lemah. Melakukan raungan yang mendorong karakter 1-3 satuan ke belakang (random)." |
+| 28 Des 18.54 | "Buat versi untuk tiap boss fight. Agar lebih banyak variasi. Dorongan hanya bilangan bulat dan tidak memberi damage." |
+| 28 Des 18.56 | Tujuannya: "Ini untuk mencegah serangan dengan persamaan serupa (akar sama) secara berulang kali" |
+
 ## Aturan dari game sebelumnya yang masih dipakai di purwarupa
 
 - Angka pertarungan dibuat modular di satu berkas (23 Des).

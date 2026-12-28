@@ -8,19 +8,20 @@ const LEMBAH = +(process.env.LEMBAH || 0);   // serangan a > 0 (huruf besar K, X
 /* LAWAN=raja membatasi lawannya */
 const CURAM = +(process.env.CURAM || 0);   // siswa selalu menulis a sebesar ini untuk katana dan crossbow, jadi hanya perlu memilih akar kedua di bawah titik lemah
 const GAYA = { kuat: { p: 0.9, q: 0.95, K: 4 }, sedang: { p: 0.6, q: 0.75, K: 8 }, lemah: { p: 0.35, q: 0.5, K: 16 } }, ac = L => L[Math.floor(Math.random() * L.length)];
+const MARAH = process.env.MARAH !== '0';   // MARAH=0: boss tidak marah (tanpa dorongan setelah titik lemah kena)
 const HANYA_SISWA = !!process.env.SISWA;   // lewati siswa pengulang (bagian terlama)
 const TANPA = 'tanpa', KINI = '3 senjata', LAMA = 'meteran lama', BENTUK = 'bentuk berbeda', BENTUKB = 'bentuk berbeda, tubuh ikut', PUTUS = 'bentuk berbeda, meleset -1', LANGSUNG = 'bonus langsung', SAMBUNG = 'serangan sambungan';
 const sm = new Map(), tab = new Map(), mm = new Map();
 function sit(id, h, s, v) { const k = [id, h, s, v].join(); if (!sm.has(k)) { const o = R.situasi(id, h, s, v); sm.set(k, R.adil(o, boleh) ? o : null); } return sm.get(k); }
 const bulat = x => Math.round(x * 100) / 100;
 function hasil(o, L, w, aksi) { const r = R.nilai(L, w, o, aksi); if (r.gagal) return null; if (aksi === 'serang') R.jadwal(r, w, o); const x = r.lompat && !R.BUNTU.includes(r.jenis) ? r.x2 : o.h, lebar = w === 'staff' ? 2 * Math.sqrt(-L[2] / L[0]) : Math.abs(L[2] - L[1]);
-  return { j: r.jenis, hj: !!r.hijau, x, sk: R.kenaSapu(o, r), b: !o.sapu && R.dalamBahaya(o, x, w === 'katana' ? w : ''), tp: w === 'katana' && !R.BUNTU.includes(r.jenis) && R.tertimpa(o, x), jt: r.lompat && r.puncak[1] > A.puncakMaks, tanda: w === 'crossbow' && !!R.penanda(o), bt: R.kunciBentuk ? R.kunciBentuk(r) : bulat(L[0]) + '|' + bulat(lebar) }; }
+  return { jk: r.jenis === 'inti' && R.jejakAkar(r), j: r.jenis, hj: !!r.hijau, x, sk: R.kenaSapu(o, r), b: !o.sapu && R.dalamBahaya(o, x, w === 'katana' ? w : ''), tp: w === 'katana' && !R.BUNTU.includes(r.jenis) && R.tertimpa(o, x), jt: r.lompat && r.puncak[1] > A.puncakMaks, tanda: w === 'crossbow' && !!R.penanda(o), bt: R.kunciBentuk ? R.kunciBentuk(r) : bulat(L[0]) + '|' + bulat(lebar) }; }
 /* semua persamaan bulat di satu situasi */
 function tabel(o, v) { const k = [o.id, o.h, o.s, v].join(); if (tab.has(k)) return tab.get(k); const L = {}; for (const t of W.includes('s') ? ['k', 'c', 'x', 's'] : ['k']) NA.forEach(([m, n], i) => { for (let q = Math.round(o.h) - 9; q <= Math.round(o.h) + 9; q++) { const w = NW[t], c = t === 'c'; let P = [-m / n, R.asal(w, o), q];
     if (w === 'staff') { const yp = R.NILAI_YP[i], x0 = c ? o.h : R.asal(w, o), a = yp && q !== x0 && R.aPuncak(q, yp, x0, c ? 0 : 1); if (!a) continue; P = [-a[0] / a[1], q, yp]; }
     const e = hasil(o, P, w, c ? 'charge' : 'serang'); if (e) L[`${t},${i},${q}`] = e; } }); 
   if (LEMBAH) for (const t of W.map(t => t.toUpperCase())) NA.forEach(([m, n], i) => { for (let q = Math.round(o.h) - 9; q <= Math.round(o.h) + 9; q++) { const w = NW[t], x0 = R.asal(w, o), yp = [-0.5, -1, -1.5, -2, -2.5, -3, -3.5, -4, -5, -6][i]; if (q === x0 || w === 'staff' && !yp) continue;
-    const r = R.nilai(w === 'staff' ? [(1 - yp) / (q - x0) ** 2, q, yp] : [CURAM || m / n, x0, q], w, o); if (r.gagal) continue; R.jadwalLembah(r, w, o); L[`${t},${i},${q}`] = { m: R.pengaliLembah(r.a, w), j: r.jenis, x: o.h, sk: R.kenaSapu(o, r), b: !o.sapu && R.dalamBahaya(o, o.h, ''), tanda: w === 'crossbow' && !!R.penanda(o) }; } });
+    const r = R.nilai(w === 'staff' ? [(1 - yp) / (q - x0) ** 2, q, yp] : [CURAM || m / n, x0, q], w, o); if (r.gagal) continue; R.jadwalLembah(r, w, o); L[`${t},${i},${q}`] = { jk: r.jenis === 'inti' && R.jejakAkar(r), m: R.pengaliLembah(r.a, w), j: r.jenis, x: o.h, sk: R.kenaSapu(o, r), b: !o.sapu && R.dalamBahaya(o, o.h, ''), tanda: w === 'crossbow' && !!R.penanda(o) }; } });
   tab.set(k, L); return L; }
 function akibat(t, e, sim, D) { const z = { beri: 0, luka: (e.jt ? A.damageJatuh : 0) + (e.sk ? D : 0), tebas: e.hj ? A.tebas.soal : 0, hindar: e.b ? 2 : 0, kena: false, simpan: 0 }, w = S[NW[t]];
   if (t === 'c') { if (e.j === 'charge') z.simpan = A.charge; return z; }
@@ -33,7 +34,7 @@ function rencana(kun, L, w, G, sim, D) { const kk = [kun, w, G.p, sim, M].join('
   const r = O.sort((a, b) => b[0] - a[0]).slice(0, 60); mm.set(kk, r); return r; }
 const isiBentuk = (C, e) => e.j === 'inti' || C === BENTUKB && ['badan', 'lintas'].includes(e.j);
 function main(C, G, ulang) { const bawa = { sim: 0, isi: [], met: 0 }, T = [0, 0, 0, 0, 0, 0], per = []; for (M of LAWAN) { bal = A[M].balas ?? A.balasKatana; const r = duel(C, G, ulang, bawa); r.forEach((x, i) => T[i] += x); per.push(r[0]); } T.push(...per); return T; }
-function duel(C, G, ulang, bawa) { let hp = 100, ny = A[M].nyawa, h = -2, s = 1, ur = 0, f = M === 'raja' ? 1 : M, { sim, isi, met } = bawa, g = 0, jt = 0, ult = 0, pers = 0, soal = 0; const st = { g: 0, jejak: R.jejakBaru?.() }, foto = () => ({ hp, ny, h, s, f, ur, sim, isi: [...isi], met }), T3 = C === KINI || C.startsWith('bentuk'); let cek = [foto()];
+function duel(C, G, ulang, bawa) { let hp = 100, ny = A[M].nyawa, h = -2, s = 1, ur = 0, f = M === 'raja' ? 1 : M, { sim, isi, met } = bawa, g = 0, jt = 0, fm = 0, lama = [], ult = 0, pers = 0, soal = 0; const st = { g: 0, jejak: R.jejakBaru?.() }, foto = () => ({ hp, ny, h, s, f, ur, sim, isi: [...isi], met }), T3 = C === KINI || C.startsWith('bentuk'); let cek = [foto()];
   const siap = () => C === LAMA ? met >= 8 : T3 && isi.length >= (C === KINI ? 3 : SLOT);
   while (ny > 0 && g < 60) { let o = null, v = 0; g++; st.g++;
     for (let c = 0; c < 6 && !o; c++) { const id = R.URUTAN[f][ur++ % 3]; for (const t of [s, -s]) { const n = R.SERANGAN[id].inti.length, V = [...Array(n).keys()].filter(z => sit(id, h, t, z)); if (!V.length) continue; v = R.pilihBentuk ? R.pilihBentuk(id, V, boleh, st.jejak) : V.includes(g % n) ? g % n : V[0]; o = sit(id, h, t, v); s = t; break; } }
@@ -51,7 +52,9 @@ function duel(C, G, ulang, bawa) { let hp = 100, ny = A[M].nyawa, h = -2, s = 1,
     if (ny <= 0) break; let l = z.luka, tk = z.timpa || e.sk; if (z.hindar) for (let i = 0; i < 2; i++) { soal++; if (Math.random() > G.q) { l += D; tk = true; break; } }
     hp = Math.max(A[M].minHp || -999, hp - l); h = e.x; if (tk) h = R.tempatPental(h, o.ke, s); s = Math.sign(o.ke - h) || s;
     if (hp <= 0) { jt++; const c = cek[cek.length - 1]; ({ hp, ny, h, s, f, ur, sim, met } = c); isi = [...c.isi]; continue; }
-    if (f === 1 && ny <= 140) { ny = 140; f = 2; ur = 0; } if (f === 'shaman' && ny <= A.shaman.ganti) { ny = A.shaman.ganti; f = 'murka'; ur = 0; } while ((A[M].cekPoin || []).filter(b => ny <= b).length >= cek.length) cek.push(foto()); }
+    fm = f;
+    if (f === 1 && ny <= 140) { ny = 140; f = 2; ur = 0; } if (f === 'shaman' && ny <= A.shaman.ganti) { ny = A.shaman.ganti; f = 'murka'; ur = 0; } if (MARAH && fm === f && e.j === 'inti') { lama = [e.jk, ...lama].slice(0, A.marah.ingat); const m = R.dorongMarah(f, h, o.ke, s, lama, boleh); if (m) { h = m.ke; s = Math.sign(m.boss - h) || s; } } else if (fm !== f) lama = [];
+    while ((A[M].cekPoin || []).filter(b => ny <= b).length >= cek.length) cek.push(foto()); }
   Object.assign(bawa, { sim, isi, met }); return [g, jt, ult, pers, soal, +(ny > 0)]; }
 const rata = (C, G, u, n) => { const s = Array(9).fill(0); for (let i = 0; i < n; i++) main(C, G, u).forEach((x, k) => s[k] += x); return s.map(x => x / n); };
 const bentuk = []; for (const [m, n] of NA) for (let d = 1; d <= 10; d += .5) for (const w of W.filter(w => w !== 's')) bentuk.push([-m / n, d, w]); if (W.includes('s')) for (const yp of R.NILAI_YP) if (yp > 1) for (let d = 1; d <= 8; d++) bentuk.push([yp, d, 's']);

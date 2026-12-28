@@ -27,6 +27,8 @@ node skrip/ulang-bentuk.js penjaga katana 200   # siswa yang mengulang satu lint
 node skrip/bot.js /tmp/hasil/ archer    # memainkan halaman di 3 ukuran layar, mulai dari lawan ini
 node skrip/uji-combo.js /tmp/w/         # aturan combo di halaman, 3 ukuran layar
 ATURAN=3 node skrip/combo.js $PWD/.. 1 400   # simulasi combo Level 1 (2 = Level 2); SLOT, ULT, SISWA=1
+node skrip/ulang-akar.js                 # seberapa sering akar yang sama masih bisa dipakai; CARA=tanpa|acak|ingat, FASE=1
+node skrip/uji-marah.js /tmp/w/         # boss marah di halaman, 3 ukuran layar
 node skrip/uji-grafik.js /tmp/w/        # grafik langsung dan tombol Lihat lintasan di Mudah
 node skrip/uji-umum.js /tmp/w/          # mode bentuk umum, ketiga senjata dan tingkat
 node skrip/gabung.js /tmp/coba.html     # satu berkas untuk versi coba terpisah
