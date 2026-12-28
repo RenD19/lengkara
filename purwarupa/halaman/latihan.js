@@ -22,7 +22,7 @@ const KENAL = [
 async function kenalkan(o) { const k = KENAL.find(([n, ada]) => ada(o) && !G.kenal.has(n)); if (!k || boleh().length > 1) return; G.kenal.add(k[0]); await dialog(k[2](o), { potret: k[3], tombol: ['Mengerti'] }); }
 /* Tombol "Tanya Nenek": langkah berikutnya untuk mengenai titik lemah, dari nilai yang sudah diisi. Tidak pernah menyebut jawabannya. */
 function tanyaNenek() {
-  if (G.mode !== 'susun' || !G.o) return; const o = G.o, [ix, iy] = o.inti, h = o.h, [a, p, q] = isian(), k = Number.isFinite, S_ = `(${tulis(ix)}, ${tulis(iy)})`, kali = v => `(${tulis(ix)} − ${v === null ? NAMA.x2 : par(v)})`; G.REKAP.tanya = (G.REKAP.tanya || 0) + 1;
+  if (G.mode !== 'susun' || !G.o || tanyaUmum()) return; const o = G.o, [ix, iy] = o.inti, h = o.h, [a, p, q] = isian(), k = Number.isFinite, S_ = `(${tulis(ix)}, ${tulis(iy)})`, kali = v => `(${tulis(ix)} − ${v === null ? NAMA.x2 : par(v)})`; G.REKAP.tanya = (G.REKAP.tanya || 0) + 1;
   if (k(p) && k(q) && Math.abs(p - h) > 0.05 && Math.abs(q - h) > 0.05 || k(p) && !k(q) && Math.abs(p - h) > 0.05) return kataNenek(`Salah satu akar harus tempatmu berdiri, ${x_} = ${tulis(h)}.`, 2);
   if (!k(p) && !k(q)) return kataNenek(`Mulai dari akar. ${NAMA.x1} adalah tempatmu berdiri, dan ${NAMA.x2} tempatmu mendarat.`, 1);
   const lain = k(p) && Math.abs(p - h) <= 0.05 ? q : p;

@@ -190,6 +190,12 @@ function nilai([a, p, q], w, o, aksi = 'serang') {
   if (hasil.hijau) hasil.jenis = 'tebas';
   return hasil;
 }
+/* BENTUK UMUM [a, b, c] = ax^2 + bx + c (permintaan j, ketiga senjata). keUmum menjabarkan bentuk senjata; nilaiUmum mengembalikannya ke bentuk senjata lalu menilainya dengan nilai(), jadi tidak ada aturan kena yang berbeda. */
+const keUmum = ([a, p, q], w) => (w === 'staff' ? [a, -2 * a * p, a * p * p + q] : [a, -a * (p + q), a * p * q]).map(v => Math.round(v * 1e9) / 1e9 + 0);
+function nilaiUmum([a, b, c], w, o, aksi = 'serang') {
+  if (!a) return { gagal: 'nol', x0: aksi === 'charge' ? o.h : asal(w, o) }; if (w === 'staff') return nilai([a, -b / 2 / a, c - b * b / 4 / a], w, o, aksi);
+  const x0 = asal(w, o), y0 = a * x0 * x0 + b * x0 + c; return Math.abs(y0) > ATURAN.tolAwal ? { gagal: 'asal', x0, y0, yAwal: 0, a, lembah: a > 0 && aksi === 'serang' } : nilai([a, x0, -b / a - x0], w, o, aksi);
+}
 /* Lama serangan (ms) mengikuti tinggi puncak seperti benda jatuh; mendatar bergerak dengan laju tetap. waktuKontak = saat menyentuh bayangan. */
 function waktu(r, w) {
   const L = Math.abs(r.x2 - r.x0), D = (420 + 480 * Math.sqrt(Math.min(9, r.puncak[1]))) * ATURAN.senjata[w].tempo;
@@ -308,4 +314,4 @@ function jadwalLembah(r, w, o) {
     if (kotakRaja(o, z).some(b => dlm([b[0] + 0.15, b[1] + 0.15, b[2] - 0.15, b[3] - 0.15], x, y))) { Object.assign(r, { jenis: 'badan', serempet: true, x, y, sKena: s }); break; } }
   j.kontak = Math.max(j.mulai + (r.jenis === 'lewat' ? r.sAkhir : r.sKena) * c, r.jenis === 'lewat' ? kontak : 0); j.sampai = j.mulai + r.sAkhir * c; return j;
 }
-if (typeof module !== 'undefined') module.exports = { pilihBentuk, jejakBaru, samaBanyak, lintasanInti, pengaliLembah, nilaiLembah, letakLembah, jadwalLembah, kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, senjataBoleh, kenaJebakan, situasi, asal, nilai, waktu, jadwal, letakRaja, waktuRaja, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };
+if (typeof module !== 'undefined') module.exports = { pilihBentuk, jejakBaru, samaBanyak, lintasanInti, pengaliLembah, nilaiLembah, letakLembah, jadwalLembah, kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, senjataBoleh, kenaJebakan, situasi, asal, nilai, keUmum, nilaiUmum, waktu, jadwal, letakRaja, waktuRaja, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };

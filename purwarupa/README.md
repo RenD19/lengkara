@@ -10,6 +10,7 @@ Buka `halaman/index.html` di peramban. Di bawah permainannya ada penjelasan atur
 | `latihan.js` | Latihan Nenek Parabela dan tombol Tanya Nenek |
 | `arena-level1.js` | Halaman Nenek, hutan goblin, dan jebakan gantung |
 | `duel.js` | Jalannya pertarungan dan isian persamaan |
+| `umum.js` | Mode bentuk umum: menjabarkan, jenis kekeliruan, dan bantuannya |
 | `lembah.js` | Serangan lewat bawah tanah (a > 0): tampilan dan jalannya |
 | `gambar.js`, `proyektil-vertex.js` | Gambar arena, tokoh, dan efek staff |
 | `penjelasan.js` | Tabel di bawah permainan, dibaca dari `aturan.js` |
@@ -26,6 +27,8 @@ node skrip/ulang-bentuk.js penjaga katana 200   # siswa yang mengulang satu lint
 node skrip/bot.js /tmp/hasil/ archer    # memainkan halaman di 3 ukuran layar, mulai dari lawan ini
 node skrip/uji-combo.js /tmp/w/         # aturan combo di halaman, 3 ukuran layar
 ATURAN=3 node skrip/combo.js $PWD/.. 1 400   # simulasi combo Level 1 (2 = Level 2); SLOT, ULT, SISWA=1
+node skrip/uji-grafik.js /tmp/w/        # grafik langsung dan tombol Lihat lintasan di Mudah
+node skrip/uji-umum.js /tmp/w/          # mode bentuk umum, ketiga senjata dan tingkat
 node skrip/gabung.js /tmp/coba.html     # satu berkas untuk versi coba terpisah
 node skrip/uji-latihan.js 360 670 salah B   # memainkan latihan Nenek; foto ke /tmp/w/
 ```

@@ -75,6 +75,14 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | 28 Des 14.10 | "Setuju": interval khusus staff dilebarkan sampai a ≤ 4; katana dan crossbow tetap 0 < a ≤ 1 |
 | 28 Des 14.58 | "Gabungkan": variasi serangan musuh, combo, dan serangan a > 0 menjadi satu versi coba. Bukan izin terbit |
 
+## Bentuk soal
+
+| Tanggal | Keputusan |
+|---|---|
+| 28 Des 17.31 | "Kalau begitu tidak usah membuat tipe pilihan ganda" |
+| 28 Des 18.23 | Grafik di Mudah: "Langsung, lalu dibatasi" (pilihan di kartu): langsung di 2 giliran pertama tiap musuh, lalu tombol Lihat lintasan 2 kali per giliran |
+| 28 Des 18.24 | "Staff juga menggunakan bentuk umum di mode bentuk umum. Karena posisi kristal dan memastikan titik lemah di puncak sudah pasti dilakukan, lanjutnya hanya menjabarkan" |
+
 ## Aturan dari game sebelumnya yang masih dipakai di purwarupa
 
 - Angka pertarungan dibuat modular di satu berkas (23 Des).

@@ -356,3 +356,19 @@ j: "Gabungkan". Simulasi giliran, siswa kuat / sedang / lemah, combo 3, a > 0 di
 | Lebih sering membaca titik lemah dan mengisi combo dengan bentuk baru | ULTIMATE melawan raja, siswa kuat 0,82 menjadi 1,13; siswa sedang dan lemah hampir sama | sebagian, menunggu siswa |
 
 3.068 situasi: 0 kontak tidak selaras. Jawaban titik lemah di dalam interval damage penuh: katana 100%, crossbow 87% (tanpa variasi 92%), staff 69% (tanpa variasi 72%).
+
+## Perubahan 2026-12-28: grafik terbatas di Mudah dan mode bentuk umum (versi coba terpisah)
+
+Permintaan j ada di [keputusan.md](keputusan.md). Pilihan ganda dibatalkan sebelum dipasang.
+
+| Prediksi (briefing) | Hasil (simulasi atau uji halaman) | Status |
+|---|---|---|
+| Menggeser angka tanpa menghitung tidak lagi menguntungkan | Siswa penggeser kena titik lemah 78% dalam 10 kali coba dengan grafik langsung, 31% dalam 2 kali lihat. Melawan Goblin Shaman (giliran sampai menang): grafik langsung 9,6, dibatasi 13,0, siswa yang menghitung (benar 60%) 10,5. Simulasi membatasi sejak giliran pertama | ✅ simulasi |
+| Siswa lemah lebih sering meleset saat grafik dibatasi | Penggeser tumbang 0,14 kali melawan shaman, sebelumnya 0. Grafik langsung yang kembali setelah 2 kali meleset tidak ikut dihitung | ⏳ siswa |
+| Panel lebih tinggi di ponsel | Arena 360x670 turun dari 341 ke 308 px saat penjelasan tombol muncul; semua muat tanpa gulir | ✅ |
+| Bentuk umum: angka staff bisa rumit | a, b, c bulat tersedia di 67% (katana, Level 1) dan 88% (katana, Level 2) situasi, tetapi hanya 21% untuk staff. Pada 24% situasi staff, penyebut terkecilnya lebih dari 9 | ⚠️ |
+| Tiga pecahan sebaris di ponsel | Muat di 360x670 untuk ketiga senjata pada situasi yang diuji | ✅ |
+| Penilaian tidak berubah | 36.200 persamaan dinilai sama lewat a, b, c dan lewat bentuk senjatanya | ✅ |
+| Menjabarkan menguatkan pemahaman | Belum terukur | ⏳ siswa |
+
+Belum diuji: siswa, vivo Y21, Smartboard.

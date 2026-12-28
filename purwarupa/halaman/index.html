@@ -12,6 +12,7 @@
       <p id="layarTeks">Kenai <b class="biru">bayangan</b> musuh: di situlah ia berada saat seranganmu tiba. <b class="kuning">Titik lemah</b> menghentikan serangannya. Dengan katana, kamu juga bisa menebas dari <b class="hijau">daerah hijau</b>. Jangan berakhir di <b class="merah">daerah merah</b>.</p>
       <div id="awal" role="group" aria-label="Mulai melawan"></div>
       <div class="baris" id="tingkat" role="group" aria-label="Tingkat"></div>
+      <div class="baris" id="bentukSoal" role="group" aria-label="Bentuk soal"></div><p id="ketBentuk"></p>
       <div class="baris"><button type="button" id="mulai" class="utama">Mulai</button><button type="button" id="mulai2" hidden>Mulai dari awal</button></div>
     </div>
   </div>
@@ -51,6 +52,10 @@
   <h2>Tiga senjata, dua bentuk persamaan</h2>
   <div id="senjataTabel"></div>
   <p>Katana dan crossbow memakai <i class="v">y</i> = <i class="v">a</i>(<i class="v">x</i> − <i class="v">x</i><sub>1</sub>)(<i class="v">x</i> − <i class="v">x</i><sub>2</sub>). Staff memakai <i class="v">y</i> = <i class="v">a</i>(<i class="v">x</i> − <i class="v">x</i><sub>p</sub>)<sup>2</sup> + <i class="v">y</i><sub>p</sub>, dan lintasannya perlu melewati ORB, tempat kristalnya melayang: 1 kotak di depan dan 1 kotak di atas kaki pendekar. Setelah titik puncaknya dipilih, hanya ada satu nilai <i class="v">a</i> yang melewati ORB. Bila tidak lewat, ORB terbentuk di akar persamaannya, di sisi pendekar, dan damagenya tinggal <span id="nOrb"></span>, termasuk tambahan Charge dan ULTIMATE. Garis merah menunjukkan selisihnya. Persamaan yang tidak punya dua akar belum bisa ditembakkan, dan giliran tidak hilang. ORB menyala dan mengikuti pendekar selama ada tenaga Charge.</p>
+  <h2>Grafik di tingkat Mudah</h2>
+  <p>Lintasan tergambar langsung saat diisi di <span class="nLangsung"></span> giliran pertama melawan tiap musuh. Sesudahnya siswa menghitung dulu, lalu memeriksa dengan tombol "Lihat lintasan", <span class="nLihat"></span> kali tiap giliran. Mengganti angka menyembunyikan grafiknya lagi. Setelah dua giliran beruntun tanpa kena, grafik langsung kembali.</p>
+  <h2>Mode bentuk umum</h2>
+  <p>Di layar awal, "Bentuk umum" membuat ketiga senjata memakai <i class="v">y</i> = <i class="v">ax</i><sup>2</sup> + <i class="v">bx</i> + <i class="v">c</i>. Di Mudah siswa menulis bentuk akar atau bentuk puncaknya dulu, lalu menjabarkannya. Penjabaran yang keliru tidak menghabiskan giliran, dan jenis kekeliruannya disebut. Normal dan Sulit langsung mengisi <i class="v">a</i>, <i class="v">b</i>, dan <i class="v">c</i>. Damage, combo, dan serangan lewat bawah tanah tidak berubah. Latihan Nenek tetap memakai bentuk akar.</p>
   <h2>Combo</h2>
   <p><span class="nCombo"></span> slot di kiri atas arena terisi bila siswa mengenai <b class="kuning">titik lemah</b> dengan bentuk lintasan yang belum ada di sana. Bentuk ditentukan nilai <i class="v">a</i> dan jarak kedua akarnya, jadi lintasan yang hanya digeser atau dibalik arahnya tetap dianggap sama. Kena tubuh, tebasan, dan meleset tidak mengisi dan tidak mengurangi combo.</p>
   <p>Combo yang penuh membuka ULTIMATE (+<span id="nUlt"></span> damage), juga di Level 1. Slot kosong lagi setelah ULTIMATE kena, dan tetap terisi bila ULTIMATE meleset.</p>
@@ -69,5 +74,5 @@
   <h2>Hasil uji komputer</h2>
   <div id="uji"></div>
 </main>
-<script src="hitbox-raja.js"></script><script src="hitbox-level1.js"></script><script src="aturan.js"></script><script src="gambar.js"></script><script src="arena-level1.js"></script><script src="proyektil-vertex.js"></script><script src="lembah.js"></script><script src="latihan.js"></script><script src="duel.js"></script><script src="penjelasan.js"></script>
+<script src="hitbox-raja.js"></script><script src="hitbox-level1.js"></script><script src="aturan.js"></script><script src="gambar.js"></script><script src="arena-level1.js"></script><script src="proyektil-vertex.js"></script><script src="lembah.js"></script><script src="latihan.js"></script><script src="umum.js"></script><script src="duel.js"></script><script src="penjelasan.js"></script>
 </body></html>

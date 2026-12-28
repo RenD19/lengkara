@@ -37,6 +37,15 @@ Belum ada yang disetujui j di halaman ini. Bila j setuju, pindahkan ke [keputusa
 | Tampilan lintasan dalam | Arena mengecil sampai sekitar y = −10 (ponsel −6); yang lebih dalam keluar dari tepi bawah dengan tanda nilai y, dan perjalanannya dipersingkat |
 | Pendekar | Tetap di tempat, jadi masih harus menghindar |
 
+### Bentuk soal (versi coba terpisah)
+
+| Hal | Pilihan sekarang |
+|---|---|
+| Grafik langsung kembali | Setelah 2 giliran beruntun tanpa kena |
+| Bentuk umum di Mudah | Dua langkah: bentuk akar atau puncak, lalu dijabarkan. Harus sama persis; kekeliruan tidak menghabiskan giliran |
+| Bentuk umum di Normal dan Sulit | Langsung a, b, c. Giliran pertama hanya c, giliran bantuan b dan c |
+| Pemilihan mode | Tombol "Bentuk soal" di layar awal; Latihan Nenek tetap bentuk akar |
+
 ## Bagian Level 1 lama yang belum masuk
 
 - Lintasan terbuka ke atas (a > 0) untuk menangkis Diving Orb. Duel bebas kini punya serangan a > 0, tetapi menangkis bola belum ada.

@@ -28,21 +28,21 @@ function angkaBawah() { if (!G.bawah || G.gridA < 0.5) return; const X = Math.ma
 
 /* ---------- Bidikan ---------- */
 function bidikanLembah() {   // dipanggil bidikan(); true bila persamaannya terbuka ke atas dan bisa dipakai
-  const [a, p, q] = isian(), siap = G.mode === 'susun' && a > 0 && cukupLembah(), beda = siap !== G.bawahTanah; let dmg = null; G.bawahTanah = siap; G.jalurBidik = null;
+  const [a, p, q] = persamaan(), siap = G.mode === 'susun' && a > 0 && cukupLembah(), beda = siap !== G.bawahTanah; let dmg = null; G.bawahTanah = siap; G.jalurBidik = null;
   $('sederhana').querySelector('.interval')?.remove(); if (siap) { dmg = damageLembah(a, false); tulisInterval(a); } if (beda || dmg !== G.dmgLembah) { G.dmgLembah = dmg; tampilAksi(); } [...$('combo').querySelectorAll('span')].forEach((e, i) => e.classList.toggle('pakai', siap && i < ATURAN.lembah.slot));
   if (!siap) { lihatBawah(null, 350); return false; }
-  const o = G.o, st = G.senjata === 'staff', T = ATURAN.tingkat[G.tingkat], x0 = asal(G.senjata, o), yo = st ? ATURAN.senjata.staff.tinggi : 0, r = lengkap() ? nilaiLembah([a, p, q], G.senjata, o) : null;
+  const o = G.o, st = G.senjata === 'staff', T = ATURAN.tingkat[G.tingkat], x0 = asal(G.senjata, o), yo = st ? ATURAN.senjata.staff.tinggi : 0, r = lengkap() ? isiUmum() ? nilaiIsian() : nilaiLembah([a, p, q], G.senjata, o) : null;
   lihatBawah(r ? st ? -q : -(r.puncak?.[1] ?? 0) : 0, 350); G.selisih = null; G.bidik = null; G.crystal = G.senjata === 'crossbow' ? x0 : null;
   G.titik = [{ x: st ? o.h : x0, t: `(${bilangan(st ? o.h : x0)}, 0)`, w: '#8fdcff' }]; if (st) G.titik.push({ x: x0, y: yo, t: `(${bilangan(x0)}, ${yo})`, w: '#8fdcff', polos: true });
-  if (T.akar && st && Number.isFinite(p) && Math.abs(p) <= 99) G.titik.push(q ? { x: p, y: q, t: '', w: '#ffffff' } : { x: p, t: 'xₚ', w: '#ffffff' });
-  if (T.akar && !st) for (const [v, t] of [[p, 'x₁'], [q, 'x₂']]) if (Number.isFinite(v) && Math.abs(v - x0) > 0.05) G.titik.push({ x: v, t, w: '#ffffff' });
-  if (grafikTampil() && r) { if (r.jalur) G.jalurBidik = r.jalur; else if (st) { const l = Math.sqrt((ATURAN.lembah.atas - q) / a); if (l > 0) G.bidik = { f: x => a * (x - p) ** 2 + q, a: p - l, b: p + l }; } else G.bidik = { f: x => a * (x - p) * (x - q), a: Math.min(p, q), b: Math.max(p, q) }; }
+  if (T.akar && !isiUmum() && st && Number.isFinite(p) && Math.abs(p) <= 99) G.titik.push(q ? { x: p, y: q, t: '', w: '#ffffff' } : { x: p, t: 'xₚ', w: '#ffffff' });
+  if (T.akar && !isiUmum() && !st) for (const [v, t] of [[p, 'x₁'], [q, 'x₂']]) if (Number.isFinite(v) && Math.abs(v - x0) > 0.05) G.titik.push({ x: v, t, w: '#ffffff' });
+  if (grafikTampil() && r) { if (r.jalur) G.jalurBidik = r.jalur; else if (st) { const l = Math.sqrt((ATURAN.lembah.atas - q) / a); if (l > 0) G.bidik = { f: x => a * (x - p) ** 2 + q, a: p - l, b: p + l }; } else G.bidik = { f: x => a * (x - p) * (x - q), a: Math.min(p, q), b: Math.max(p, q) }; if (G.bidik && !Number.isFinite(G.bidik.a + G.bidik.b)) G.bidik = null; }
   return true;
 }
 function gagalLembah(r, a) {   // alasan persamaan belum bisa dipakai
   const st = G.senjata === 'staff', K = ATURAN.lembah;
   return { slot: [`${NAMA.a} positif membuka ke atas, jadi seranganmu lewat bawah tanah.`, `Itu memakai ${K.slot} combo, isi combomu ${G.isi.size}.`], ultimate: ['ULTIMATE memakai lintasan yang membuka ke bawah.', `Tekan ${namaLembah()}, atau ganti tanda ${NAMA.a}.`],
-    nol: ['Kedua akarnya terlalu dekat, jadi tidak ada lintasan.', 'Giliranmu belum terpakai.'], asal: [`Di ${x_} = ${tulis(r.x0)} persamaanmu bernilai ${y_} = ${tulis(Math.round((r.y0 ?? 0) * 100) / 100)}, bukan 0.`, `Salah satu akar harus ${tulis(r.x0)}, tempat berangkatnya.`],
+    nol: ['Kedua akarnya terlalu dekat, jadi tidak ada lintasan.', 'Giliranmu belum terpakai.'], asal: [`Di ${x_} = ${tulis(r.x0)} persamaanmu bernilai ${y_} = ${tulis(Math.round((r.y0 ?? 0) * 100) / 100)}, bukan 0.`, isiUmum() ? `Lintasannya harus melewati (${tulis(r.x0)}, 0), tempat berangkatnya.` : `Salah satu akar harus ${tulis(r.x0)}, tempat berangkatnya.`],
     akar: ['Lintasanmu tidak melewati ORB dan tidak punya dua akar.', `Lewati kristal di (${tulis(r.x0)}, ${A.senjata.staff.tinggi}), atau buat ${NAMA.yp} negatif.`], arena: [`Seranganmu keluar dari tanah di ${x_} = ${tulis(Math.round((r.x2 ?? 0) * 100) / 100)}, di luar arena.`, 'Giliranmu belum terpakai.'] }[r.gagal];
 }
 /* Dipanggil coba() untuk a > 0. true = sudah ditangani. */
