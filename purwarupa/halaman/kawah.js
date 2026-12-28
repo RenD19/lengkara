@@ -39,13 +39,14 @@ function aturPulau(L) { const lama = G.pulau; G.pulau = (L || []).map(([p, q]) =
 function pulauDi(x) { if (PULAU.includes(G.fase) && !G.pulau.some(p => x > p.kiri && x < p.kanan)) G.pulau.push({ kiri: x - 1.25, kanan: x + 1.25, a: x - 1.25, b: x + 1.25, t0: G.t, baru: true }); }
 function gambarPulau() {
   if (G.tempat !== 'kawah') return; const z = S / U, B = A.arena + 0.4; g.imageSmoothingEnabled = z < 1;
-  if (!PULAU.includes(G.fase)) { const i = IMG['kawah-besar'], h = 42 * z, y = OY - 3 * z, t = 40, x0 = SX(-B), x1 = SX(B); g.drawImage(i, 0, 0, t, 42, x0, y, t * z, h); g.drawImage(i, i.naturalWidth - t, 0, t, 42, x1 - t * z, y, t * z, h); for (let x = x0 + t * z; x < x1 - t * z; x += 804 * z) { const w = Math.min(804 * z, x1 - t * z - x); if (x < W && x + w > 0) g.drawImage(i, t, 0, w / z, 42, x, y, w + 1, h); } return; }
+  if (G.tebing.length) return; if (!PULAU.includes(G.fase)) { const i = IMG['kawah-besar'], h = 42 * z, y = OY - 3 * z, t = 40, x0 = SX(-B), x1 = SX(B); g.drawImage(i, 0, 0, t, 42, x0, y, t * z, h); g.drawImage(i, i.naturalWidth - t, 0, t, 42, x1 - t * z, y, t * z, h); for (let x = x0 + t * z; x < x1 - t * z; x += 804 * z) { const w = Math.min(804 * z, x1 - t * z - x); if (x < W && x + w > 0) g.drawImage(i, t, 0, w / z, 42, x, y, w + 1, h); } return; }
   for (const p of G.pulau) { const u = Math.min(1, (G.t - p.t0) / 650), n = u * u * (3 - 2 * u), a = p.a + (p.kiri - p.a) * n, b = p.b + (p.kanan - p.b) * n, i = IMG[b - a > 1.9 ? 'kawah-M' : 'kawah-S'], w = (b - a) * S; g.drawImage(i, SX(a), OY - 3 * z + (p.baru ? (1 - n) * S : 0), w, i.naturalHeight * z); }
 }
-async function jatuhLava(r) {   // akar kedua di antara dua pulau
-  const h = G.hero, x = r.x2; G.REKAP.lava = (G.REKAP.lava || 0) + 1; h.s = 'hempas'; h.f = 1; await gerak(180, u => { h.x = x; h.y = -0.5 * u; }); G.goyang = G.t + 220; for (const i of [-0.3, 0.3]) G.fx.push({ s: 'bola', f: [0, 1, 2, 3], d: 90, x: x + i, y: -0.4, ke: x + i * 3, yk: 1.6, ms: 360, t0: G.t, skala: 0.6 });
-  if (!tanpaBahaya()) { const n = Math.round(A.lava.damage * A.tingkat[G.tingkat].damageRaja); kurangi(n); angkaDi(x, 1.6, String(n), '#ff7a68', 28); h.putih = G.t + 130; }
-  kata(`<b class="merah">Mendarat di lava.</b> Kamu turun di ${x_} = ${uX2(x)}, di luar pulau.`, 'Pilih tempat mendarat yang berada di pulau.'); const x0 = r.x0, y1 = h.y; await jeda(250); await gerak(650, u => { h.x = x + (x0 - x) * u; h.y = y1 * (1 - u) + 3 * 4 * u * (1 - u); }); Object.assign(h, { x: x0, y: 0, dasar: 0 }); await jeda(900);
+async function jatuhLava(r) {   // akar kedua di antara dua pulau, atau lintasan yang berakhir di jurang
+  const T = G.tebing.length > 0, gunung = G.tempat === 'gunung', yl = T ? Math.max(-2.6, (OY - H) / S - 0.4) : -0.5;
+  const h = G.hero, x = r.x2; G.REKAP.lava = (G.REKAP.lava || 0) + 1; h.s = 'hempas'; h.f = 1; await gerak(T ? 420 : 180, u => { h.x = x; h.y = yl * (T ? u * u : u); }); G.goyang = G.t + 220; if (gunung) for (const i of [-0.4, 0.4]) G.fx.push({ s: 'debu', f: [8, 9, 10, 11], d: 90, x: x + i, y: -0.6, t0: G.t, skala: 1.3 }); else for (const i of [-0.3, 0.3]) G.fx.push({ s: 'bola', f: [0, 1, 2, 3], d: 90, x: x + i, y: -0.4, ke: x + i * 3, yk: 1.6, ms: 360, t0: G.t, skala: 0.6 });
+  if (!tanpaBahaya()) { const n = Math.round((T ? A.tebing : A.lava).damage * A.tingkat[G.tingkat].damageRaja); kurangi(n); angkaDi(x, 1.6, String(n), '#ff7a68', 28); h.putih = G.t + 130; }
+  kata(T ? `<b class="merah">Jatuh ke jurang.</b> Lintasanmu berakhir di ${x_} = ${uX2(x)}, di antara dua tebing.` : `<b class="merah">Mendarat di lava.</b> Kamu turun di ${x_} = ${uX2(x)}, di luar pulau.`, T ? 'Pilih lintasan yang berakhir di puncak tebing.' : 'Pilih tempat mendarat yang berada di pulau.'); const yk = r.k || 0; const x0 = r.x0, y1 = h.y; await jeda(250); await gerak(650, u => { h.x = x + (x0 - x) * u; h.y = y1 + (yk - y1) * u + 3 * 4 * u * (1 - u); }); Object.assign(h, { x: x0, y: yk, dasar: yk }); await jeda(900);
 }
 
 /* ---------- Latar ---------- */
@@ -59,7 +60,8 @@ function latarKawah() {
 const KENAL_KAWAH = [
   ['umum', () => true, () => `Di sini semua lintasan ditulis dalam <b class="kuning">bentuk umum</b> ${y_} = ${NAMA.a}${x2_} + ${NAMA.b}${x_} + ${NAMA.c}. ${bertahap() ? 'Tulis bentuk yang kamu kenal dulu, lalu jabarkan.' : 'Susun dari akar atau titik puncak di kertas, lalu jabarkan.'}`, 1],
   ['skala', () => G.sisaSkala === 0 && G.REKAP.skala > 1, () => `Skalanya berganti tiap ${A.skala.tiap > 1 ? A.skala.tiap + ' ' : ''}giliran. Pakai <b class="kuning">angka di sumbu</b>, bukan banyaknya kotak.`, 2],
-  ['pulau', o => o.pulau && G.giliranLawan > 1, () => `Lantainya lava. Dengan katana, akar keduamu harus <b class="hijau">jatuh di pulau</b>.`, 4],
+  ['jurang', o => o.tebing && G.giliranLawan > 1, () => 'Di antara tebing ada <b class="merah">jurang lava</b>. Dengan katana, lintasanmu harus berakhir <b class="hijau">di puncak tebing</b>. Letaknya berubah tiap 2 giliran.', 4],
+  ['pulau', o => o.pulau && !o.tebing && G.giliranLawan > 1, () => `Lantainya lava. Dengan katana, akar keduamu harus <b class="hijau">jatuh di pulau</b>.`, 4],
   ['angkat', o => G.fase === 'naga', o => `Kakimu di (${uX(o.h)}, ${uY(0)}), jadi bukan akar lagi. Pakai <b class="kuning">titik puncak</b>, lalu masukkan letak kakimu.`, 2],
   ['telan', o => G.fase === 'berserk', o => `Ren menelan Origin Stone: sekarang <b class="kuning">ia sendiri titik (0, 0)</b>. Badannya kebal, jadi incar retakan di sayapnya.`, 4],
 ];
@@ -72,10 +74,10 @@ function panduKawah() {   // J 'a' = tinggal satu nilai, 'x2' = tinggal dua nila
 }
 
 /* ---------- Pergantian wujud Ren ---------- */
-async function gantiWujud(f, isi) { const r = G.raja; G.jejak = jejakBaru(); Object.assign(G, { naikFase: false, urut: 0, giliranLawan: 0, o: null, sisaSkala: 0 }); r.y = 0; mode('gerak'); await isi(r); G.fase = f; }
+async function gantiWujud(f, isi) { const r = G.raja; G.jejak = jejakBaru(); Object.assign(G, { naikFase: false, urut: 0, giliranLawan: 0, o: null, sisaSkala: 0 }); r.y = permukaanG(r.x); mode('gerak'); await isi(r); G.fase = f; }
 const gemaTerbang = () => gantiWujud('gmurka', async r => { kata('<b class="kuning">Gema itu terbang,</b> sama seperti Shaman dulu.'); for (const [f, d] of [[0, 300], [1, 350], [2, 300], [3, 700]]) { r.s = 'shamanMurka'; r.f = f; if (f === 3) G.goyang = G.t + 500; await jeda(d); } await gerak(500, u => { pasang('shaman-terbang'); r.y = 1.5 * u; }); });
 const gemaCakar = () => gantiWujud('gcakar', async r => { kata('<b class="kuning">Gema itu membuang crossbow.</b> Titik lemahnya pindah ke cakar.'); for (const [f, d] of [[15, 320], [17, 320], [18, 320], [19, 420]]) { r.s = 'xbow'; r.f = f; await jeda(d); } pasang('siaga'); await jeda(600); });
-const gemaBadai = () => gantiWujud('gbadai', async r => { pasangBatu(null); kata('<b class="kuning">Gema itu mengudara,</b> sama seperti Wyvern dulu.'); pasang('wyvern-tegak'); G.goyang = G.t + 500; await jeda(600); await gerak(700, u => { pasang('wyvern-raung'); r.y = 1.6 * u; }); await jeda(300); });
+const gemaBadai = () => gantiWujud('gbadai', async r => { const y0 = r.y; pasangBatu(null); kata('<b class="kuning">Gema itu mengudara,</b> sama seperti Wyvern dulu.'); pasang('wyvern-tegak'); G.goyang = G.t + 500; await jeda(600); await gerak(700, u => { pasang('wyvern-raung'); r.y = y0 + 1.6 * u; }); await jeda(300); });
 const wujudNaga = () => gantiWujud('naga', async r => {
   kata('<b class="kuning">Ren berubah menjadi naga!</b> Platformnya pecah menjadi pulau-pulau.'); pasang('ren-rapal'); G.goyang = G.t + 1300; for (let i = 0; i < 5; i++) { r.putih = G.t + 90; G.fx.push({ s: 'bola', f: [0, 1, 2, 3], d: 80, x: r.x + (i - 2) * 0.5, y: 0.3, ke: r.x + (i - 2) * 0.9, yk: 3.4, ms: 480, t0: G.t, skala: 0.8 }); await jeda(230); }
   r.putih = G.t + 220; G.fase = 'naga'; const x = Math.round(G.hero.x); G.pulau = [{ kiri: x - 1.5, kanan: x + 1.5, a: -A.arena, b: A.arena, t0: G.t }]; await gerak(700, u => { pasang('naga-tegak'); r.y = 1.5 * u; }); await jeda(400); });

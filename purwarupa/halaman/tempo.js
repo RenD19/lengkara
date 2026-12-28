@@ -14,7 +14,7 @@ function ikonTempo(t, X, Y, n) {   // n = tinggi ikon (piksel kanvas)
 /* Dipanggil gambar() tiap frame. Sebelum menyerang tandanya lengkap; saat bertarung cincinnya tetap berputar selama musuh masih menahan gerakannya. */
 function gambarTempo() {
   const o = G.o, t = tempoSerang(o); if (!t || !(G.lihat || G.isyarat)) return; const r = G.raja, w = WARNA_TEMPO[t], diam = Math.abs(r.x - o.dari) < 0.02 && Math.abs(r.y - o.tinggi(0)) < 0.02, X = SX(o.dari);
-  if (t === 'tunda' && diam) for (let i = 0; i < 2; i++) { const u = (G.t / 900 + i / 2) % 1; g.globalAlpha = Math.min(1, u * 2.5); g.strokeStyle = w; g.lineWidth = px(2.5); g.beginPath(); g.ellipse(X, OY - px(3), S * (1.35 - u), S * 0.28 * (1.35 - u), 0, 0, 7); g.stroke(); }
+  if (t === 'tunda' && diam) for (let i = 0; i < 2; i++) { const u = (G.t / 900 + i / 2) % 1; g.globalAlpha = Math.min(1, u * 2.5); g.strokeStyle = w; g.lineWidth = px(2.5); g.beginPath(); g.ellipse(X, SY(G.tebing.length ? o.tinggi(0) : 0) - px(3), S * (1.35 - u), S * 0.28 * (1.35 - u), 0, 0, 7); g.stroke(); }
   if (t === 'cepat' && !G.main) { const B = o.bayangan, d = o.s, x0 = o.badan.reduce((m, k) => Math.max(m, d > 0 ? k[2] : -k[0]), -99) + 0.12, k0 = Math.min(...o.badan.map(k => k[1])), k1 = Math.max(...o.badan.map(k => k[3])); g.strokeStyle = w; g.lineWidth = px(3); g.lineCap = 'round';
     for (let i = 0; i < 4; i++) { const u = (G.t / 700 + i * 0.37) % 1, y = k0 + (k1 - k0) * (i + 0.5) / 4, a = d * (x0 + 0.25 * u), b = a + d * (1.5 - 0.35 * (i % 2)) * (1 - 0.4 * u); g.globalAlpha = 0.9 - 0.5 * u; g.beginPath(); g.moveTo(SX(a), SY(y)); g.lineTo(SX(b), SY(y)); g.stroke(); } g.lineCap = 'butt'; }
   g.globalAlpha = 1; if (G.main) return;

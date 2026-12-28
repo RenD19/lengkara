@@ -11,7 +11,7 @@ Buka `halaman/index.html` di peramban. Di bawah permainannya ada penjelasan atur
 | `cerita.js` | Naskah percakapan tiap lawan, kotak percakapan, dan hadiah tiap akhir level |
 | `hitbox-level4.js` | Hitbox Ren: ksatria, naga, berserk, manusia |
 | `kawah.js` | Level 4: kawah, pulau, skala sumbu, pergantian wujud Ren, penutup Skyfall |
-| `gunung.js` | Level 3: arena gunung, pijakan bertingkat, batu dan bukit penghalang, dialog, penutup staff |
+| `gunung.js` | Level 3: arena gunung, tebing dan jurang, batu penghalang, dialog, penutup staff |
 | `latihan.js` | Latihan Nenek Parabela dan tombol Tanya Nenek |
 | `arena-level1.js` | Halaman Nenek, hutan goblin, dan jebakan gantung |
 | `duel.js` | Jalannya pertarungan dan isian persamaan |

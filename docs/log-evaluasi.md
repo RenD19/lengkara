@@ -568,3 +568,26 @@ Celah yang ikut dari Level 3: di Gema Wyvern dan dua wujud naga, menaruh titik p
 Diukur di kelas: berapa kali salah menjabarkan (dicatat di layar akhir), berapa kali mendarat di lava, dan apakah siswa memakai angka sumbu saat memilih tempat mendarat.
 
 Alat: `skrip/uji-level4.js`, `skrip/seimbang-level4.js`, `skrip/foto-level4.js`, `skrip/bot.js`.
+
+## Skala 1 sampai 5 tiap giliran, 2026-12-29 (permintaan j)
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Selalu ada soal | Senjata yang dipegang punya jawaban wajar | 0 galat di 9 fase. Senjata lain bisa sulit: staff tanpa jawaban wajar di 18 sampai 72% situasi | ✅ |
+| Ukuran *c* | Mengecil | Nilai tengah |*c*| 6 sampai 16, 90% di bawah 28 sampai 90 (sebelumnya sering 60 sampai 240) | ✅ |
+| *a* pecahan | Lebih sering | 70 sampai 81% jawaban yang disarankan memakai *a* pecahan | ✅ terbukti, beban hitung naik |
+| Sebaran skala | Merata | 1 sampai 4 sering muncul, mendatar 5 jarang karena jawabannya sering tidak rapi | ⚠️ |
+| Tempo | Gelombang tiap giliran terasa lambat | Animasi dipersingkat setelah dua kali pertama: 650 + 250 ms | ⏳ siswa |
+
+## Tebing dan jurang di Level 3 dan Gema Wyvern, 2026-12-29 (permintaan j)
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Tempat mendarat ikut dihitung | Jawaban kena bisa tetap jatuh | 33 sampai 50% lintasan katana yang mengenai titik lemah berakhir di jurang | ✅ simulasi |
+| Selalu ada jawaban aman | Harus dijamin | 1.500 giliran acak di 6 fase: senjata yang dipegang selalu punya jawaban aman | ✅ |
+| Tata letak bertahan 2 giliran | Satu kesempatan memperbaiki | 94 sampai 100% bertahan 2 giliran; sisanya 1 giliran karena tidak ada serangan yang muat | ✅ |
+| Siswa menghindari katana | Crossbow dan staff tidak terkena jurang | Belum terukur | ⏳ siswa |
+| Ponsel | Tepi tebing harus jelas | 360×670: tidak ada tulisan meluap. Memilih tata letak 0,1 sampai 1 detik di peramban yang diperlambat 6 kali | ⚠️ |
+| Level 1 dan 2 | Tidak berubah | Pembanding aturan lama dan baru: 0 beda | ✅ |
+
+Diukur di kelas: senjata yang dipilih, dan berapa kali jatuh ke jurang per pertarungan. Alat: `skrip/uji-tebing.js`, `skrip/foto-tebing.js`. Simulasi seimbang di Level 3 masih memakai medan lama, jadi lama pertarungan di tebing belum disimulasikan.

@@ -1,0 +1,15 @@
+/* node uji-tebing.js <fase> [giliran]: rangkaian giliran acak di medan tebing. Diperiksa: selalu ada tata letak, tata letak bertahan paling lama ATURAN.tebing.tiap giliran, dan senjata yang dipegang punya jawaban yang mengenai titik lemah tanpa jatuh ke jurang. */
+'use strict';
+const R = require('../halaman/aturan.js'), f = process.argv[2] || 'hawk', N = +process.argv[3] || 300, A = R.ATURAN, L4 = R.levelFase(f) === 4, W = ['katana', 'crossbow', 'staff'], K = L4 ? null : A.tebing.cukup;
+let x = -2, dasar = 0, sisi = 1, lama = null, urut = 0, skala = null, galat = 0, kosong = 0, jatuh = 0, kenaInti = 0, t = [], umur = {}, tinggi = {}, id_ = {}, beda = 0, ulang = 0; const ac = L => L[Math.floor(Math.random() * L.length)];
+for (let g = 0; g < N; g++) {
+  const w = W[g % 3], ids = [0, 1, 2].map(i => R.URUTAN[f][(urut + i) % 3]), uji = L => { if (L4) return R.pilihSkala(L, W, skala, w); const B = L.filter(o => R.amanTebing(o, W, w)); return B.length ? B : null; }, t0 = performance.now(), P = R.pilihTebing(ids, x, dasar, sisi, lama, uji); t.push(performance.now() - t0);
+  if (!P) { kosong++; lama = null; x = ac([-4, -3, -2, -1, 0, 1, 2, 3, 4]); dasar = 0; continue; }
+  if (lama && P.baru) umur[lama.umur] = (umur[lama.umur] || 0) + 1; if (!P.baru) ulang++; lama = P.baru ? { T: P.T, umur: 1 } : { T: P.T, umur: lama.umur + 1 }; if (lama.umur > A.tebing.tiap) { galat++; console.log('GAGAL tata letak terlalu lama'); }
+  urut = R.URUTAN[f].indexOf(P.id) + 1; id_[P.id] = (id_[P.id] || 0) + 1; if (L4) skala = P.hasil.K; const o = ac(L4 ? P.hasil.muat : P.hasil), h = R.diTebing(P.T, x); if (o.k !== h?.atas) { galat++; console.log('GAGAL tinggi', o.k, h); } tinggi[o.k] = (tinggi[o.k] || 0) + 1; if (P.T.some((a, i) => i && a.kiri - P.T[i - 1].kanan < 0.7)) { galat++; console.log('GAGAL tebing berimpit', JSON.stringify(P.T)); }
+  const J = R.jawaban(o, w); if (!J.length) { galat++; console.log('GAGAL tanpa jawaban', o.id, o.v, w); } for (const p of J) { const r = R.nilai(p, w, o); if (r.gagal || r.lava) beda++; }
+  /* katana: seluruh lintasan ke titik lemah, berapa yang akhirnya di jurang */
+  const y0 = o.k; for (let xp = o.h - 8; xp <= o.h + 8; xp++) for (let yp = y0 + 0.5; yp <= 6.5; yp += 0.5) if (xp !== o.h) { const r = R.nilai([-(yp - y0) / (xp - o.h) ** 2, xp, yp], 'katana', o); if (!r.gagal && r.jenis === 'inti') { kenaInti++; if (r.lava) jatuh++; } }
+  sisi = o.s; const n = [-3, -2, -1, 1, 2, 3].map(d => x + d).filter(q => Math.abs(q) <= 6 && R.diTebing(P.T, q, 0.2)); if (Math.random() < 0.7 && n.length) { x = ac(n); if (Math.random() < 0.3) sisi = -sisi; } dasar = R.diTebing(P.T, x).atas;
+}
+t.sort((a, b) => a - b); console.log(f, 'giliran', N, 'tanpa tata letak', kosong, 'dipakai ulang', Math.round(ulang / N * 100) + '%', 'umur saat diganti', JSON.stringify(umur), 'tinggi pendekar', JSON.stringify(tinggi), JSON.stringify(id_), 'katana kena titik lemah lalu jatuh', Math.round(jatuh / kenaInti * 100) + '%', 'jawaban tidak sah', beda, 'ms tengah', t[N >> 1].toFixed(1), '95%', t[Math.floor(N * 0.95)].toFixed(1)); console.log('galat', galat);

@@ -115,11 +115,12 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 ## Level 4
 
 - Lawan: Gema Goblin Shaman, Gema Werewolf King, Gema Mountain Wyvern, lalu Ren (ksatria, naga, berserk) dan penutup Skyfall "selamatkan ren". **[j]** (24 sampai 26 Desember)
-- Semua jawaban dalam bentuk umum; skala Origin Stone berganti tiap satu siklus (dua giliran) dengan raungan dan grid bergelombang; pulau melayang di 4-1 dan dua wujud naga, platform utuh di 4-2 dan Ren ksatria. **[j]**
+- Semua jawaban dalam bentuk umum; skala Origin Stone 1 sampai 5 satuan per kotak, diacak tiap giliran (j, 29 Des 07.15: "Buat skala dari grid menjadi kelipatan 1,2,3,4,5 saja. Namun acak tiap 1 putaran."; "putaran" ditafsirkan satu giliran penuh), dengan raungan dan grid bergelombang; pulau melayang di 4-1 dan dua wujud naga, platform utuh di 4-2 dan Ren ksatria. **[j]**
 - Tanpa pilihan ganda: siswa menulis a, b, c sendiri; di Mudah bentuk akar atau puncak dulu. **[usulan]**, mengikuti keputusan bentuk soal.
 - HP dan balasan: Gema Shaman 120/15, Gema Werewolf 150/25, Gema Wyvern 140/20, Ren 270/25 (naga mulai 190, berserk mulai 80). Mendarat di lava 10 damage lalu kembali ke pulau. **[usulan]**
-- Gema Wyvern memakai lantai padat dengan pijakan dan bukit seperti Level 3, bukan pulau. **[usulan]**, berbeda dari rancangan lama yang memakai pulau.
-- Skala dipilih supaya ketiga senjata punya jawaban: bulat untuk katana dan crossbow, berpenyebut paling besar 4 untuk staff. **[usulan]**
+- Level 3 dan Gema Wyvern bermedan tebing tinggi dan penuh jurang, tata letaknya berubah tiap 2 giliran. **[j]** 29 Des 07.18: "Pada level 3 dan gema wyvern sebaiknya dibuat sebagai level dengan tebing tinggi dan penuh dengan jurang. Layout level bisa berubah tiap 2 putaran." Menggantikan pijakan bertingkat dan lantai padat.
+- Rincian tebing: tinggi 0 sampai 3 kotak, lebar 2 sampai 3,75, jurang 0,75 sampai 2,25; jatuh ke jurang 10 damage lalu kembali ke tebing berangkat; soal penutup staff tetap di lantai utuh. **[usulan]**
+- Skala dipilih supaya senjata yang dipegang dan paling sedikit satu senjata lain punya jawaban yang wajar ditulis: *a* berpenyebut paling besar 9, *b* dan *c* paling besar 2 (staff 4). **[usulan]**
 
 ## Lore
 

@@ -34,6 +34,9 @@ const ATURAN = {
   /* Pijakan bertingkat (aturan j, mulai Level 3). lebar = dari kaki pendekar ke tepinya; tebal = tebal platform melayang; tiap = paling lama sekian giliran di ketinggian yang sama; awal = ketinggian pertama; bukit = fase yang pijakannya bukit buatan Mountain Wyvern (yang lain platform batu melayang).
      Ketinggian yang boleh dipakai tiap serangan ada di SERANGAN[..].kaki */
   pijakan: { lebar: 1.25, tebal: 0.7, tiap: 2, awal: 1, bukit: ['wyvern', 'badai'] },
+  /* Tebing dan jurang (aturan j, Level 3 dan Gema Wyvern): tata letak tebing bertahan paling lama `tiap` giliran. tinggi = ketinggian puncak tebing dalam kotak; lebar, jurang = lebar tebing dan jarak antar tebing [paling kecil, paling besar];
+     atas = titik lemah tertinggi; damage = jatuh ke jurang (di Gema Wyvern dasarnya lava), lalu kembali ke tebing tempat berangkat; cukup = paling sedikit sekian senjata, termasuk yang dipegang, punya jawaban aman */
+  tebing: { tiap: 2, tinggi: [0, 1, 2, 3], lebar: [2, 3.75], jurang: [1, 2.25], atas: 5.25, damage: 10, cukup: 2 },
   penutup: { bantu: 2 },   // soal penutup (letaknya di SERANGAN.penutup): setelah `bantu` kali meleset titik puncaknya diisikan dan siswa hanya mencari a
   /* Senjata didapat setelah menyelesaikan level sekian (aturan j); katana selalu ada. Saat main ulang dan di Sulit, senjata yang sudah terbuka bisa dipakai di semua level.
      Kemajuan game belum disimpan: "Main ulang" di layar awal dan Sulit dianggap semua senjatanya sudah terbuka. */
@@ -209,25 +212,40 @@ const bertingkat = f => LEVEL3.includes(f) || f === 'gwyvern' || f === 'gbadai',
 const ultimateBoleh = (fase, tingkat, ulang = false) => ulang || tingkat === 'sulit' || levelFase(fase) > ATURAN.buka.ultimate;
 
 /* Susun satu situasi. h = kaki pendekar, s = sisi raja (1 kanan, -1 kiri), v = varian letak titik lemah. null bila tidak muat di arena. */
-function situasi(id, h, s, v = 0, letak = null, k = 0) {   // letak = pengganti S.inti (dipakai latihan); k = ketinggian pijakan pendekar
-  const S = SERANGAN[id], b = Math.round(h), [ix, iy0, dr = S.dari, kt = S.ke, X = {}] = letak || S.inti[v % S.inti.length], pose = X.pose || S.pose, P = _P[pose], iy = iy0 + (X.ikut ? k : 0), jbk = X.jebakan === undefined ? S.jebakan : X.jebakan, bt = X.batu === undefined ? S.batu : X.batu;
+function situasi(id, h, s, v = 0, letak = null, k = 0, T = null) {   // letak = pengganti S.inti (dipakai latihan); k = ketinggian pijakan pendekar; T = daftar tebing [{ kiri, kanan, atas }], ketinggian pendekar dan musuh dibaca dari sana
+  const S = SERANGAN[id], b = Math.round(h), [ix, iy0, dr = S.dari, kt = S.ke, X = {}] = letak || S.inti[v % S.inti.length], pose = X.pose || S.pose, P = _P[pose], E = T ? dasarTebing(S, P, T, b, s, [ix, dr, kt]) : { k, e: X.ikut ? k : 0 }; if (!E) return null; k = E.k; const iy = iy0 + E.e, jbk = X.jebakan === undefined ? S.jebakan : X.jebakan, bt0 = X.batu === undefined ? S.batu : X.batu, bt = bt0 && E.e ? [bt0[0], bt0[1], bt0[2] && bt0[2] + E.e, bt0[3] + E.e] : bt0; if (T && iy > ATURAN.tebing.atas) return null;
   const inti = [b + s * ix, iy], bx = inti[0] + s * P.inti[0], by = iy - P.inti[1];     // raja menghadap pendekar: arah hadap = -s
-  const o = { id, s, h, S, inti, bayangan: { x: bx, y: Math.max(0, by), pose }, gerak: S.ke !== undefined, bentuk: X, v, k, puncakan: asalPuncak(S.fase), medan: null };
-  if (o.puncakan) { const K = ATURAN.pijakan; o.medan = []; if (k) o.medan.push({ kiri: b - K.lebar, kanan: b + K.lebar, bawah: K.bukit.includes(faseAsli(S.fase)) ? 0 : k - K.tebal, atas: k, pijak: true }); if (bt) o.medan.push({ kiri: s > 0 ? b + bt[0] : b - bt[1], kanan: s > 0 ? b + bt[1] : b - bt[0], bawah: bt[2], atas: bt[3] }); }
+  const o = { id, s, h, S, inti, bayangan: { x: bx, y: Math.max(0, by), pose }, gerak: S.ke !== undefined, bentuk: X, v, k, puncakan: asalPuncak(S.fase), medan: null, tebing: T };
+  if (o.puncakan) { const K = ATURAN.pijakan; o.medan = []; if (T) { for (const t of T) if (t.atas) o.medan.push({ ...t, bawah: 0, pijak: b > t.kiri && b < t.kanan }); } else if (k) o.medan.push({ kiri: b - K.lebar, kanan: b + K.lebar, bawah: K.bukit.includes(faseAsli(S.fase)) ? 0 : k - K.tebal, atas: k, pijak: true }); if (bt) o.medan.push({ kiri: s > 0 ? b + bt[0] : b - bt[1], kanan: s > 0 ? b + bt[1] : b - bt[0], bawah: bt[2], atas: bt[3] }); }
   o.dari = o.gerak ? b + s * dr : bx; o.ke = o.gerak ? b + s * kt : bx; if (S.sapu && o.gerak) o.ke = Math.max(0.5 - ATURAN.arena, Math.min(ATURAN.arena - 0.5, o.ke));   // musuh yang berlari melewati pendekar berhenti di tepi arena
   if (Math.max(Math.abs(o.dari), Math.abs(o.ke), Math.abs(bx)) > ATURAN.arena - 0.15) return null;
-  if (o.gerak) { const u = (bx - o.dari) / (o.ke - o.dari); if (u <= 0.05 || u >= 0.95) return null; o.uc = u; o.yKe = S.tukik ? 0 : permukaan(o.medan, o.ke, k); o.puncak = (o.bayangan.y - o.yKe * u) / (4 * u * (1 - u)); if (o.puncak < -E6) return null;
-    if (S.tukik) { const T = (X.tukik || S.tukik) + k, dalam = (T - o.bayangan.y) / (4 * u * (1 - u)); if (T - dalam < 0 || dalam <= 0) return null; o.tinggi = v => T - dalam * 4 * v * (1 - v); o.tukik = T; } else o.tinggi = v => o.yKe * v + o.puncak * 4 * v * (1 - v); } else o.yKe = 0;
+  if (o.gerak) { const u = (bx - o.dari) / (o.ke - o.dari); if (u <= 0.05 || u >= 0.95) return null; o.uc = u; const yD = T && !S.tukik ? diTebing(T, o.dari)?.atas ?? E.e : 0; o.yKe = S.tukik ? 0 : permukaan(o.medan, o.ke, T ? 99 : k); if (T && !S.tukik && !diTebing(T, o.ke, 0.3)) return null; o.puncak = (o.bayangan.y - yD * (1 - u) - o.yKe * u) / (4 * u * (1 - u)); if (o.puncak < -E6) return null;
+    if (S.tukik) { const t = (X.tukik || S.tukik) + (T ? E.e + Math.min(k, 2) : k), dalam = (t - o.bayangan.y) / (4 * u * (1 - u)); if (t - dalam < 0 || dalam <= 0) return null; o.tinggi = v => t - dalam * 4 * v * (1 - v); o.tukik = t; } else o.tinggi = v => yD * (1 - v) + o.yKe * v + o.puncak * 4 * v * (1 - v); } else o.yKe = T && !S.terbang ? E.e : 0;
+  if (T && !lewatTebing(o, T)) return null;
   o.bahaya = (X.bahaya || S.bahaya).map(([p, q]) => [p, q === 'inti' ? ix : q === 'ke' ? kt + 1.5 : q]).map(([p, q]) => s > 0 ? [b + p, b + q] : [b - q, b - p]).map(([p, q]) => [Math.max(-0.65 - ATURAN.arena, p), Math.min(ATURAN.arena + 0.65, q)]);
   o.daerahRaja = o.gerak ? [o.ke - ATURAN.tebas.daerah, o.ke + ATURAN.tebas.daerah] : null;   // daerah mendarat yang kecil, khusus katana
   o.bahayaKatana = o.gerak ? [...o.bahaya.filter(([p, q]) => o.ke < p || o.ke > q), o.daerahRaja] : o.bahaya;
   if (jbk) { const [p, q, t] = jbk, L = s > 0 ? [b + p, b + q] : [b - q, b - p]; o.jebakan = { kiri: L[0], kanan: L[1], batas: t, bawah: t + ATURAN.tubuhJebakan }; }
   if (bt) { const [p, q, t0, t1] = bt; o.batu = { kiri: s > 0 ? b + p : b - q, kanan: s > 0 ? b + q : b - p, bawah: t0, atas: t1 }; }
   o.terbang = !!S.terbang; if (o.tukik) { o.daerahRaja = null; o.bahayaKatana = o.bahaya; } o.sapu = !!S.sapu; if (o.sapu) { o.daerahRaja = null; o.bahayaKatana = o.bahaya; }
+  if (T) o.pulau = T.filter(t => !t.atas).map(t => [t.kiri, t.kanan]);   // tebing setinggi lantai; mendarat di antaranya = jatuh ke jurang
   o.teguh = !!S.teguh; if (PULAU.includes(S.fase)) { const K = ATURAN.pulau, L = S.jatuh ? [[-K.kaki, K.kaki], [ix + 2 - K.depan, ix + 2 + K.depan]] : [[-K.kaki, K.kaki], [ix - K.depan, ix + K.belakang], ...(o.gerak && !o.terbang ? [[dr - 1.25, dr + 1.25]] : [])].sort((a, b) => a[0] - b[0]), Z = []; for (const [p, q] of L) { const e = Z[Z.length - 1]; if (e && p - e[1] < 0.75) e[1] = Math.max(e[1], q); else Z.push([p, q]); } o.pulau = Z.map(([p, q]) => s > 0 ? [b + p, b + q] : [b - q, b - p]); }
   const c = k => [bx - (s > 0 ? k[2] : -k[0]), o.bayangan.y + k[1], bx - (s > 0 ? k[0] : -k[2]), o.bayangan.y + k[3]], r = ATURAN.inti;
   o.kebal = (P.kebal || []).map(c); o.badan = P.badan.map(c); o.kotakInti = [inti[0] - r, iy - r, inti[0] + r, iy + r];
   return o;
+}
+/* Tebing di x, paling sedikit m kotak dari tepinya */
+const diTebing = (T, x, m = 0) => T.find(t => x > t.kiri + m - 1e-6 && x < t.kanan - m + 1e-6) || null;
+/* k = tinggi tebing pendekar, e = tinggi dasar serangan musuh. Musuh yang berdiri memakai tebingnya sendiri; musuh yang terbang menyesuaikan dengan pendekar. null = tidak muat */
+function dasarTebing(S, P, T, b, s, [ix, dr, kt]) {
+  const p = diTebing(T, b, 0.2); if (!p) return null; const k = p.atas, maks = Math.max(...S.kaki), min = Math.max(0, k - maks); if (S.terbang) return { k, e: min }; if (S.sapu && S.ke !== undefined) return { k, e: k };
+  const t = S.ke === undefined ? diTebing(T, b + s * ix + s * P.inti[0], 0.6) : diTebing(T, b + s * dr, 0.6); if (!t) return null; const n = k - t.atas; if (S.ke !== undefined) return { k, e: Math.max(min, Math.min(k + 1, t.atas)) }; return n > maks || n < (S.sapu ? 0 : -1) ? null : { k, e: t.atas };
+}
+/* Tubuh musuh, jalur terbangnya, dan batu melayangnya tidak menembus tebing */
+function lewatTebing(o, T) {
+  const naik = (x, y, l) => T.every(t => x + l < t.kiri || x - l > t.kanan || y > t.atas - 0.2); if (!naik(o.bayangan.x, o.bayangan.y, 0.6)) return false;
+  if (o.gerak) for (let v = 0; v <= 1.001; v += 0.05) if (!naik(o.dari + (o.ke - o.dari) * v, o.tinggi(v), 0.2)) return false;
+  const B = o.medan[o.medan.length - 1]; if (o.bentuk.batu || o.S.batu && o.bentuk.batu !== null) return T.every(t => t.kanan < B.kiri || t.kiri > B.kanan || (B.bawah ? t.atas < B.bawah - 1.3 : t.atas < B.atas)); return true;
 }
 /* Tinggi pijakan di x: permukaan teratas yang tidak lebih tinggi dari maks */
 const permukaan = (medan, x, maks = 99) => (medan || []).reduce((t, m) => x > m.kiri - 1e-6 && x < m.kanan + 1e-6 && m.atas <= maks + 1e-6 && m.atas > t ? m.atas : t, 0);
@@ -277,13 +295,13 @@ function pilihKaki(id, k, umur, x, lama, boleh, acak = Math.random) {
 /* Reaksi marah boss di fase itu: { n: banyak satuan, d: arah (-1 kiri, 1 kanan), ke: tempat baru pendekar, boss: tempat boss saat marah, pindah: boss berpindah sisi dulu }; null bila musuh ini tidak punya.
    lama = jejakAkar() serangan yang mengenai titik lemah, terbaru di depan. Tempat yang membuat persamaan terbaru bisa dipakai lagi dihindari, lalu yang membuat persamaan sebelumnya bisa dipakai lagi.
    Seperti terpental, dorongannya tidak membawa pendekar menjauh melewati dekatOrigin. Bila arah biasanya tidak punya tempat yang baik, boss berpindah ke sisi lain dulu. */
-function dorongMarah(fase, x, xr, s, lama = [], boleh = Object.keys(ATURAN.senjata), acak = Math.random, tiru = fase) {   // tiru = fase boss yang reaksinya ditiru (Echo)
-  const K = ATURAN.marah, M = K[tiru]; if (!M) return null; const kaki = bertingkat(fase) ? [...new Set(URUTAN[fase].flatMap(id => SERANGAN[id].kaki))] : [null];   // ketinggian yang mungkin di giliran berikutnya; null = berdiri di akar
+function dorongMarah(fase, x, xr, s, lama = [], boleh = Object.keys(ATURAN.senjata), acak = Math.random, tiru = fase, tinggi = null) {   // tiru = fase boss yang reaksinya ditiru (Echo)
+  const K = ATURAN.marah, M = K[tiru]; if (!M) return null; const semua = bertingkat(fase) ? [...new Set(URUTAN[fase].flatMap(id => SERANGAN[id].kaki))] : [null];   // ketinggian yang mungkin di giliran berikutnya; null = berdiri di akar
   const jauh = Math.sign(x - xr) || -s, B = Math.floor(ATURAN.arena), biasa = M.arah === 'jauh' ? jauh : -jauh, L = [];
-  for (const d of [-1, 1]) for (let n = M.satuan[0]; n <= M.satuan[1]; n++) { const t = x + d * n; if (Math.abs(t) > B || Math.abs(t) > ATURAN.dekatOrigin && Math.abs(t) >= Math.abs(x)) continue;
+  for (const d of [-1, 1]) for (let n = M.satuan[0]; n <= M.satuan[1]; n++) { const t = x + d * n; if (tinggi && tinggi(t) === null || Math.abs(t) > B || Math.abs(t) > ATURAN.dekatOrigin && Math.abs(t) >= Math.abs(x)) continue;
     const pindah = M.arah !== 'acak' && (d !== biasa || M.arah === 'dekat' && n > Math.abs(x - xr) - 1);   // yang tertarik berhenti sebelum menyentuh boss
-    L.push({ d, n, pindah, nilai: lama.reduce((v, e, i) => v + kaki.filter(k => bisaDiulang(e, t, boleh, k)).length / kaki.length * (i ? 1 : 100), 0) + (pindah ? 10 : 0) }); }
-  const min = Math.min(...L.map(l => l.nilai)), C = L.filter(l => l.nilai === min), { d, n, pindah } = C[Math.min(C.length - 1, Math.floor(acak() * C.length))];
+    L.push({ d, n, pindah, nilai: lama.reduce((v, e, i, _, kaki = tinggi ? [tinggi(t)] : semua) => v + kaki.filter(k => bisaDiulang(e, t, boleh, k)).length / kaki.length * (i ? 1 : 100), 0) + (pindah ? 10 : 0) }); }
+  if (!L.length) return null; const min = Math.min(...L.map(l => l.nilai)), C = L.filter(l => l.nilai === min), { d, n, pindah } = C[Math.min(C.length - 1, Math.floor(acak() * C.length))];
   /* Twin Gust: jumlah kedua hembusan = d * n; keduanya bilangan bulat, tidak nol, dan tidak melewati tepi arena */
   let dua = null; if (M.dua) { const A = []; for (let i = -M.tiap; i <= M.tiap; i++) { const j = d * n - i; if (i && j && Math.abs(j) <= M.tiap && Math.abs(x + i) <= B) A.push([i, j]); } dua = A[Math.min(A.length - 1, Math.floor(acak() * A.length))]; }
   return { nama: M.nama, n, d, dua, ke: x + d * n, pindah, boss: pindah ? Math.max(-B, Math.min(B, x + (M.arah === 'dekat' ? d : -d) * K.jarak)) : xr };
@@ -402,7 +420,7 @@ const pilihanYp = y0 => y0 ? [y0 + 0.25, ...NILAI_YP.filter(y => y > y0 + 0.3), 
 /* Soal terpandu bentuk puncak: satu titik puncak yang kena (titik lemah bila bisa) dengan nilai a yang sederhana. */
 function panduPuncak(o, w) {
   const x0 = asal(w, o), y0 = tinggiAsal(w, o); let best = null;
-  for (let xp = o.h - 7; xp <= o.h + 7; xp++) for (const yp of o.puncakan ? pilihanYp(y0) : NILAI_YP) { const A = xp === x0 ? null : aPuncak(xp, yp, x0, y0); if (!A || o.puncakan && A[1] > 50) continue; const j = nilai([-A[0] / A[1], xp, yp], w, o).jenis; if (j !== 'inti' && j !== 'badan') continue;
+  for (let xp = o.h - 7; xp <= o.h + 7; xp++) for (const yp of o.puncakan ? pilihanYp(y0) : NILAI_YP) { const A = xp === x0 ? null : aPuncak(xp, yp, x0, y0); if (!A || o.puncakan && A[1] > 50) continue; const { jenis: j, lava } = nilai([-A[0] / A[1], xp, yp], w, o); if (lava && o.tebing || j !== 'inti' && j !== 'badan') continue;
     const k = +(j === 'inti'), skor = k * 100 - (xp === o.inti[0] && yp === o.inti[1] ? 0 : 10) - A[1] - A[0] * 0.5 - (Number.isInteger(yp) ? 0 : 2) - Math.abs(xp - o.inti[0]) * 3; if (!best || skor > best.skor) best = { xp, yp, A, skor, k, b: 1 - k }; }
   return best;
 }
@@ -430,9 +448,9 @@ function keSatuan([A, p, q], bentuk, K) { if (K === SKALA1) return [A, p, q]; co
 /* Persamaan wajar (dalam kotak, bentuk asal senjatanya) yang mengenai titik lemah dan mendarat di pulau; untuk staff yang tidak bisa berpuncak di titik lemah: di tubuh. Dihitung sekali per bentuk serangan, relatif terhadap kaki pendekar. */
 const YP4 = [...new Set([...Array(26)].flatMap((_, i) => [(i + 1) / 4, (i + 1) / 3]).filter(v => v <= 6.5))], JAWAB = {};
 function jawaban(o, w) {
-  const kunci = [o.id, o.v, o.k, w].join('|'), b = Math.round(o.h), geser = ([a, p, q]) => pakaiPuncak(w, o) ? [a, b + o.s * p, q] : [a, b + o.s * p, b + o.s * q];
-  if (!JAWAB[kunci]) { const z = situasi(o.id, 0, 1, o.v, null, o.k), x0 = asal(w, z), y0 = tinggiAsal(w, z), [ix, iy] = z.inti, L = [], uji = P => { const r = nilai(P, w, z); if (!r.gagal && !r.lava && !r.kecil && (r.jenis === 'inti' || w === 'staff' && r.jenis === 'badan')) L.push([P, r.jenis]); };
-    if (pakaiPuncak(w, z)) { for (let xp = -9; xp <= 9; xp++) if (xp !== x0) for (const yp of YP4) if (yp > y0 + 0.2) uji([-(yp - y0) / (xp - x0) ** 2, xp, yp]); }
+  const b = Math.round(o.h), T = o.tebing && o.tebing.map(t => o.s > 0 ? { kiri: rapi(t.kiri - b), kanan: rapi(t.kanan - b), atas: t.atas } : { kiri: rapi(b - t.kanan), kanan: rapi(b - t.kiri), atas: t.atas }), kunci = [o.id, o.v, o.k, w, T ? T.map(t => [t.kiri, t.kanan, t.atas]).join() : ''].join('|'), geser = ([a, p, q]) => pakaiPuncak(w, o) ? [a, b + o.s * p, q] : [a, b + o.s * p, b + o.s * q];
+  if (!JAWAB[kunci]) { const z = situasi(o.id, 0, 1, o.v, null, o.k, T); if (!z) return JAWAB[kunci] = []; const x0 = asal(w, z), y0 = tinggiAsal(w, z), [ix, iy] = z.inti, L = [], kena = P => { if (!pakaiPuncak(w, z)) return true; const [a, p, q] = P, f = x => a * (x - p) ** 2 + q, [u, t, U, t1] = z.kotakInti; if (w === 'staff') return p > u - E6 && p < U + E6 && q > t - E6 && q < t1 + E6; const F = [f(u), f(U), ...(p > u && p < U ? [q] : [])]; return Math.max(...F) > t - 0.01 && Math.min(...F) < t1 + 0.01; }, uji = P => { const r = nilai(P, w, z); if (!r.gagal && !r.lava && !r.kecil && (r.jenis === 'inti' || w === 'staff' && r.jenis === 'badan')) L.push([P, r.jenis]); };
+    if (pakaiPuncak(w, z)) for (const cepat of w === 'staff' ? [true, false] : [true]) { if (!cepat && L.length) break; for (let xp = -9; xp <= 9; xp++) if (xp !== x0) for (const yp of YP4) if (yp > y0 + 0.2) { const P = [-(yp - y0) / (xp - x0) ** 2, xp, yp]; if (!cepat || kena(P)) uji(P); } }
     else for (let q = x0 + 2; q <= x0 + 10; q++) { const v = (ix - x0) * (q - ix), A = new Set(NILAI_A.map(([m, n]) => m / n)); if (v > 0) A.add(iy / v); for (const a of A) uji([-a, x0, q]); }
     JAWAB[kunci] = L.some(l => l[1] === 'inti') ? L.filter(l => l[1] === 'inti') : L; }
   return JAWAB[kunci].map(([P]) => geser(P));
@@ -496,4 +514,26 @@ function jadwalLembah(r, w, o) {
     if (kotakRaja(o, z).some(b => dlm([b[0] + 0.15, b[1] + 0.15, b[2] - 0.15, b[3] - 0.15], x, y))) { Object.assign(r, { jenis: 'badan', serempet: true, x, y, sKena: s }); break; } }
   j.kontak = Math.max(j.mulai + (r.jenis === 'lewat' ? r.sAkhir : r.sKena) * c, r.jenis === 'lewat' ? kontak : 0); j.sampai = j.mulai + r.sAkhir * c; return j;
 }
-if (typeof module !== 'undefined') module.exports = { GEMA, LEVEL4, PULAU, faseAsli, bertingkat, asalPuncak, SKALA1, keKotak, keSatuan, jawaban, penyebut, jawabanBulat, muatSkala, pilihSkala, titikAsal4, diPulau, pilihBentuk, jejakBaru, samaBanyak, lintasanInti, pengaliLembah, nilaiLembah, letakLembah, jadwalLembah, kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, LEVEL3, levelFase, ultimateBoleh, kenaBatu, senjataBoleh, kenaJebakan, situasi, asal, nilai, keUmum, nilaiUmum, waktu, jadwal, letakRaja, waktuRaja, lamaGerak, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dorongMarah, jejakAkar, bisaDiulang, pilihKaki, permukaan, pakaiPuncak, tinggiAsal, pilihanYp, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };
+/* Senjata yang dipegang, dan paling sedikit `cukup` senjata, punya jawaban ke titik lemah yang tidak berakhir di jurang */
+const amanTebing = (o, boleh, pegang) => { const ada = w => jawaban(o, w).some(P => { const r = nilai(P, w, o); return !r.gagal && !r.lava; }); return ada(pegang) && boleh.filter(ada).length >= Math.min(boleh.length, ATURAN.tebing.cukup); };
+/* ---------- Tata letak tebing (aturan j: berubah tiap 2 giliran) ---------- */
+/* Satu tata letak acak dengan pendekar di x setinggi k, dan tebing setinggi e di tiap tempat yang dibutuhkan musuh (perlu = [[x, e], ...]). null bila tidak muat */
+function buatTebing(x, k, perlu, acak = Math.random) {
+  const K = ATURAN.tebing, B = ATURAN.arena + 0.5, r = ([a, b]) => Math.round((a + (b - a) * acak()) * 4) / 4, T = [], j0 = 0.75;
+  const taruh = (x, atas) => { const ada = T.find(t => x > t.kiri - 1 && x < t.kanan + 1); if (ada) { if (ada.atas !== atas) return false; ada.kiri = Math.min(ada.kiri, x - 1); ada.kanan = Math.max(ada.kanan, x + 1); return true; } const l = r(K.lebar), g = 1 + (l - 2) * acak(), t = { kiri: Math.round((x - g) * 4) / 4, kanan: Math.round((x - g + l) * 4) / 4, atas };
+    for (const o of T) { if (o.kiri > x) t.kanan = Math.min(t.kanan, o.kiri - j0); else t.kiri = Math.max(t.kiri, o.kanan + j0); } if (x - t.kiri < 0.75 || t.kanan - x < 0.75) return false; T.push(t); return true; };
+  if (!taruh(x, k)) return null; for (const [xm, e] of perlu) if (Math.abs(xm) < B && !taruh(xm, e)) return null;
+  const isi = (a, b) => { for (let y = a + r(K.jurang); ;) { const l = Math.min(r(K.lebar), b - 1 - y); if (l < K.lebar[0]) break; T.push({ kiri: Math.round(y * 4) / 4, kanan: Math.round((y + l) * 4) / 4, atas: K.tinggi[Math.floor(acak() * K.tinggi.length)] }); y += l + r(K.jurang); } };
+  T.sort((a, b) => a.kiri - b.kiri); if (T.some((t, i) => i && t.kiri - T[i - 1].kanan < j0)) return null; const S = [...T]; isi(-B - 3, S[0].kiri); S.forEach((t, i) => isi(t.kanan, S[i + 1]?.kiri ?? B + 3)); return T.sort((a, b) => a.kiri - b.kiri);
+}
+/* Serangan dan tata letak untuk giliran ini. ids = serangan yang dicoba berurutan; lama = { T, umur } tata letak yang masih berdiri; uji(daftar situasi) = pilihan yang boleh dipakai (kosong bila tidak ada).
+   Selama umurnya belum `tiap` giliran, tata letak lama dipakai lagi bila masih ada serangan yang muat. Hasilnya { id, T, baru, hasil: keluaran uji } */
+function pilihTebing(ids, x, dasar, sisi, lama, uji, nilaiKaki = () => 0, acak = Math.random) {
+  const K = ATURAN.tebing, V = (id, s, T) => SERANGAN[id].inti.map((_, v) => situasi(id, x, s, v, null, 0, T)).filter(Boolean), coba = (id, s, T) => { const L = V(id, s, T); return L.length ? uji(L) : null; };
+  if (lama && lama.umur < K.tiap && diTebing(lama.T, x, 0.2)?.atas === dasar) for (const id of ids) for (const s of [sisi, -sisi]) { const hasil = coba(id, s, lama.T); if (hasil) return { id, T: lama.T, baru: false, hasil }; }
+  for (const id of ids) { const S = SERANGAN[id], maks = Math.max(...S.kaki); for (let n = 0; n < 60; n++) {
+    const s = n % 4 < 3 ? sisi : -sisi, k = K.tinggi.map(t => ({ t, n: nilaiKaki(t) + (t === dasar ? 1.5 : 0) + acak() * 3 })).sort((a, b) => a.n - b.n)[0].t, v = Math.floor(acak() * S.inti.length), [ix, , dr = S.dari, kt = S.ke, X = {}] = S.inti[v], P = _P[X.pose || S.pose], ac = L => L[Math.floor(acak() * L.length)], E = K.tinggi.filter(e => k - e <= maks && k - e >= (S.sapu ? 0 : -1)), e = E.length ? ac(E) : k;
+    const perlu = S.terbang ? [] : S.ke === undefined ? [[x + s * (ix + P.inti[0]), e]] : [[x + s * kt, S.sapu ? k : Math.abs(kt) < 1 ? k : e], ...(S.sapu ? [] : [[x + s * dr, e]])], T = buatTebing(x, k, perlu, acak); if (!T) continue; const hasil = coba(id, s, T); if (hasil) return { id, T, baru: true, hasil }; } }
+  return null;
+}
+if (typeof module !== 'undefined') module.exports = { amanTebing, diTebing, buatTebing, pilihTebing, GEMA, LEVEL4, PULAU, faseAsli, bertingkat, asalPuncak, SKALA1, keKotak, keSatuan, jawaban, penyebut, jawabanBulat, muatSkala, pilihSkala, titikAsal4, diPulau, pilihBentuk, jejakBaru, samaBanyak, lintasanInti, pengaliLembah, nilaiLembah, letakLembah, jadwalLembah, kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, LEVEL3, levelFase, ultimateBoleh, kenaBatu, senjataBoleh, kenaJebakan, situasi, asal, nilai, keUmum, nilaiUmum, waktu, jadwal, letakRaja, waktuRaja, lamaGerak, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dorongMarah, jejakAkar, bisaDiulang, pilihKaki, permukaan, pakaiPuncak, tinggiAsal, pilihanYp, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };
