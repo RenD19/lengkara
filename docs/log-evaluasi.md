@@ -289,4 +289,24 @@ Jadi prediksi "a besar tidak selalu menang" tidak berlaku lagi. Yang membatasi s
 
 1.912 situasi: 0 kontak tidak selaras. Halaman lolos di 1366x700, 360x670, dan 820x1080.
 
+### Interval damage penuh (2026-12-28)
+
+j: "Damagenya mengecil saat a makin besar.. Berikan interval untuk damage penuh". Terpasang: penuh bila 0 < a ≤ 1, di atasnya dikali 1/a, paling kecil 30% (`ATURAN.lembah.penuh`, `sisa`).
+
+Persen dari 1.912 situasi yang punya jawaban titik lemah di dalam interval (akar kelipatan setengah; staff puncak x bulat), dan persen yang kena bila a = batas dan akar kedua hanya ditaruh di bawah titik lemah:
+
+| Batas interval | Katana | Crossbow | Staff | Asal: katana | Asal: crossbow |
+|---|---|---|---|---|---|
+| 0,5 | 92% | 73% | 43% | 4% | 4% |
+| 1 (dipilih) | 100% | 92% | 49% | 35% | 20% |
+| 2 | 100% | 92% | 58% | 56% | 43% |
+| 4 | 100% | 98% | 72% | 92% | 73% |
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Menghitung a kembali perlu | Siswa yang selalu menulis a = 10: Level 1 10,1 / 15,0 / 23,5 dan Level 2 11,5 / 15,2 / 22,1 giliran; dengan a yang dihitung 10,1 / 14,2 / 21,0 dan 11,5 / 14,9 / 21,5 (120 permainan) | sesuai simulasi |
+| a besar di bawah serangan biasa | Katana a = 10 memberi 13 di titik lemah, serangan biasa 32 | sesuai |
+| Ada situasi tanpa jawaban di dalam interval | Katana 0%, crossbow 8%, staff 51%, karena a staff ditentukan oleh puncak dan kristal | staff perlu dipantau |
+| Tulisan terlalu penuh di ponsel | Muat di 360x670, 820x1080, dan 1366x700 | sesuai, vivo Y21 belum |
+
 Skrip: `CURAM=10` di `skrip/combo.js`, `skrip/uji-lembah.js [id]`, `skrip/uji-lembah-halaman.js`, `skrip/combo.js` dengan `LEMBAH=1` atau `2`.

@@ -35,8 +35,9 @@ const ATURAN = {
   charge: 20, chargeMaks: 40, ultimate: 30, damageJatuh: 6, waktuHitung: 9,
   combo: 3,                              // banyak slot combo (aturan j): sebanyak ini bentuk lintasan berbeda yang mengenai titik lemah membuka ULTIMATE
   /* Serangan lewat bawah tanah, dipakai bila a > 0 (permintaan j). slot = isi combo yang dipakai (aturan j); tambah = damage di atas nilai titik lemah / tubuh senjatanya, untuk semua senjata (sepertiga ULTIMATE, jadi satu slot sama nilainya di keduanya);
-     titik terendahnya tidak dibatasi (aturan j); lihat = pilihan kedalaman arena yang terlihat, dan di bawah pilihan terakhir perjalanannya dipersingkat menjadi paling lama `terpendam` kotak; atas = setinggi ini serangannya menghilang; cepat = ms per kotak lintasan */
-  lembah: { slot: 1, tambah: 10, lihat: [3.8, 6.8, 10.8], terpendam: 6, atas: 7, cepat: 85, nama: { katana: 'Rising Slash', crossbow: 'Burrow Shot', staff: 'Buried Meteor' } },
+     titik terendahnya tidak dibatasi (aturan j); lihat = pilihan kedalaman arena yang terlihat, dan di bawah pilihan terakhir perjalanannya dipersingkat menjadi paling lama `terpendam` kotak; atas = setinggi ini serangannya menghilang; cepat = ms per kotak lintasan;
+     penuh = a terbesar yang masih memberi damage penuh (permintaan j: interval damage penuh, lalu mengecil saat a makin besar). Di atasnya seluruh damage dikali penuh / a, paling kecil `sisa` */
+  lembah: { slot: 1, tambah: 10, penuh: 1, sisa: 0.3, lihat: [3.8, 6.8, 10.8], terpendam: 6, atas: 7, cepat: 85, nama: { katana: 'Rising Slash', crossbow: 'Burrow Shot', staff: 'Buried Meteor' } },
   bantuanSetelah: 2,                     // sekian giliran beruntun tanpa kena, satu atau dua nilai diisikan
 };
 /* SERANGAN RAJA. Jarak ditulis dari kaki pendekar (h), positif ke arah raja.
@@ -257,7 +258,7 @@ const adil = (o, boleh = ['katana', 'crossbow', 'staff']) => !!o && boleh.every(
    staff    = meteor berangkat dari ORB, meledak di titik terendah, lalu debrisnya naik mengikuti parabola. Tanpa lewat ORB: berangkat dari akar terdekat, damage kecil
    gagal: 'nol' | 'asal' | 'dalam' | 'arena' | 'akar'. Hasilnya memuat jalur = [[x, y, jarak tempuh], ...] dan sKena = jarak tempuh saat kena. Pendekar tidak berpindah. */
 function nilaiLembah([a, p, q], w, o) {
-  const K = ATURAN.lembah, st = w === 'staff', T = ATURAN.tolAwal, x0 = asal(w, o), yo = st ? ATURAN.senjata.staff.tinggi : 0, f = st ? x => a * (x - p) ** 2 + q : x => a * (x - p) * (x - q), h = { x0, xk: x0, yAwal: yo, lembah: true };
+  const K = ATURAN.lembah, st = w === 'staff', T = ATURAN.tolAwal, x0 = asal(w, o), yo = st ? ATURAN.senjata.staff.tinggi : 0, f = st ? x => a * (x - p) ** 2 + q : x => a * (x - p) * (x - q), h = { x0, xk: x0, yAwal: yo, lembah: true, a };
   const bawah = st ? [p, q] : [(p + q) / 2, f((p + q) / 2)], diP = Math.abs(p - x0) <= T, diQ = Math.abs(q - x0) <= T; let xa = x0, kecil = false;
   if (!st && !diP && !diQ) return { ...h, gagal: 'asal', y0: f(x0) };
   if (st && (diP || Math.abs(f(x0) - yo) > T)) { if (q >= -0.05) return { ...h, gagal: 'akar', y0: f(x0) }; kecil = true; xa = p - (diP ? o.s : Math.sign(p - x0)) * Math.sqrt(-q / a); }
@@ -280,6 +281,8 @@ function nilaiLembah([a, p, q], w, o) {
     if (dlm(o.kotakInti, u, v)) { r.diPuncak = false; return kena('inti', t); } if (r.jenis === 'lewat' && badan(u, v)) kena('badan', t); }
   return r;
 }
+/* Pengali damage serangan a > 0: 1 di dalam interval 0 < a <= penuh. kecil = lintasan staff tidak melewati ORB; yang berlaku pengali yang lebih kecil, tidak dikalikan dua kali */
+function pengaliLembah(a, kecil) { const K = ATURAN.lembah; return Math.min(a > K.penuh + E6 ? Math.max(K.sisa, K.penuh / a) : 1, kecil ? ATURAN.senjata.staff.orbMeleset : 1); }
 /* Letak kepala serangan setelah menempuh jarak s */
 function letakLembah(r, s) { const J = r.jalur; let a = 0, b = J.length - 1; while (a < b) { const m = (a + b) >> 1; if (J[m][2] < s) a = m + 1; else b = m; } return J[a]; }
 /* Sama seperti jadwal(): serangan dan musuh bertemu di bayangan pada saat yang sama; lintasan yang meleset dari bayangan tetapi menyentuh musuh yang bergerak dihitung kena tubuh. */
@@ -290,4 +293,4 @@ function jadwalLembah(r, w, o) {
     if (kotakRaja(o, z).some(b => dlm([b[0] + 0.15, b[1] + 0.15, b[2] - 0.15, b[3] - 0.15], x, y))) { Object.assign(r, { jenis: 'badan', serempet: true, x, y, sKena: s }); break; } }
   j.kontak = Math.max(j.mulai + (r.jenis === 'lewat' ? r.sAkhir : r.sKena) * c, r.jenis === 'lewat' ? kontak : 0); j.sampai = j.mulai + r.sAkhir * c; return j;
 }
-if (typeof module !== 'undefined') module.exports = { nilaiLembah, letakLembah, jadwalLembah, kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, senjataBoleh, kenaJebakan, situasi, asal, nilai, waktu, jadwal, letakRaja, waktuRaja, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };
+if (typeof module !== 'undefined') module.exports = { pengaliLembah, nilaiLembah, letakLembah, jadwalLembah, kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, senjataBoleh, kenaJebakan, situasi, asal, nilai, waktu, jadwal, letakRaja, waktuRaja, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };

@@ -19,11 +19,11 @@ function tabel(o, v) { const k = [o.id, o.h, o.s, v].join(); if (tab.has(k)) ret
     if (w === 'staff') { const yp = R.NILAI_YP[i], x0 = c ? o.h : R.asal(w, o), a = yp && q !== x0 && R.aPuncak(q, yp, x0, c ? 0 : 1); if (!a) continue; P = [-a[0] / a[1], q, yp]; }
     const e = hasil(o, P, w, c ? 'charge' : 'serang'); if (e) L[`${t},${i},${q}`] = e; } }); 
   if (LEMBAH) for (const t of W.map(t => t.toUpperCase())) NA.forEach(([m, n], i) => { for (let q = Math.round(o.h) - 9; q <= Math.round(o.h) + 9; q++) { const w = NW[t], x0 = R.asal(w, o), yp = [-0.5, -1, -1.5, -2, -2.5, -3, -3.5, -4, -5, -6][i]; if (q === x0 || w === 'staff' && !yp) continue;
-    const r = R.nilai(w === 'staff' ? [(1 - yp) / (q - x0) ** 2, q, yp] : [CURAM || m / n, x0, q], w, o); if (r.gagal) continue; R.jadwalLembah(r, w, o); L[`${t},${i},${q}`] = { j: r.jenis, x: o.h, sk: R.kenaSapu(o, r), b: !o.sapu && R.dalamBahaya(o, o.h, ''), tanda: w === 'crossbow' && !!R.penanda(o) }; } });
+    const r = R.nilai(w === 'staff' ? [(1 - yp) / (q - x0) ** 2, q, yp] : [CURAM || m / n, x0, q], w, o); if (r.gagal) continue; R.jadwalLembah(r, w, o); L[`${t},${i},${q}`] = { m: R.pengaliLembah(r.a), j: r.jenis, x: o.h, sk: R.kenaSapu(o, r), b: !o.sapu && R.dalamBahaya(o, o.h, ''), tanda: w === 'crossbow' && !!R.penanda(o) }; } });
   tab.set(k, L); return L; }
 function akibat(t, e, sim, D) { const z = { beri: 0, luka: (e.jt ? A.damageJatuh : 0) + (e.sk ? D : 0), tebas: e.hj ? A.tebas.soal : 0, hindar: e.b ? 2 : 0, kena: false, simpan: 0 }, w = S[NW[t]];
   if (t === 'c') { if (e.j === 'charge') z.simpan = A.charge; return z; }
-  if (t !== t.toLowerCase()) { z.kena = e.j === 'inti' || e.j === 'badan'; if (z.kena) z.beri = Math.round((w[e.j] + A.lembah.tambah + sim) * (e.kecil ? w.orbMeleset : 1)); if (e.j === 'inti') z.hindar = 0; if (e.tanda) z.beri += A.penanda; return z; }
+  if (t !== t.toLowerCase()) { z.kena = e.j === 'inti' || e.j === 'badan'; if (z.kena) z.beri = Math.round((w[e.j] + A.lembah.tambah + sim) * Math.min(e.m, e.kecil ? w.orbMeleset : 1)); if (e.j === 'inti') z.hindar = 0; if (e.tanda) z.beri += A.penanda; return z; }
   if (e.j === 'inti') { z.beri = w.inti + sim; z.hindar = 0; } else if (e.j === 'badan') { z.beri = w.badan + sim; if (t === 'k') { z.luka += bal; if (e.tp) z.hindar = 0; } } else if (e.j === 'lintas') z.beri = w.lintas + sim; else if (e.j === 'tebas') z.beri = sim; else if (e.tp) { z.luka += A.tebas.tertimpa; z.hindar = 0; z.timpa = true; }
   z.kena = ['inti', 'badan', 'lintas', 'tebas'].includes(e.j); if (e.kecil) z.beri = Math.round(z.beri * w.orbMeleset); if (e.tanda) z.beri += A.penanda; return z; }
 const salah = (i, q) => [[i - 1, q], [i + 1, q], [i - 2, q], [i + 2, q], [i, q - 1], [i, q + 1], [i, q - 2], [i, q + 2]];

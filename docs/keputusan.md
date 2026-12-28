@@ -71,6 +71,7 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | 28 Des 12.25 | Katana: "Serangan katana dari akar tetap melanjutkan grafik persamaan. Namun dalam bentuk tebasan" (menggantikan garis lurus ke atas) |
 | 28 Des 12.25 | "Ganti cost nya menjadi 1 charge combo saja. Combo tetap max 3" (menggantikan 4 slot dan biaya 2) |
 | 28 Des 12.40 | "Titik terendah paling dalam tidak perlu diatur." (batas y = −6 dihapus) |
+| 28 Des 13.54 | "Damagenya mengecil saat a makin besar.. Berikan interval untuk damage penuh" |
 
 ## Aturan dari game sebelumnya yang masih dipakai di purwarupa
 
