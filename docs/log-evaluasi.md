@@ -364,7 +364,7 @@ Permintaan j ada di [keputusan.md](keputusan.md). Pilihan ganda dibatalkan sebel
 | Prediksi (briefing) | Hasil (simulasi atau uji halaman) | Status |
 |---|---|---|
 | Menggeser angka tanpa menghitung tidak lagi menguntungkan | Siswa penggeser kena titik lemah 78% dalam 10 kali coba dengan grafik langsung, 31% dalam 2 kali lihat. Melawan Goblin Shaman (giliran sampai menang): grafik langsung 9,6, dibatasi 13,0, siswa yang menghitung (benar 60%) 10,5. Simulasi membatasi sejak giliran pertama | ✅ simulasi |
-| Siswa lemah lebih sering meleset saat grafik dibatasi | Penggeser tumbang 0,14 kali melawan shaman, sebelumnya 0. Grafik langsung yang kembali setelah 2 kali meleset tidak ikut dihitung | ⏳ siswa |
+| Siswa lemah lebih sering meleset saat grafik dibatasi | Belum diukur. Simulasi hanya menunjukkan penggeser butuh lebih banyak giliran (baris di atas) | ⏳ siswa |
 | Panel lebih tinggi di ponsel | Arena 360x670 turun dari 341 ke 308 px saat penjelasan tombol muncul; semua muat tanpa gulir | ✅ |
 | Bentuk umum: angka staff bisa rumit | a, b, c bulat tersedia di 67% (katana, Level 1) dan 88% (katana, Level 2) situasi, tetapi hanya 21% untuk staff. Pada 24% situasi staff, penyebut terkecilnya lebih dari 9 | ⚠️ |
 | Tiga pecahan sebaris di ponsel | Muat di 360x670 untuk ketiga senjata pada situasi yang diuji | ✅ |
