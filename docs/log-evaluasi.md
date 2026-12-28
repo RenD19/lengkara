@@ -544,3 +544,27 @@ Goblin Shaman saja (600 permainan), siswa lemah: 14,2 menjadi 15,8 giliran, tumb
 | Siswa lemah lebih lama di Level 1 | 3 giliran lebih lama bila combo tidak dipakai; hilang bila serangan bawah tanah dipakai | sesuai simulasi |
 | Siswa mencoba a positif di Level 1 | Belum terukur | ⏳ siswa |
 | Bingung saat combo penuh tanpa tombol | Pesannya menunjuk serangan bawah tanah | ⏳ siswa |
+
+## Perubahan 2026-12-29: Level 4, Kawah Mahkota
+
+Permintaan j: "Tambahkan level 4 dan ingat kembali ciri khas tiap level. Kaji untuk sistem sekarang". Hanya di versi coba.
+
+Ciri khas: Level 1 akar dan satu titik; Level 2 akar negatif dan dua fase; Level 3 titik puncak dan pijakan bertingkat; Level 4 bentuk umum, skala yang berubah, dan titik asal yang berpindah.
+
+| Dimensi | Prediksi (briefing) | Hasil (simulasi dan main otomatis, bukan siswa) | Status |
+|---|---|---|---|
+| Konsep | Menguat: tiga bentuk bertemu di bentuk umum | Bentuk akar dan puncak sama-sama dipakai lalu dijabarkan; tiap pertarungan memakai yang sesuai boss aslinya | ⏳ siswa |
+| Beban kognitif | Paling tinggi dari semua level | Nilai \|c\| sering 60 sampai 240, terbesar sekitar 330. Giliran pertama hanya c | ⚠️ ⏳ siswa |
+| Hitung cepat | Mengecil | Main otomatis: 2 sampai 21 soal hitung per 15 sampai 27 giliran | ✅ |
+| Pertarungan terlalu panjang | Mungkin | Lemah sampai kuat: tiap gema 4 sampai 6 giliran, Ren 9 sampai 12 giliran. Siswa lemah tumbang 0,5 kali melawan Ren | ✅ simulasi |
+| Salah menjabarkan | Sering untuk siswa lemah | Simulasi mengandaikan siswa lemah ditolak 0,6 sampai 0,7 kali per giliran; giliran tidak hilang dan jenis kekeliruan disebut di Mudah | ⏳ siswa |
+| Siswa membaca kotak, bukan angka sumbu | Risiko | Titik lemah dan kaki diberi label angka yang sudah memakai skala, jadi sumbu hanya perlu dibaca untuk memilih tempat mendarat. Risikonya kecil, tetapi latihan membaca skalanya juga berkurang | ⚠️ |
+| Skala mendatar | Tidak diprediksi | Semula 1 kotak = 1 satuan di 75 sampai 98% pergantian. Pemilihannya diubah: kini 50 sampai 60% di Gema Shaman dan Ren ksatria, 65 sampai 90% di pertarungan lain | ⚠️ |
+| Ponsel | Angka sumbu panjang, Ren berserk memenuhi layar | 360×670: tidak ada tulisan yang meluap; tubuh Ren berserk terpotong di tepi, titik lemahnya tetap terlihat | ✅ |
+| Level 1 sampai 3 | Tidak berubah | 241.350 serangan acak dinilai aturan lama dan baru: 0 beda | ✅ |
+
+Celah yang ikut dari Level 3: di Gema Wyvern dan dua wujud naga, menaruh titik puncak tepat di titik lemah hampir selalu kena. Kesulitannya pindah ke menjabarkan.
+
+Diukur di kelas: berapa kali salah menjabarkan (dicatat di layar akhir), berapa kali mendarat di lava, dan apakah siswa memakai angka sumbu saat memilih tempat mendarat.
+
+Alat: `skrip/uji-level4.js`, `skrip/seimbang-level4.js`, `skrip/foto-level4.js`, `skrip/bot.js`.

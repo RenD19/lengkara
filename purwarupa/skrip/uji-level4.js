@@ -1,0 +1,10 @@
+/* node uji-level4.js : memeriksa Level 4. Tiap bentuk serangan harus muncul dengan skala yang memberi ketiga senjata jawaban a, b, c bulat; ubah satuan bolak-balik harus tepat; jawaban itu harus kena dan bertemu musuh di bayangannya. */
+const R = require('../halaman/aturan.js'), W = Object.keys(R.ATURAN.senjata), T = []; let galat = 0;
+const PILIH = process.argv.slice(2);   // node uji-level4.js [fase ...]
+for (const f of R.LEVEL4.filter(f => !PILIH.length || PILIH.includes(f))) for (const id of R.URUTAN[f] || []) R.SERANGAN[id].inti.forEach((_, v) => { const n = { fase: f, id, bentuk: v, situasi: 0, muat: 0, skala: 0 }, B = Object.fromEntries(W.map(w => [w, 0])), sk = new Set(); let maks = 0;
+  for (let h = -4; h <= 4; h += 2) for (const s of [1, -1]) for (const k of R.SERANGAN[id].kaki || [0]) { const o = R.situasi(id, h, s, v, null, k); if (!o) continue; n.situasi++; let K = null, ada = 0; for (let c = 0; c < 3; c++) { K = R.pilihSkala(o, W, K); if (!K) break; ada = 1; sk.add(K.sx + ':' + K.sy + (K.oy ? '^' + K.oy : ''));
+    for (const w of W) { const L = R.jawabanBulat(o, w, K); B[w] += L.length; const { P, U, asal } = L[0], b = R.keKotak(U, 'umum', K), r = R.nilaiUmum(b, w, o), J = !r.gagal && R.jadwal(r, w, o), z = J && R.letakRaja(o, J.kontak - J.raja); maks = Math.max(maks, ...U.map(Math.abs));
+      if (r.gagal || !['inti', 'badan'].includes(r.jenis) || r.lava || Math.hypot(z.x - o.bayangan.x, z.y - o.bayangan.y) > 1e-6) { galat++; if (galat < 9) console.log('GAGAL', id, v, h, s, k, w, U, K, r.gagal || r.jenis, r.lava); }
+      const c1 = R.keKotak(asal, R.pakaiPuncak(w, o) ? 'puncak' : 'akar', K); if (c1.some((x, i) => Math.abs(x - P[i]) > 1e-6)) { galat++; console.log('GAGAL bolak-balik', id, c1, P); } } } n.muat += ada; }
+  n.skala = sk.size; for (const w of W) n[w] = n.muat ? +(B[w] / n.muat / 3).toFixed(1) : 0; n.maks = maks; T.push(n); });
+console.table(T); console.log('kolom senjata = rata-rata jawaban bulat yang mengenai titik lemah per situasi'); console.log('galat', galat); process.exit(+(galat > 0));

@@ -2,12 +2,12 @@
    Mudah: langkah 1 menulis bentuk asalnya (akar untuk katana dan crossbow, puncak untuk staff), langkah 2 menjabarkannya. Normal dan Sulit langsung a, b, c.
    Isian di G.E tetap satu tempat; persamaan() mengubahnya ke bentuk senjata, jadi serangan, combo, dan damage memakai aturan yang sama dengan mode rumus. */
 'use strict';
-const modeUmum = () => G.bentukSoal === 'umum' && G.fase !== 'latihan' && G.fase !== 'penutup' && !G.khusus, bertahap = () => modeUmum() && G.tingkat === 'mudah';
+const modeUmum = () => (G.bentukSoal === 'umum' || levelFase(G.fase) === 4) && G.fase !== 'latihan' && G.fase !== 'penutup' && !G.khusus, bertahap = () => modeUmum() && G.tingkat === 'mudah';
 const isiUmum = () => modeUmum() && (!bertahap() || G.langkah === 2), menulisAsal = () => bertahap() && G.langkah !== 2;   // yang sedang diisi: a, b, c atau bentuk asalnya
 const staffKah = () => G.senjata === 'staff', x2_ = '<i class="v">x</i><sup>2</sup>';
-/* Isian sekarang sebagai [a, p, q] bentuk senjata; tanpa akar nyata p dan q tidak ada */
-function persamaan() { const L = isian(); if (!isiUmum() || !L.every(Number.isFinite) || !L[0]) return L; const [a, b, c] = L; if (puncakKah()) return [a, -b / 2 / a, c - b * b / 4 / a]; const D = b * b - 4 * a * c, r = Math.sqrt(D); return D < 0 ? [a, NaN, NaN] : [a, (-b - r) / 2 / a, (-b + r) / 2 / a]; }
-const nilaiIsian = aksi => (isiUmum() ? nilaiUmum : nilai)(isian(), G.senjata, G.o, aksi);
+/* Isian sekarang (satuan) sebagai [a, p, q] bentuk senjata dalam kotak; tanpa akar nyata p dan q tidak ada */
+function persamaan() { const L = isian(); if (!isiUmum()) return keK(L); if (!L.every(Number.isFinite) || !L[0]) return L; const [a, b, c] = keK(L); if (puncakKah()) return [a, -b / 2 / a, c - b * b / 4 / a]; const D = b * b - 4 * a * c, r = Math.sqrt(D); return D < 0 ? [a, NaN, NaN] : [a, (-b - r) / 2 / a, (-b + r) / 2 / a]; }
+const nilaiIsian = aksi => (isiUmum() ? nilaiUmum : nilai)(keK(isian()), G.senjata, G.o, aksi);
 
 /* ---------- Tulisan ---------- */
 const suku = (v, x) => !v ? '' : ` ${v < 0 ? '−' : '+'} ${x && Math.abs(v) === 1 ? '' : tulis(Math.abs(v), false, 99)}${x}`;
@@ -18,8 +18,8 @@ const tombolAsal = () => `<button type="button" id="ubah" aria-label="Ubah bentu
 
 /* ---------- Langkah menjabarkan (Mudah) ---------- */
 function jabarkan() {   // dari langkah 1 ke langkah 2, hanya bila bentuk asalnya bisa berangkat
-  const L = isian(), r = nilai(L, G.senjata, G.o); if (L[0] > 0 && !cukupLembah()) return cobaLembah({ ...r, lembah: true }, 'serang');
-  if (r.gagal && (!staffKah() || nilai(L, 'staff', G.o, 'charge').gagal)) return gagalBerangkat(r, 'serang', L);
+  const L = isian(), K = keK(L), r = nilai(K, G.senjata, G.o); if (L[0] > 0 && !cukupLembah()) return cobaLembah({ ...r, lembah: true }, 'serang');
+  if (r.gagal && (!staffKah() || nilai(K, 'staff', G.o, 'charge').gagal)) return gagalBerangkat(r, 'serang', L);
   if (`${G.asal}` !== `${L}`) for (const k of BENTUK.umum) G.E[k] = kosongE(); G.asal = L; G.bukaAsal = G.buka; G.langkah = 2; G.buka = [...BENTUK.umum]; G.pilih = 'a'; G.segar = true; tampilRumus(); tampilAksi();
   kata(`<b class="biru">Sekarang jabarkan</b> menjadi ${NAMA.a}${x2_} + ${NAMA.b}${x_} + ${NAMA.c}.`, puncakKah() ? `Kuadratkan kurungnya, kalikan dengan ${NAMA.a}, lalu tambahkan ${NAMA.yp}.` : `Kalikan kedua kurungnya, lalu kalikan dengan ${NAMA.a}.`);
 }
@@ -40,7 +40,7 @@ function cobaUmum() {
 
 /* ---------- Bidikan ---------- */
 function bidikanUmum(terbuka) {   // hanya grafik dan tempat berangkat; akar tidak ditandai, karena itu yang harus dihitung siswa
-  const o = G.o, x0 = asal(G.senjata, o), [a, b, c] = isian(); G.selisih = null; G.bidik = null; G.crystal = G.senjata === 'crossbow' ? x0 : null;
+  const o = G.o, x0 = asal(G.senjata, o), [a, b, c] = keK(isian()); G.selisih = null; G.bidik = null; G.crystal = G.senjata === 'crossbow' ? x0 : null;
   G.titik = titikAsal();
   if (terbuka || !grafikTampil() || !lengkap() || !a) return; const f = x => a * x * x + b * x + c, xp = -b / 2 / a, yp = f(xp), l = yp * a < 0 ? Math.sqrt(-yp / a) : 3; G.bidik = { f, a: Math.max(G.kam - 14, xp - l), b: Math.min(G.kam + 14, xp + l) };
 }

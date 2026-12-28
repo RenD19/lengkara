@@ -112,6 +112,15 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | 29 Des 03.36 | Memilih "Pijakan bertingkat" untuk lantai Level 3 (kartu pilihan: datar atau bertingkat), sesuai keputusan 23 Des |
 | 29 Des 03.57 | "Coba buat untuk pijakan bertingkat di cabang baru kemudian deploy" (cabang `claude/level3-pijakan-bertingkat`, halaman coba tersendiri; versi lantai datar tetap ada) |
 
+## Level 4
+
+- Lawan: Gema Goblin Shaman, Gema Werewolf King, Gema Mountain Wyvern, lalu Ren (ksatria, naga, berserk) dan penutup Skyfall "selamatkan ren". **[j]** (24 sampai 26 Desember)
+- Semua jawaban dalam bentuk umum; skala Origin Stone berganti tiap satu siklus (dua giliran) dengan raungan dan grid bergelombang; pulau melayang di 4-1 dan dua wujud naga, platform utuh di 4-2 dan Ren ksatria. **[j]**
+- Tanpa pilihan ganda: siswa menulis a, b, c sendiri; di Mudah bentuk akar atau puncak dulu. **[usulan]**, mengikuti keputusan bentuk soal.
+- HP dan balasan: Gema Shaman 120/15, Gema Werewolf 150/25, Gema Wyvern 140/20, Ren 270/25 (naga mulai 190, berserk mulai 80). Mendarat di lava 10 damage lalu kembali ke pulau. **[usulan]**
+- Gema Wyvern memakai lantai padat dengan pijakan dan bukit seperti Level 3, bukan pulau. **[usulan]**, berbeda dari rancangan lama yang memakai pulau.
+- Skala dipilih supaya ketiga senjata punya jawaban: bulat untuk katana dan crossbow, berpenyebut paling besar 4 untuk staff. **[usulan]**
+
 ## Lore
 
 | Tanggal | Keputusan |

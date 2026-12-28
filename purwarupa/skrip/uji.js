@@ -1,7 +1,8 @@
 /* node uji.js : mencoba semua persamaan wajar di semua situasi. */
 const R = require('../halaman/aturan.js'), { ATURAN: A, POSE } = R, W = ['katana', 'crossbow', 'staff'];
 const BATAS = +(process.env.BATAS || 12), arg = process.argv.slice(2);   // node uji.js [id serangan ...] : hanya serangan itu
-const semua = []; for (const id in R.SERANGAN) if (!arg.length || arg.includes(id)) for (let h = -BATAS; h <= BATAS; h++) for (const s of [1, -1]) for (let v = 0; v < R.SERANGAN[id].inti.length; v++) for (const kk of R.SERANGAN[id].kaki || [0]) { const o = R.situasi(id, h, s, v, null, kk); if (R.adil(o)) semua.push([id, h, s, v, o, kk]); }
+const semua = []; for (const id in R.SERANGAN) if (arg.length ? arg.includes(id) : R.levelFase(R.SERANGAN[id].fase) < 4)   /* Level 4: uji-level4.js */
+  for (let h = -BATAS; h <= BATAS; h++) for (const s of [1, -1]) for (let v = 0; v < R.SERANGAN[id].inti.length; v++) for (const kk of R.SERANGAN[id].kaki || [0]) { const o = R.situasi(id, h, s, v, null, kk); if (R.adil(o)) semua.push([id, h, s, v, o, kk]); }
 console.log('situasi:', semua.length);
 for (const h of [-5,-4,-3,-2,-1,0]) console.log('h', h, Object.keys(R.SERANGAN).filter(id => [1, -1].some(s => (R.SERANGAN[id].kaki || [0]).some(kk => R.situasi(id, h, s, 0, null, kk)))).join(' '));
 const T = {}, ganda = {}; let min = 1e9;

@@ -4,7 +4,7 @@ const R = require('../halaman/aturan.js'), A = R.ATURAN, W = Object.keys(A.senja
 const sederhana = L => L.every(v => [1, 2, 3, 4].some(n => bulat(v * n)));
 let galat = 0, lewati = 0;   // lewati = situasi Level 3 yang tidak adil di ketinggian itu; game memilih ketinggian atau bentuk lain
  const T = [];
-for (const id in R.SERANGAN) R.SERANGAN[id].inti.forEach((_, v) => {
+for (const id in R.SERANGAN) if (R.levelFase(R.SERANGAN[id].fase) < 4) R.SERANGAN[id].inti.forEach((_, v) => {
   const t = (R.SERANGAN[id].inti[v][4] || {}).tempo; if (!t) return; const boleh = R.senjataBoleh(R.SERANGAN[id].fase, 'normal', !R.LEVEL1.includes(R.SERANGAN[id].fase)), n = { id, bentuk: v, tempo: t, situasi: 0 }, S = Object.fromEntries(W.map(w => [w, []]));
   for (let h = -5; h <= 5; h++) for (const s of [1, -1]) for (const kk of R.SERANGAN[id].kaki || [0]) { const o = R.situasi(id, h, s, v, null, kk); if (!o) continue; if (!R.adil(o, boleh)) { if (o.puncakan) { lewati++; continue; } console.log('GAGAL tidak adil', id, v, h, s); galat++; continue; } n.situasi++;
     const geser = Math.abs(o.bayangan.x - o.dari), dekat = Math.abs(o.inti[0] - o.h); if (t === 'tunda' ? geser > A.tempo.tunda.geser + 1e-6 : dekat > A.tempo.cepat.dekat + 1e-6) { console.log('GAGAL letak', id, v, geser, dekat); galat++; } if (!o.tukik && o.puncak > 4.1) { console.log('GAGAL jalur terlalu tinggi', id, v, o.puncak); galat++; }

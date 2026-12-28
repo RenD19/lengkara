@@ -109,4 +109,4 @@ Terpasang 28 Des di versi coba terpisah. Urutan lawan dan desain gambarnya dari 
 
 ## Belum dirancang
 
-Level 4 dengan aturan ini, cerita, lobby, dan suara. Bahan dari game sebelumnya bisa dipakai lagi bila j menginginkannya.
+Lobby dan suara. (Level 4 sudah ada di versi coba, lihat `docs/keputusan.md`.) Bahan dari game sebelumnya bisa dipakai lagi bila j menginginkannya.

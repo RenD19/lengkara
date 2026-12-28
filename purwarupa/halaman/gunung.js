@@ -27,7 +27,7 @@ const permukaanG = (x, maks) => permukaan([G.pijak, G.batu].filter(Boolean), x, 
 function kakiUntuk(id) { if (!SERANGAN[id].kaki) return [0]; const h = G.hero, L = pilihKaki(id, h.dasar, G.umurPijak, Math.round(h.x), G.akarLama?.fase === G.fase ? G.akarLama.L : [], boleh()), a = A.pijakan.awal; return G.giliran === 0 && L.includes(a) ? [a, ...L.filter(k => k !== a)] : L; }
 /* Pendekar melangkah ke angka bulat terdekat di pijakan yang sama: bentuk puncak jarang mendarat tepat di angka bulat */
 async function rapikanKaki() {
-  const h = G.hero, x0 = h.x; if (Math.abs(x0 - Math.round(x0)) < 1e-6) { h.x = Math.round(x0); return; } if (!LEVEL3.includes(G.fase)) return;
+  const h = G.hero, x0 = h.x; if (Math.abs(x0 - Math.round(x0)) < 1e-6) { h.x = Math.round(x0); return; } if (!LEVEL3.includes(G.fase) && !L4()) return;
   const B = [G.pijak, G.batu].filter(Boolean), kini = B.find(b => x0 > b.kiri - 0.01 && x0 < b.kanan + 0.01 && Math.abs(b.atas - h.dasar) < 0.01), ok = x => Math.abs(x) < A.arena && (kini ? x >= kini.kiri && x <= kini.kanan : !B.some(b => b.bawah === 0 && x > b.kiri && x < b.kanan));
   const L = [Math.round(x0), Math.floor(x0), Math.ceil(x0), Math.floor(x0) - 1, Math.ceil(x0) + 1].filter(ok), x1 = L.sort((a, b) => Math.abs(a - x0) - Math.abs(b - x0))[0] ?? Math.round(x0);
   h.arah = Math.sign(x1 - x0) || h.arah; await gerak(150 + 120 * Math.abs(x1 - x0), u => { h.s = 'lompat'; h.f = 6; h.x = x0 + (x1 - x0) * u; h.y = h.dasar + 0.25 * Math.sin(Math.PI * u); }); Object.assign(h, { x: x1, y: h.dasar, s: 'diam' });
@@ -37,27 +37,28 @@ function tukarPijak() { const h = G.hero, b = G.batu; if (!b || !h.dasar || Math
 /* Pijakan di bawah kaki pendekar naik atau turun menjadi setinggi k */
 async function pasangPijak(k) {
   const h = G.hero, P = G.pijak, K = A.pijakan, y0 = h.dasar, x = Math.round(h.x), di = P && y0 && Math.abs(P.atas - y0) < 0.01 && x > P.kiri && x < P.kanan; G.umurPijak = k === y0 && (di || !k) ? G.umurPijak + 1 : 1; if (P && !di) { runtuhkan(P); G.pijak = null; }
-  if (k === y0 && (!k || di && Math.abs(P.kiri + K.lebar - x) < 0.01)) return; const bukit = K.bukit.includes(G.fase);
+  if (k === y0 && (!k || di && Math.abs(P.kiri + K.lebar - x) < 0.01)) return; const bukit = K.bukit.includes(faseAsli(G.fase));
   if (!k) { runtuhkan(G.pijak); G.pijak = null; } else G.pijak = { kiri: x - K.lebar, kanan: x + K.lebar, bawah: bukit ? 0 : k - K.tebal, atas: k, dari: y0, t0: G.t, pijak: true }; if (bukit || !k) G.goyang = G.t + 350;
   if (!G.kenal.has('naik')) { G.kenal.add('naik'); kata('<b class="kuning">Batunya bergerak!</b> Pijakanmu naik.'); } h.s = 'diam'; await gerak(LAMA_BATU, u => { h.y = y0 + (k - y0) * u * (2 - u); }); h.y = h.dasar = k;
 }
+const kulit = {}, kulitBatu = n => G.tempat !== 'kawah' ? IMG[n] : kulit[n] || (kulit[n] = Object.assign(warnai(IMG[n], 'abu'), { naturalWidth: IMG[n].naturalWidth, naturalHeight: IMG[n].naturalHeight }));   // batu yang sama, warna kawah
 function satuBatu(b) {
   const u = b.runtuh ? 1 : Math.min(1, (G.t - b.t0) / LAMA_BATU), r = b.runtuh ? (G.t - b.runtuh) / 480 : 0; if (r >= 1) return; const n = u * (2 - u), atas = b.dari + (b.atas - b.dari) * n, tengah = (b.kiri + b.kanan) / 2, lebar = b.kanan - b.kiri, goyang = b.kena && G.t - b.kena < 400 ? Math.sin(G.t / 18) * px(2) : 0; g.save();
-  if (b.bawah === 0) { const i = IMG[lebar > 2 ? 'gunung-bukit-L' : 'gunung-bukit-S'], z = (lebar + 0.3) * S / i.naturalWidth, y = SY(atas * (1 - r * r)); g.beginPath(); g.rect(0, 0, W, OY + 1); g.clip(); g.globalAlpha = 1 - r * 0.6; g.imageSmoothingEnabled = z < 1; g.drawImage(i, SX(tengah) - i.naturalWidth * z / 2 + goyang, y, i.naturalWidth * z, i.naturalHeight * z); }
-  else { const i = IMG[lebar > 2 ? 'gunung-platform-L-a' : 'gunung-platform-M-a'], w = lebar * S, h = (b.atas - b.bawah) * S; g.globalAlpha = (1 - r) * (b.pijak ? 1 : n); g.imageSmoothingEnabled = w < i.naturalWidth; g.drawImage(i, SX(b.kiri) + goyang, SY(atas) + r * r * S * 2 + (b.runtuh || b.pijak ? 0 : Math.sin(G.t / 600) * px(1)), w, h * (b.pijak ? 1.2 : 1.08)); }
-  g.restore(); const f = r ? Math.floor(r * 4) : u < 1 && b.bawah === 0 && b.atas > b.dari ? Math.floor(u * 4) : -1; if (f >= 0) { const i = IMG[r ? 'gunung-runtuh' : 'gunung-naik'], z = S / U * 1.2; g.imageSmoothingEnabled = z < 1; g.drawImage(i, f * 96, 0, 96, i.naturalHeight, SX(tengah) - 48 * z, (b.bawah ? SY(b.bawah) + r * S : OY) - i.naturalHeight * z + 2, 96 * z, i.naturalHeight * z); }
+  if (b.bawah === 0) { const i = kulitBatu(lebar > 2 ? 'gunung-bukit-L' : 'gunung-bukit-S'), z = (lebar + 0.3) * S / i.naturalWidth, y = SY(atas * (1 - r * r)); g.beginPath(); g.rect(0, 0, W, OY + 1); g.clip(); g.globalAlpha = 1 - r * 0.6; g.imageSmoothingEnabled = z < 1; g.drawImage(i, SX(tengah) - i.naturalWidth * z / 2 + goyang, y, i.naturalWidth * z, i.naturalHeight * z); }
+  else { const i = kulitBatu(lebar > 2 ? 'gunung-platform-L-a' : 'gunung-platform-M-a'), w = lebar * S, h = (b.atas - b.bawah) * S; g.globalAlpha = (1 - r) * (b.pijak ? 1 : n); g.imageSmoothingEnabled = w < i.naturalWidth; g.drawImage(i, SX(b.kiri) + goyang, SY(atas) + r * r * S * 2 + (b.runtuh || b.pijak ? 0 : Math.sin(G.t / 600) * px(1)), w, h * (b.pijak ? 1.2 : 1.08)); }
+  g.restore(); const f = r ? Math.floor(r * 4) : u < 1 && b.bawah === 0 && b.atas > b.dari ? Math.floor(u * 4) : -1; if (f >= 0) { const i = kulitBatu(r ? 'gunung-runtuh' : 'gunung-naik'), z = S / U * 1.2; g.imageSmoothingEnabled = z < 1; g.drawImage(i, f * 96, 0, 96, i.naturalHeight, SX(tengah) - 48 * z, (b.bawah ? SY(b.bawah) + r * S : OY) - i.naturalHeight * z + 2, 96 * z, i.naturalHeight * z); }
 }
-function gambarBatu() { if (G.tempat !== 'gunung') return; for (const b of [...G.runtuhan, G.batu, G.pijak]) if (b) satuBatu(b); G.runtuhan = G.runtuhan.filter(b => G.t - b.runtuh < 480); if (G.tongkat) { const i = IMG['gunung-tongkat'], z = S / U * 1.15; g.imageSmoothingEnabled = z < 1; g.drawImage(i, 48 * (Math.floor(G.t / 400) % 2), 0, 48, 72, SX(G.tongkat.x) - 24 * z, OY - 70 * z, 48 * z, 72 * z); } }
+function gambarBatu() { if (G.tempat !== 'gunung' && G.tempat !== 'kawah') return; for (const b of [...G.runtuhan, G.batu, G.pijak]) if (b) satuBatu(b); G.runtuhan = G.runtuhan.filter(b => G.t - b.runtuh < 480); if (G.tongkat) { const i = IMG['gunung-tongkat'], z = S / U * 1.15; g.imageSmoothingEnabled = z < 1; g.drawImage(i, 48 * (Math.floor(G.t / 400) % 2), 0, 48, 72, SX(G.tongkat.x) - 24 * z, OY - 70 * z, 48 * z, 72 * z); } }
 /* Kotak batu + batas yang berlaku untuk senjata yang dipegang: bukit dilewati di atasnya, platform di bawahnya */
 function batasBatu(o) {
   const B = o.batu; if (!B) return; const bukit = B.bawah === 0, t = bukit ? B.atas : B.bawah - (G.senjata === 'katana' ? ATURAN.tubuhJebakan : 0), X = SX(B.kiri), w = (B.kanan - B.kiri) * S; kotak([B.kiri, B.bawah, B.kanan, B.atas], '#ff7a68', 1.5, '#ff3a2e20');
   if (!bukit && t < B.bawah) { g.fillStyle = '#ff3a2e26'; g.fillRect(X, SY(B.bawah), w, (B.bawah - t) * S); } g.strokeStyle = '#150b1bcc'; g.lineWidth = px(5); g.beginPath(); g.moveTo(X - px(6), SY(t)); g.lineTo(X + w + px(6), SY(t)); g.stroke(); g.strokeStyle = '#ff7a68'; g.lineWidth = px(2.5); g.setLineDash([px(8), px(5)]); g.stroke(); g.setLineDash([]);
-  teks(`${bukit ? 'di atas' : 'di bawah'} ${bilangan(t)}`, X + w / 2, (bukit ? SY(t) : SY(B.atas)) - px(12), '#ff9d8f', 14);   // tulisannya selalu di atas batu, supaya tidak menutupi titik lemah
+  teks(`${bukit ? 'di atas' : 'di bawah'} ${bilangan(dY(t))}`, X + w / 2, (bukit ? SY(t) : SY(B.atas)) - px(12), '#ff9d8f', 14);   // tulisannya selalu di atas batu, supaya tidak menutupi titik lemah
 }
 /* Kalimat saat lintasan terhalang: jebakan goblin atau batu */
 function kataHalang(r, o) {
-  const x = tulis(Math.round(r.x * 2) / 2), J = o.jebakan, B = (o.medan || []).find(b => r.x > b.kiri - 0.05 && r.x < b.kanan + 0.05); if (!B) return `<b class="merah">Menabrak jebakan</b> di sekitar ${x_} = ${x}.` + (r.lembah ? '' : ` Lintasanmu di sana lebih tinggi dari batas ${tulis(r.lompat ? J.batas : J.bawah)}.`);
-  const bukit = B.bawah === 0; return `<b class="merah">Menabrak ${bukit ? 'bukit batu' : 'batu melayang'}</b> di sekitar ${x_} = ${x}. Tinggimu di sana ${tulis(Math.max(0, Math.round(r.y * 4) / 4))}, ${bukit ? `puncak bukitnya ${tulis(B.atas)}` : `batasnya ${tulis(B.bawah - (r.lompat ? A.tubuhJebakan : 0))}`}.`;
+  const x = uX2(Math.round(r.x * 2) / 2), J = o.jebakan, B = (o.medan || []).find(b => r.x > b.kiri - 0.05 && r.x < b.kanan + 0.05); if (!B) return `<b class="merah">Menabrak jebakan</b> di sekitar ${x_} = ${x}.` + (r.lembah ? '' : ` Lintasanmu di sana lebih tinggi dari batas ${tulis(r.lompat ? J.batas : J.bawah)}.`);
+  const bukit = B.bawah === 0; return `<b class="merah">Menabrak ${bukit ? 'bukit batu' : 'batu melayang'}</b> di sekitar ${x_} = ${x}. Tinggimu di sana ${uY2(Math.max(0, Math.round(r.y * 4) / 4))}, ${bukit ? `puncak bukitnya ${uY2(B.atas)}` : `batasnya ${uY2(B.bawah - (r.lompat ? A.tubuhJebakan : 0))}`}.`;
 }
 
 /* ---------- Penjelasan sekali per hal baru, percakapan antar lawan ada di cerita.js ---------- */

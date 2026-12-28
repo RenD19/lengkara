@@ -3,9 +3,26 @@
    Satu baris = [siapa, teks, wajah]. *...* = yang dicari (kuning), _x_ = variabel. Sekitar 14 kata per giliran dan 4 giliran per percakapan.
    Tampil sekali: tidak diulang setelah tumbang, dan tidak tampil di "Main ulang". */
 'use strict';
-const TEMPAT = { archer: 'Halaman Nenek Parabela', petarung: 'Hutan Perbatasan', shaman: 'Hutan Perbatasan', serigala: 'Reruntuhan di Tebing', penjaga: 'Reruntuhan di Tebing', raja: 'Reruntuhan di Tebing', hawk: 'Vertex Mount', griffin: 'Vertex Mount', wyvern: 'Vertex Mount' };
-const TOKOH = { pendekar: 'Pendekar', nenek: 'Nenek Parabela', archer: 'Goblin Archer', petarung: 'Goblin Petarung', shaman: 'Goblin Shaman', serigala: 'Dire Wolf', penjaga: 'Moon Guard', raja: 'Werewolf King', hawk: 'Mountain Hawk', griffin: 'Griffin', wyvern: 'Mountain Wyvern' };
+const TEMPAT = { archer: 'Halaman Nenek Parabela', petarung: 'Hutan Perbatasan', shaman: 'Hutan Perbatasan', serigala: 'Reruntuhan di Tebing', penjaga: 'Reruntuhan di Tebing', raja: 'Reruntuhan di Tebing', hawk: 'Vertex Mount', griffin: 'Vertex Mount', wyvern: 'Vertex Mount', gemaShaman: 'Kawah Mahkota', gemaRaja: 'Kawah Mahkota', gemaWyvern: 'Kawah Mahkota', ren: 'Kawah Mahkota' };
+const TOKOH = { pendekar: 'Pendekar', nenek: 'Nenek Parabela', archer: 'Goblin Archer', petarung: 'Goblin Petarung', shaman: 'Goblin Shaman', serigala: 'Dire Wolf', penjaga: 'Moon Guard', raja: 'Werewolf King', hawk: 'Mountain Hawk', griffin: 'Griffin', wyvern: 'Mountain Wyvern', gemaShaman: 'Gema Shaman', gemaRaja: 'Gema Werewolf King', gemaWyvern: 'Gema Wyvern', ren: 'Ren', renManusia: 'Ren' };
 const NASKAH = {
+  gemaShaman: { sebelum: [
+    ['ren', 'Kau membawa ketiga crystal kepadaku. Terima kasih.'], ['pendekar', 'Goblin Shaman? Bukankah ia sudah pulih?'],
+    ['nenek', 'Itu hanya gema, ingatan di dalam Curve Crystal. Shaman yang asli aman.', 'tenang'], ['nenek', 'Ren mengubah skala Origin Stone. Baca *skala barunya* dulu sebelum menghitung.', 'petunjuk'],
+  ], sesudah: [['ren', 'Satu gema padam. Crystalmu masih mengingat yang lain.'], ['pendekar', 'Aku juga masih ingat cara menghadapinya.']] },
+  gemaRaja: { sebelum: [
+    ['ren', 'Raja itu memanggilku sahabat. Lucu, bukan?'], ['pendekar', 'Ia sungguh mempercayaimu, Ren.'], ['nenek', 'Baca kedua akarnya, lalu kalikan faktornya sampai menjadi *bentuk umum*.', 'petunjuk'],
+  ], sesudah: [['ren', 'Satu salah hitung saja, dan kau akan jatuh. Kenapa tidak berhenti?'], ['pendekar', 'Kalau aku jatuh, aku hitung lagi.']] },
+  gemaWyvern: { sebelum: [
+    ['ren', 'Di gunung itu aku belajar bahwa semua yang naik pasti jatuh.'], ['pendekar', 'Bukan jatuh yang salah, Ren.'], ['nenek', 'Baca titik puncaknya, lalu jabarkan kuadratnya menjadi *bentuk umum*.', 'petunjuk'],
+  ], sesudah: [['ren', 'Cukup dengan gema. Datanglah ke dalam kawah.'], ['nenek', 'Aku ikut bersamamu sampai akhir. Bawa dia pulang.', 'tenang']] },
+  ren: { sebelum: [
+    ['ren', 'Curve, Root, Vertex. Bisakah kau menyatukan ketiganya?'], ['pendekar', 'Nenek menunggumu pulang, Ren.'], ['ren', 'Pulang? Aku sedang membuat langit tempat tidak ada yang jatuh!'],
+    ['nenek', 'Cari *nilai _a_, _b_, dan _c_*. Kamu sudah mengenal semuanya. Aku percaya padamu.', 'ayo'],
+  ], sesudah: [
+    ['pendekar', 'Kau memang jatuh, Ren. Tapi kali ini aku sudah menghitung tempat mendaratmu.'], ['renManusia', 'Dulu satu tanda minus membuat temanku cedera. Sejak itu aku berhenti menghitung.'],
+    ['nenek', 'Kesalahan hitung bukan alasan berhenti menghitung. Pulanglah, Ren.', 'bangga'], ['renManusia', 'Codex utuh lagi. Izinkan aku mengajar, supaya tidak ada yang berhenti menghitung.'],
+  ] },
   busur: { sesudah: [
     ['nenek', 'Bawalah Busur Parabola milikku. Cahayanya sudah lama padam, tetapi ia akan selalu mengikutimu.', 'tenang'],
   ] },
@@ -133,9 +150,9 @@ const NASKAH = {
   },
 };
 /* Kalimat di layar akhir level: hadiah dan arah perjalanan berikutnya */
-const HADIAH = { 1: '<b class="kuning">Curve Crystal</b> menyalakan Busur Parabola lagi. Mulai sekarang combo yang penuh membuka <b class="kuning">ULTIMATE</b>. Crystalnya berdenyut ke arah kastil runtuh di tepi tebing.', 2: '<b class="kuning">Root Crystal dan Magic Crossbow</b> menjadi milikmu. Crystalnya bergetar ke arah Vertex Mount.', 3: '<b class="kuning">Vertex Crystal dan Staff of Vertex</b> menjadi milikmu.' };
+const HADIAH = { 1: '<b class="kuning">Curve Crystal</b> menyalakan Busur Parabola lagi. Mulai sekarang combo yang penuh membuka <b class="kuning">ULTIMATE</b>. Crystalnya berdenyut ke arah kastil runtuh di tepi tebing.', 2: '<b class="kuning">Root Crystal dan Magic Crossbow</b> menjadi milikmu. Crystalnya bergetar ke arah Vertex Mount.', 3: '<b class="kuning">Vertex Crystal dan Staff of Vertex</b> menjadi milikmu. Dari sana terlihat asap Kawah Mahkota, tempat Ren menunggu.', 4: '<b class="kuning">Codex utuh lagi.</b> Ren pulang ke rumah Nenek dan mulai mengajar.' };
 
-const kunciCerita = f => ({ murka: 'shaman', 1: 'raja', 2: 'raja', badai: 'wyvern', penutup: 'wyvern' })[f] || f, dilihat = new Set();
+const kunciCerita = f => ({ gshaman: 'gemaShaman', gmurka: 'gemaShaman', gxbow: 'gemaRaja', gcakar: 'gemaRaja', gwyvern: 'gemaWyvern', gbadai: 'gemaWyvern', ksatria: 'ren', naga: 'ren', berserk: 'ren', skyfall: 'ren', murka: 'shaman', 1: 'raja', 2: 'raja', badai: 'wyvern', penutup: 'wyvern' })[f] || f, dilihat = new Set();
 const urai = s => s.replace(/\*([^*]+)\*/g, '<b class="kuning">$1</b>').replace(/_(\w)_/g, '<i class="v">$1</i>');
 const adaCerita = () => !G.ulang && !G.tanpaCerita;   // main ulang: ceritanya sudah pernah dibaca; tanpaCerita dipakai skrip uji
 const gambarPotret = {}; for (const f of Object.keys(TOKOH).filter(k => k !== 'nenek').map(k => 'potret-' + k)) { const i = gambarPotret[f] = new Image(); i.alt = ''; i.src = 'sprite/' + f + '.png'; }
@@ -163,7 +180,7 @@ function gambarBenda() {
   tempel(b.s, b.f, b.x, b.y, { skala: b.skala, arah: b.arah });
 }
 /* Setelah menang pendekar mundur selangkah, supaya tidak berdiri di atas lawannya selama percakapan */
-async function mundurCerita() { const h = G.hero, r = G.raja, s = Math.sign(h.x - r.x) || -1; if (!adaCerita() || h.dasar || Math.abs(h.x - r.x) >= 2.5) return; const x = Math.round(r.x + s * 3), y = Math.round(r.x - s * 3); await loncatKe(Math.abs(x) > 7 && Math.abs(y) < Math.abs(x) ? y : x); }   // bilangan bulat: giliran berikutnya berangkat dari sini
+async function mundurCerita() { if (L4()) return; const h = G.hero, r = G.raja, s = Math.sign(h.x - r.x) || -1; if (!adaCerita() || h.dasar || Math.abs(h.x - r.x) >= 2.5) return; const x = Math.round(r.x + s * 3), y = Math.round(r.x - s * 3); await loncatKe(Math.abs(x) > 7 && Math.abs(y) < Math.abs(x) ? y : x); }   // bilangan bulat: giliran berikutnya berangkat dari sini
 const letakBusur = () => [G.hero.x - G.hero.arah * 50 / U, G.hero.y + 56 / U];
 const terbangBenda = (ms, x1, y1, lengkung = 0) => { const b = G.benda, x0 = b.x, y0 = b.y; return gerak(ms, u => { const v = u * u * (3 - 2 * u); b.x = x0 + (x1 - x0) * v; b.y = y0 + (y1 - y0) * v + lengkung * 4 * v * (1 - v); }); };
 /* Curve Crystal retak dari tongkat Shaman, energinya memaksa keluar, lalu Nenek menenangkannya */

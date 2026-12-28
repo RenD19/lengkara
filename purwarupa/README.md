@@ -9,6 +9,8 @@ Buka `halaman/index.html` di peramban. Di bawah permainannya ada penjelasan atur
 | `hitbox-level1.js` | Hitbox boneka jerami dan goblin Level 1 |
 | `hitbox-level3.js` | Hitbox Mountain Hawk, Griffin, dan Mountain Wyvern |
 | `cerita.js` | Naskah percakapan tiap lawan, kotak percakapan, dan hadiah tiap akhir level |
+| `hitbox-level4.js` | Hitbox Ren: ksatria, naga, berserk, manusia |
+| `kawah.js` | Level 4: kawah, pulau, skala sumbu, pergantian wujud Ren, penutup Skyfall |
 | `gunung.js` | Level 3: arena gunung, pijakan bertingkat, batu dan bukit penghalang, dialog, penutup staff |
 | `latihan.js` | Latihan Nenek Parabela dan tombol Tanya Nenek |
 | `arena-level1.js` | Halaman Nenek, hutan goblin, dan jebakan gantung |
@@ -32,6 +34,9 @@ node skrip/bot.js /tmp/hasil/ archer    # memainkan halaman di 3 ukuran layar, m
 node skrip/uji-combo.js /tmp/w/         # aturan combo di halaman, 3 ukuran layar
 ATURAN=3 node skrip/combo.js $PWD/.. 1 400   # simulasi combo Level 1 (2 = Level 2); SLOT, ULT, SISWA=1
 node skrip/ulang-akar.js                 # seberapa sering akar yang sama masih bisa dipakai; CARA=tanpa|acak|ingat, FASE=1
+node skrip/uji-level4.js [fase ...]        # Level 4: jawaban bulat di tiap skala, bolak-balik satuan, kontak
+node skrip/seimbang-level4.js [jumlah]    # Level 4: lama pertarungan untuk siswa lemah, sedang, kuat
+node skrip/foto-level4.js <folder>        # Level 4: foto di layar ponsel dan laptop
 node skrip/uji-tempo.js                  # serangan tertunda dan cepat: letak bayangan dan banyak jawaban wajar
 node skrip/uji-marah.js /tmp/w/         # boss marah di halaman, 3 ukuran layar
 node skrip/uji-grafik.js /tmp/w/        # grafik langsung dan tombol Lihat lintasan di Mudah
