@@ -35,8 +35,8 @@ const ATURAN = {
   charge: 20, chargeMaks: 40, ultimate: 30, damageJatuh: 6, waktuHitung: 9,
   combo: 3,                              // banyak slot combo (aturan j): sebanyak ini bentuk lintasan berbeda yang mengenai titik lemah membuka ULTIMATE
   /* Serangan lewat bawah tanah, dipakai bila a > 0 (permintaan j). slot = isi combo yang dipakai (aturan j); tambah = damage di atas nilai titik lemah / tubuh senjatanya, untuk semua senjata (sepertiga ULTIMATE, jadi satu slot sama nilainya di keduanya);
-     dalam = titik terendah paling dalam; atas = setinggi ini serangannya menghilang; cepat = ms per kotak lintasan */
-  lembah: { slot: 1, tambah: 10, dalam: 6, atas: 7, cepat: 85, nama: { katana: 'Rising Slash', crossbow: 'Burrow Shot', staff: 'Buried Meteor' } },
+     titik terendahnya tidak dibatasi (aturan j); lihat = pilihan kedalaman arena yang terlihat, dan di bawah pilihan terakhir perjalanannya dipersingkat menjadi paling lama `terpendam` kotak; atas = setinggi ini serangannya menghilang; cepat = ms per kotak lintasan */
+  lembah: { slot: 1, tambah: 10, lihat: [3.8, 6.8, 10.8], terpendam: 6, atas: 7, cepat: 85, nama: { katana: 'Rising Slash', crossbow: 'Burrow Shot', staff: 'Buried Meteor' } },
   bantuanSetelah: 2,                     // sekian giliran beruntun tanpa kena, satu atau dua nilai diisikan
 };
 /* SERANGAN RAJA. Jarak ditulis dari kaki pendekar (h), positif ke arah raja.
@@ -261,13 +261,15 @@ function nilaiLembah([a, p, q], w, o) {
   const bawah = st ? [p, q] : [(p + q) / 2, f((p + q) / 2)], diP = Math.abs(p - x0) <= T, diQ = Math.abs(q - x0) <= T; let xa = x0, kecil = false;
   if (!st && !diP && !diQ) return { ...h, gagal: 'asal', y0: f(x0) };
   if (st && (diP || Math.abs(f(x0) - yo) > T)) { if (q >= -0.05) return { ...h, gagal: 'akar', y0: f(x0) }; kecil = true; xa = p - (diP ? o.s : Math.sign(p - x0)) * Math.sqrt(-q / a); }
-  if (-bawah[1] > K.dalam + E6) return { ...h, gagal: 'dalam', dalam: -bawah[1] };
   const x2 = st ? 2 * p - xa : diP ? q : p, d = x2 > xa ? 1 : -1; if (Math.abs(x2 - xa) < 0.25) return { ...h, gagal: 'nol' };
   const muncul = !st ? x2 : q < 0 ? p + d * Math.sqrt(-q / a) : p; if (Math.abs(muncul) > ATURAN.arena) return { ...h, gagal: 'arena', x2: muncul };
-  /* jalur: titik-titik berjarak kurang lebih 0,02 kotak */
-  const J = [[xa, f(xa), 0]]; let s = 0, x = xa, y = f(xa), pk = null, mk = null; const tambah = (u, v) => { s += Math.hypot(u - x, v - y); x = u; y = v; J.push([x, y, s]); };
+  /* jalur: titik-titik [x, y, jarak tempuh] berjarak kurang lebih 0,02 kotak. Bagian di bawah layar dihitung lebih pendek (kali `rapat`), supaya lintasan sedalam apa pun tidak lama */
+  const batas = K.lihat[K.lihat.length - 1], lebih = -bawah[1] - batas, rapat = lebih > 0 ? Math.min(1, K.terpendam / (2 * lebih)) : 1, tepi = lebih > 0 ? Math.sqrt(lebih / a) : 0;
+  const J = [[xa, f(xa), 0]]; let s = 0, x = xa, y = f(xa), pk = null, mk = null; const tambah = (u, v, k = 1) => { s += Math.hypot(u - x, v - y) * k; x = u; y = v; J.push([x, y, s]); };
   const sampai = b => { while ((b - x) * d > E6) { const m = st ? 2 * a * (x - p) : a * (2 * x - p - q), u = x + d * 0.02 / Math.hypot(1, m), v = (b - u) * d <= 0 ? b : u; tambah(v, f(v)); } };
-  if (st) { sampai(p); pk = s; } if (!st || q < 0) sampai(muncul); mk = s;
+  const terpendam = b => { const l = 0.02 / rapat; while ((b - x) * d > E6) { const u = x + d * Math.min(l / Math.hypot(1, 2 * a * (x - bawah[0])), Math.sqrt(l / a)), v = (b - u) * d <= 0 ? b : u; tambah(v, f(v), rapat); } };
+  if (tepi) { sampai(bawah[0] - d * tepi); terpendam(bawah[0]); } else if (st) sampai(p);
+  if (st) pk = s; if (tepi) terpendam(bawah[0] + d * tepi); if (!st || q < 0) sampai(muncul); mk = s;
   while (y < K.atas && Math.abs(x) < ATURAN.arena) { const m = st ? 2 * a * (x - p) : a * (2 * x - p - q), u = x + d * 0.02 / Math.hypot(1, m); tambah(u, f(u)); }
   const r = { ...h, x0: xa, y0: f(xa), yk: f(x0), kecil, x2: muncul, d, f, puncak: bawah, jalur: J, sPuncak: pk, sMuncul: mk, lompat: false, hijau: false, jenis: 'lewat', akhir: x }, badan = (x, y) => o.badan.some(k => dlm(k, x, y));
   Object.assign(r, { x, y, sKena: s, sAkhir: s }); const kena = (j, t) => Object.assign(r, { jenis: j, x: t[0], y: t[1], sKena: t[2] });

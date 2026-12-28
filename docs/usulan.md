@@ -33,7 +33,7 @@ Belum ada yang disetujui j di halaman ini. Bila j setuju, pindahkan ke [keputusa
 | Damage | Titik lemah dan tubuh senjata itu +10, sepertiga ULTIMATE; debris staff sekuat ledakan puncaknya |
 | Pemakaian slot | Slot tertua terpakai hanya bila kena; serangan ini tidak mengisi combo |
 | Cara memakai | Menulis a positif; tombol Serang berubah nama dan slot yang terpakai berwarna biru. Tidak ada tombol khusus |
-| Batas | Titik terendah paling dalam y = −6 |
+| Tampilan lintasan dalam | Arena mengecil sampai sekitar y = −10 (ponsel −6); yang lebih dalam keluar dari tepi bawah dengan tanda nilai y, dan perjalanannya dipersingkat |
 | Pendekar | Tetap di tempat, jadi masih harus menghindar |
 
 ## Bagian Level 1 lama yang belum masuk

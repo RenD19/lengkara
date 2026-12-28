@@ -5,6 +5,7 @@
 const R = require(process.argv[2] + '/purwarupa/halaman/aturan.js'), A = R.ATURAN, S = A.senjata, LV = process.argv[3], LAWAN = LV === '1' ? ['archer', 'petarung', 'shaman'] : ['serigala', 'penjaga', 'raja'], N = +(process.argv[4] || 600), NA = R.NILAI_A, SLOT = +(process.env.SLOT || A.combo || 3);   // SLOT = banyak slot combo
 let M, bal; const L1 = LV === '1', W = L1 ? ['k'] : ['k', 'x', 's'], NW = { k: 'katana', x: 'crossbow', s: 'staff', c: 'staff', K: 'katana', X: 'crossbow', S: 'staff' }, boleh = L1 ? ['katana'] : Object.values(NW).slice(0, 3);
 const LEMBAH = +(process.env.LEMBAH || 0);   // serangan a > 0 (huruf besar K, X, S): 0 tidak dipakai, 1 dipakai bila lebih baik daripada menabung untuk ULTIMATE, 2 dipakai setiap kali lebih baik daripada serangan biasa
+const CURAM = +(process.env.CURAM || 0);   // siswa selalu menulis a sebesar ini untuk katana dan crossbow, jadi hanya perlu memilih akar kedua di bawah titik lemah
 const GAYA = { kuat: { p: 0.9, q: 0.95, K: 4 }, sedang: { p: 0.6, q: 0.75, K: 8 }, lemah: { p: 0.35, q: 0.5, K: 16 } }, ac = L => L[Math.floor(Math.random() * L.length)];
 const HANYA_SISWA = !!process.env.SISWA;   // lewati siswa pengulang (bagian terlama)
 const TANPA = 'tanpa', KINI = '3 senjata', LAMA = 'meteran lama', BENTUK = 'bentuk berbeda', BENTUKB = 'bentuk berbeda, tubuh ikut', PUTUS = 'bentuk berbeda, meleset -1', LANGSUNG = 'bonus langsung', SAMBUNG = 'serangan sambungan';
@@ -18,7 +19,7 @@ function tabel(o, v) { const k = [o.id, o.h, o.s, v].join(); if (tab.has(k)) ret
     if (w === 'staff') { const yp = R.NILAI_YP[i], x0 = c ? o.h : R.asal(w, o), a = yp && q !== x0 && R.aPuncak(q, yp, x0, c ? 0 : 1); if (!a) continue; P = [-a[0] / a[1], q, yp]; }
     const e = hasil(o, P, w, c ? 'charge' : 'serang'); if (e) L[`${t},${i},${q}`] = e; } }); 
   if (LEMBAH) for (const t of W.map(t => t.toUpperCase())) NA.forEach(([m, n], i) => { for (let q = Math.round(o.h) - 9; q <= Math.round(o.h) + 9; q++) { const w = NW[t], x0 = R.asal(w, o), yp = [-0.5, -1, -1.5, -2, -2.5, -3, -3.5, -4, -5, -6][i]; if (q === x0 || w === 'staff' && !yp) continue;
-    const r = R.nilai(w === 'staff' ? [(1 - yp) / (q - x0) ** 2, q, yp] : [m / n, x0, q], w, o); if (r.gagal) continue; R.jadwalLembah(r, w, o); L[`${t},${i},${q}`] = { j: r.jenis, x: o.h, sk: R.kenaSapu(o, r), b: !o.sapu && R.dalamBahaya(o, o.h, ''), tanda: w === 'crossbow' && !!R.penanda(o) }; } });
+    const r = R.nilai(w === 'staff' ? [(1 - yp) / (q - x0) ** 2, q, yp] : [CURAM || m / n, x0, q], w, o); if (r.gagal) continue; R.jadwalLembah(r, w, o); L[`${t},${i},${q}`] = { j: r.jenis, x: o.h, sk: R.kenaSapu(o, r), b: !o.sapu && R.dalamBahaya(o, o.h, ''), tanda: w === 'crossbow' && !!R.penanda(o) }; } });
   tab.set(k, L); return L; }
 function akibat(t, e, sim, D) { const z = { beri: 0, luka: (e.jt ? A.damageJatuh : 0) + (e.sk ? D : 0), tebas: e.hj ? A.tebas.soal : 0, hindar: e.b ? 2 : 0, kena: false, simpan: 0 }, w = S[NW[t]];
   if (t === 'c') { if (e.j === 'charge') z.simpan = A.charge; return z; }

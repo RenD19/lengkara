@@ -264,7 +264,7 @@ Giliran untuk tiga lawan, kuat / sedang / lemah (simulasi, 120 permainan, combo 
 
 | Prediksi (briefing) | Hasil | Status |
 |---|---|---|
-| a besar selalu menang | Tidak: satu bentuk mengenai titik lemah di 26 sampai 56% situasi per kelompok lawan; titik terendah dibatasi −6 | sesuai |
+| a besar selalu menang | Tidak: satu bentuk mengenai titik lemah di 26 sampai 56% situasi per kelompok lawan (dengan batas −6; lihat bagian berikut) | sesuai saat itu |
 | Terlalu menguntungkan dibanding ULTIMATE | Selisihnya paling banyak 1 giliran untuk siswa kuat dan sedang, 2,5 untuk siswa lemah di Level 1 | sesuai simulasi |
 | Siswa kuat lebih diuntungkan | Terbalik: siswa lemah Level 1 paling terbantu, karena 1 slot lebih mudah dicapai daripada 3 | meleset |
 | Siswa lemah di Level 2 | Tumbang 0,31 menjadi 0,47 per permainan; kemungkinan karena pendekar tidak berpindah | pantau |
@@ -274,4 +274,19 @@ Giliran untuk tiga lawan, kuat / sedang / lemah (simulasi, 120 permainan, combo 
 | a positif ditulis tanpa sengaja | Tombol berganti nama dan slot berwarna biru sebelum menyerang; belum terukur | menunggu siswa |
 | Pemahaman konsep dan motivasi naik | Belum terukur | menunggu siswa |
 
-Skrip: `skrip/uji-lembah.js [id]`, `skrip/uji-lembah-halaman.js`, `skrip/combo.js` dengan `LEMBAH=1` atau `2`.
+### Batas titik terendah dihapus (2026-12-28)
+
+j: "Titik terendah paling dalam tidak perlu diatur." Akibatnya a besar hampir tegak lurus: bila akar kedua tepat di bawah titik lemah (dibulatkan ke setengah), siswa tidak perlu menghitung a.
+
+| Akar kedua di bawah titik lemah | Katana kena | Crossbow kena |
+|---|---|---|
+| a terbesar yang boleh dengan batas −6 | 56% | 81% |
+| a = 4, tanpa batas | 92% | 73% |
+| a = 10, tanpa batas | 100% | 98% |
+| a = 99, tanpa batas | 100% | 100% |
+
+Jadi prediksi "a besar tidak selalu menang" tidak berlaku lagi. Yang membatasi sekarang adalah biaya 1 slot, dan slot hanya terisi oleh bentuk lintasan a < 0 yang berbeda. Simulasi siswa yang selalu menulis a = 10 (120 permainan): Level 1 10,0 / 14,0 / 20,6 giliran dan Level 2 11,2 / 15,1 / 21,4, dibanding 10,1 / 13,9 / 20,3 dan 11,0 / 14,7 / 21,9 dengan a biasa. Lama pertarungan praktis sama, tetapi latihan menghitung a pada giliran itu hilang. Pantau pada siswa: berapa sering a yang ditulis 4 atau lebih.
+
+1.912 situasi: 0 kontak tidak selaras. Halaman lolos di 1366x700, 360x670, dan 820x1080.
+
+Skrip: `CURAM=10` di `skrip/combo.js`, `skrip/uji-lembah.js [id]`, `skrip/uji-lembah-halaman.js`, `skrip/combo.js` dengan `LEMBAH=1` atau `2`.

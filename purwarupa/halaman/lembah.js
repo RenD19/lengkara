@@ -7,18 +7,19 @@ const zona = () => G.bawahTanah ? 'crossbow' : G.senjata;   // pendekar tidak me
 /* ---------- Arena di bawah lantai ---------- */
 Object.assign(G, { bawah: 0, tujuBawah: 0, tTuju: 0, bawahTanah: false, lembah: null, jalurBidik: null });
 /* Arena mengecil supaya lantai di bawahnya terlihat. Menunggu sebentar selama siswa mengetik, supaya tidak berganti di setiap angka. */
-function lihatBawah(dalam, tunda = 0) { const t = dalam === null ? 0 : dalam > 3 ? ATURAN.lembah.dalam + 0.8 : 3.8; if (t !== G.tujuBawah) { G.tujuBawah = t; G.tTuju = G.t + tunda; } }
+const palingBawah = () => ATURAN.lembah.lihat[ATURAN.lembah.lihat.length - 1];   // lintasan yang lebih dalam keluar dari tepi bawah layar
+const pilihanBawah = () => ATURAN.lembah.lihat.filter((v, i) => i < 2 || cv.clientHeight / (6.75 + v) >= 24);   // di layar pendek arena tidak dikecilkan lagi, supaya titik lemah tidak tertutup slot combo
+function lihatBawah(dalam, tunda = 0) { const t = dalam === null ? 0 : pilihanBawah().find((v, i, L) => dalam <= v - 0.8 || i === L.length - 1); if (t !== G.tujuBawah) { G.tujuBawah = t; G.tTuju = G.t + tunda; } }
 function aturBawah() { if (G.bawah === G.tujuBawah || G.t < G.tTuju) return; const u = Math.min(1, (G.t - G.tTuju) / 240), n = Math.ceil(u * 5) / 5; if (G.dariBawah === undefined) G.dariBawah = G.bawah; const b = n >= 1 ? G.tujuBawah : G.dariBawah + (G.tujuBawah - G.dariBawah) * n; if (n >= 1) G.dariBawah = undefined; if (b !== G.bawah) { G.bawah = b; ukur(); } }
-const BATU = Array.from({ length: 46 }, (_, i) => { const k = n => { const s = Math.sin(n * 91.7 + 13.1) * 43758.5; return s - Math.floor(s); }; return [k(i) * 28 - 14, -0.75 - k(i + 60) * 6.4, 0.05 + k(i + 120) * 0.1]; });
+const BATU = Array.from({ length: 70 }, (_, i) => { const k = n => { const s = Math.sin(n * 91.7 + 13.1) * 43758.5; return s - Math.floor(s); }; return [k(i) * 28 - 14, -0.75 - k(i + 100) * 10, 0.05 + k(i + 200) * 0.1]; });
 function gambarTanah() {
   if (!G.bawah) return; const y0 = OY + S * 0.32, r = g.createLinearGradient(0, y0, 0, H); r.addColorStop(0, '#0b061000'); r.addColorStop(0.12, '#0b061066'); r.addColorStop(1, '#0b0610cc'); g.fillStyle = r; g.fillRect(0, y0, W, H - y0);
   for (const [x, y, b] of BATU) { const X = SX(x), Y = SY(y), n = Math.max(2, b * S); if (X < -n || X > W || Y > H) continue; g.fillStyle = '#ffffff12'; g.fillRect(X, Y, n * 1.8, n); g.fillStyle = '#00000040'; g.fillRect(X, Y + n, n * 1.8, Math.max(1, n * 0.4)); }
 }
 function gridBawah() {
-  if (!G.bawah || !G.gridA) return; g.lineWidth = px(1); g.strokeStyle = '#ffffff24'; g.beginPath(); for (let y = -1; SY(y) < H; y--) { g.moveTo(0, SY(y)); g.lineTo(W, SY(y)); } g.stroke(); const n = ATURAN.lembah.dalam; if (SY(-n) >= H) return;
-  g.strokeStyle = '#ff7a68'; g.lineWidth = px(2); g.setLineDash([px(8), px(6)]); g.beginPath(); g.moveTo(0, SY(-n)); g.lineTo(W, SY(-n)); g.stroke(); g.setLineDash([]);
+  if (!G.bawah || !G.gridA) return; g.lineWidth = px(1); g.strokeStyle = '#ffffff24'; g.beginPath(); for (let y = -1; SY(y) < H; y--) { g.moveTo(0, SY(y)); g.lineTo(W, SY(y)); } g.stroke();
 }
-function angkaBawah() { if (!G.bawah || G.gridA < 0.5) return; const X = Math.max(px(24), Math.min(W - px(6), SX(0) - px(5))); for (let y = -1; SY(y) < H - px(5); y--) { if (S < px(22) && y % 2) continue; teks(bilangan(y), X, SY(y), y === -ATURAN.lembah.dalam ? '#ff9d8f' : '#f7eee0', 12, 'right'); } }
+function angkaBawah() { if (!G.bawah || G.gridA < 0.5) return; const X = Math.max(px(24), Math.min(W - px(6), SX(0) - px(5))); for (let y = -1; SY(y) < H - px(G.tandaDalam ? 36 : 5); y--) { if (S < px(22) && y % 2) continue; teks(bilangan(y), X, SY(y), '#f7eee0', 12, 'right'); } }
 
 /* ---------- Bidikan ---------- */
 function bidikanLembah() {   // dipanggil bidikan(); true bila persamaannya terbuka ke atas dan bisa dipakai
@@ -26,7 +27,7 @@ function bidikanLembah() {   // dipanggil bidikan(); true bila persamaannya terb
   if (beda) { tampilAksi(); } [...$('combo').querySelectorAll('span')].forEach((e, i) => e.classList.toggle('pakai', siap && i < ATURAN.lembah.slot));
   if (!siap) { lihatBawah(null, 350); return false; }
   const o = G.o, st = G.senjata === 'staff', T = ATURAN.tingkat[G.tingkat], x0 = asal(G.senjata, o), yo = st ? ATURAN.senjata.staff.tinggi : 0, r = lengkap() ? nilaiLembah([a, p, q], G.senjata, o) : null;
-  lihatBawah(r ? st ? -q : r.dalam ?? -(r.puncak?.[1] ?? 0) : 0, 350); G.selisih = null; G.bidik = null; G.crystal = G.senjata === 'crossbow' ? x0 : null;
+  lihatBawah(r ? st ? -q : -(r.puncak?.[1] ?? 0) : 0, 350); G.selisih = null; G.bidik = null; G.crystal = G.senjata === 'crossbow' ? x0 : null;
   G.titik = [{ x: st ? o.h : x0, t: `(${bilangan(st ? o.h : x0)}, 0)`, w: '#8fdcff' }]; if (st) G.titik.push({ x: x0, y: yo, t: `(${bilangan(x0)}, ${yo})`, w: '#8fdcff', polos: true });
   if (T.akar && st && Number.isFinite(p) && Math.abs(p) <= 99) G.titik.push(q ? { x: p, y: q, t: '', w: '#ffffff' } : { x: p, t: 'xₚ', w: '#ffffff' });
   if (T.akar && !st) for (const [v, t] of [[p, 'x₁'], [q, 'x₂']]) if (Number.isFinite(v) && Math.abs(v - x0) > 0.05) G.titik.push({ x: v, t, w: '#ffffff' });
@@ -37,7 +38,7 @@ function gagalLembah(r, a) {   // alasan persamaan belum bisa dipakai
   const st = G.senjata === 'staff', K = ATURAN.lembah;
   return { slot: [`${NAMA.a} positif membuka ke atas, jadi seranganmu lewat bawah tanah.`, `Itu memakai ${K.slot} combo, isi combomu ${G.isi.size}.`], ultimate: ['ULTIMATE memakai lintasan yang membuka ke bawah.', `Tekan ${namaLembah()}, atau ganti tanda ${NAMA.a}.`],
     nol: ['Kedua akarnya terlalu dekat, jadi tidak ada lintasan.', 'Giliranmu belum terpakai.'], asal: [`Di ${x_} = ${tulis(r.x0)} persamaanmu bernilai ${y_} = ${tulis(Math.round((r.y0 ?? 0) * 100) / 100)}, bukan 0.`, `Salah satu akar harus ${tulis(r.x0)}, tempat berangkatnya.`],
-    akar: ['Lintasanmu tidak melewati ORB dan tidak punya dua akar.', `Lewati kristal di (${tulis(r.x0)}, ${A.senjata.staff.tinggi}), atau buat ${NAMA.yp} negatif.`], dalam: [`Titik terendahnya ${y_} = ${tulis(Math.round(-r.dalam * 100) / 100)}, terlalu dalam.`, `Paling dalam ${y_} = ${tulis(-K.dalam)}.`], arena: [`Seranganmu keluar dari tanah di ${x_} = ${tulis(Math.round((r.x2 ?? 0) * 100) / 100)}, di luar arena.`, 'Giliranmu belum terpakai.'] }[r.gagal];
+    akar: ['Lintasanmu tidak melewati ORB dan tidak punya dua akar.', `Lewati kristal di (${tulis(r.x0)}, ${A.senjata.staff.tinggi}), atau buat ${NAMA.yp} negatif.`], arena: [`Seranganmu keluar dari tanah di ${x_} = ${tulis(Math.round((r.x2 ?? 0) * 100) / 100)}, di luar arena.`, 'Giliranmu belum terpakai.'] }[r.gagal];
 }
 /* Dipanggil coba() untuk a > 0. true = sudah ditangani. */
 function cobaLembah(r, aksi) {
@@ -87,13 +88,20 @@ async function mainLembah(r) {
 }
 
 /* ---------- Gambar ---------- */
-function garisJalur(J, s0, s1, w, putus) { for (const [l, c] of [[6, '#150b1bc0'], [3, w]]) { g.strokeStyle = c; g.lineWidth = px(l); g.setLineDash(putus ? [px(7), px(6)] : []); g.beginPath(); let n = 0; for (let i = 0; i < J.length; i += 4) { const [x, y, s] = J[Math.min(i, J.length - 1)]; if (s < s0 || s > s1) continue; n++ ? g.lineTo(SX(x), SY(y)) : g.moveTo(SX(x), SY(y)); } const e = J[J.length - 1]; if (s1 >= e[2] && n) g.lineTo(SX(e[0]), SY(e[1])); g.stroke(); } g.setLineDash([]); }
+function garisJalur(J, s0, s1, w, putus) { for (const [l, c] of [[6, '#150b1bc0'], [3, w]]) { g.strokeStyle = c; g.lineWidth = px(l); g.setLineDash(putus ? [px(7), px(6)] : []); g.beginPath(); let n = 0; for (let i = 0; i < J.length; i += 4) { const [x, y, s] = J[Math.min(i, J.length - 1)]; if (s < s0 || s > s1) continue; if (y < -palingBawah() - 0.5) { n = 0; continue; } n++ ? g.lineTo(SX(x), SY(y)) : g.moveTo(SX(x), SY(y)); } const e = J[J.length - 1]; if (s1 >= e[2] && n) g.lineTo(SX(e[0]), SY(e[1])); g.stroke(); } g.setLineDash([]); }
 /* Bekas tebasan: pita yang meruncing di kedua ujung, mengikuti grafiknya dari jarak tempuh s0 sampai s1 */
 function bilah(r, s0, s1, a) {
   if (s1 - s0 < 0.1) return; const n = 36, P = Array.from({ length: n + 1 }, (_, i) => letakLembah(r, s0 + (s1 - s0) * i / n)), sisi = (b, d) => P.map(([x, y], i) => { const [p, q] = P[Math.max(0, i - 1)], [u, v] = P[Math.min(n, i + 1)], l = Math.hypot(u - p, v - q) || 1, k = b * Math.sin(Math.PI * Math.min(1, 0.04 + 0.96 * (i / n)) ** 1.6) * d; return [SX(x - (v - q) / l * k), SY(y + (u - p) / l * k)]; });
   g.save(); g.globalAlpha = a; for (const [b, c] of [[0.26, '#150b1b'], [0.2, '#8fdcff'], [0.1, '#ffffff']]) { g.fillStyle = c; g.beginPath(); for (const [x, y] of [...sisi(b, 1), ...sisi(b, -1).reverse()]) g.lineTo(x, y); g.fill(); } g.restore();
 }
+/* Titik terendah di bawah tepi layar: tanda panah dengan nilai y, dan cahaya ledakan staff dari bawah */
+function tandaDalam([x, y], tLedak = null) {
+  if (SY(y) <= H) return; G.tandaDalam = true; const X = Math.max(px(44), Math.min(W - px(44), SX(x))), u = tLedak === null ? 1 : (G.t - tLedak) / 700;
+  if (u < 1) { const R = S * (2 + 3 * u), r = g.createRadialGradient(SX(x), H, 0, SX(x), H, R); r.addColorStop(0, '#fff3c0'); r.addColorStop(0.35, '#6ec4ffb0'); r.addColorStop(1, '#6ec4ff00'); g.save(); g.globalAlpha = 1 - u; g.fillStyle = r; g.fillRect(SX(x) - R, H - R, R * 2, R); g.restore(); }
+  g.fillStyle = '#ffffff'; g.strokeStyle = '#150b1b'; g.lineWidth = px(3); g.beginPath(); g.moveTo(X - px(7), H - px(13)); g.lineTo(X + px(7), H - px(13)); g.lineTo(X, H - px(4)); g.closePath(); g.stroke(); g.fill(); teks('y = ' + bilangan(Math.round(y * 10) / 10), X, H - px(24), '#ffffff', 13, 'center');
+}
 function gambarLembah() {
-  if (G.jalurBidik) garisJalur(G.jalurBidik, 0, 1e9, '#ffffff', true); const m = G.lembah; if (!m || !m.s) return; const r = m.r; garisJalur(r.jalur, 0, m.s, m.warna); if (m.w !== 'katana') return;
+  G.tandaDalam = false;
+  if (G.jalurBidik) { garisJalur(G.jalurBidik, 0, 1e9, '#ffffff', true); tandaDalam(G.jalurBidik.reduce((a, b) => b[1] < a[1] ? b : a)); } if (G.lembah?.s) tandaDalam(G.lembah.r.puncak, G.lembah.w === 'staff' ? G.vertex?.tLedak ?? null : null); const m = G.lembah; if (!m || !m.s) return; const r = m.r; garisJalur(r.jalur, 0, m.s, m.warna); if (m.w !== 'katana') return;
   if (m.s < r.sMuncul) return bilah(r, Math.max(0, m.s - 1.6), m.s, 1); bilah(r, r.sMuncul, m.s, m.tPenuh === null ? 1 : Math.max(0.35, 1 - (G.t - m.tPenuh) / 2000));
 }
