@@ -29,7 +29,7 @@ const siap = Promise.all(tunggu_).then(() => { for (const k in ST) if (ST[k].tuk
 /* ---------- Keadaan yang digambar ---------- */
 const G = { t: 0, hero: { x: -2, y: 0, arah: 1, s: 'diam', f: 0 }, raja: { x: 3, y: 0, arah: -1, s: 'xbow', f: 0 }, nyawa: 100, nyawaRaja: ATURAN.raja.nyawa, o: null, lihat: false, senjata: 'katana', kurva: null, bidik: null, titik: [], tempat: 'lair', gridA: 1, jebak: null, asap: null, peluru: null, fx: [], angka: [], goyang: 0, simpan: 0, isi: new Map(), judul: null, fase: 1, merah: 0, kam: 0 };   // kam = x di tengah layar
 let W = 0, H = 0, S = 40, dpr = 1, OX = 0, OY = 0;   // S = px kanvas per satuan
-function ukur() { const r = cv.getBoundingClientRect(); if (r.width < 10) return; dpr = Math.min(3, devicePixelRatio || 1); W = cv.width = Math.round(r.width * dpr); H = cv.height = Math.round(r.height * dpr); S = Math.min(W / 12.9, H / 7.7); OX = W / 2 - G.kam * S; OY = H - Math.max(S * 0.95, Math.min(S * 1.6, (H - S * 6.7) * 0.6)); }
+function ukur() { const r = cv.getBoundingClientRect(); if (r.width < 10) return; dpr = Math.min(3, devicePixelRatio || 1); W = cv.width = Math.round(r.width * dpr); H = cv.height = Math.round(r.height * dpr); const b = G.bawah || 0.95; S = Math.min(W / 12.9, H / (6.75 + b)); OX = W / 2 - G.kam * S; OY = H - Math.max(S * b, Math.min(S * 1.6, (H - S * 6.7) * 0.6)); }
 addEventListener('resize', ukur); new ResizeObserver(ukur).observe(cv);
 /* Kamera: tetap di Origin Stone selama pertarungannya muat di layar, lalu bergeser secukupnya. Tidak melewati tepi arena. */
 let tKam = 0; function kamera() {
@@ -67,10 +67,10 @@ function angkaSumbu() { if (G.gridA < 0.5) return; const Xy = Math.max(px(18), M
 function kotak(k, w, l = 2, isi = '') { const a = [SX(k[0]), SY(k[3]), (k[2] - k[0]) * S, (k[3] - k[1]) * S]; if (isi) { g.fillStyle = isi; g.fillRect(...a); } g.strokeStyle = '#150b1bcc'; g.lineWidth = px(l + 2); g.strokeRect(...a); g.strokeStyle = w; g.lineWidth = px(l); g.strokeRect(...a); }
 function bahaya(o) {
   const pulsa = 0.75 + 0.25 * Math.sin(G.t / 260);
-  for (const [p, q] of bahayaUntuk(o, G.senjata)) { const a = SX(p), b = SX(q), h = S * (o.sapu ? ATURAN.sapu.tinggi : 0.95), gr = g.createLinearGradient(0, OY - h, 0, OY); gr.addColorStop(0, '#ff3a2e00'); gr.addColorStop(1, `rgba(255,58,46,${0.5 * pulsa})`); g.fillStyle = gr; g.fillRect(a, OY - h, b - a, h);
+  for (const [p, q] of bahayaUntuk(o, zona())) { const a = SX(p), b = SX(q), h = S * (o.sapu ? ATURAN.sapu.tinggi : 0.95), gr = g.createLinearGradient(0, OY - h, 0, OY); gr.addColorStop(0, '#ff3a2e00'); gr.addColorStop(1, `rgba(255,58,46,${0.5 * pulsa})`); g.fillStyle = gr; g.fillRect(a, OY - h, b - a, h);
     g.save(); g.beginPath(); g.rect(a, OY, b - a, px(9)); g.clip(); g.fillStyle = '#c92a20'; g.fillRect(a, OY, b - a, px(9)); g.strokeStyle = '#ffb09f'; g.lineWidth = px(3); g.beginPath(); for (let x = a - px(10); x < b + px(10); x += px(10)) { g.moveTo(x, OY + px(10)); g.lineTo(x + px(10), OY); } g.stroke(); g.restore(); }
   /* daerah hijau digambar di atas merah: di sana katana selalu mendapat QTE tebas. Raja yang diam tidak mendarat, jadi hijaunya sampai ke bawah raja */
-  const pinggir = G.senjata === 'katana' && !o.terbang && ATURAN.tebas; if (pinggir) for (const [p, q] of o.gerak ? [[o.ke - pinggir.dekat, o.ke - pinggir.daerah], [o.ke + pinggir.daerah, o.ke + pinggir.dekat]] : [[o.ke - pinggir.dekat, o.ke + pinggir.dekat]]) { const a = SX(p), w = SX(q) - a, h = S * 0.5, gr = g.createLinearGradient(0, OY - h, 0, OY); gr.addColorStop(0, '#62f08c00'); gr.addColorStop(1, `rgba(98,240,140,${0.6 * pulsa})`); g.fillStyle = gr; g.fillRect(a, OY - h, w, h); g.fillStyle = '#62f08c'; g.fillRect(a, OY, w, px(9)); }
+  const pinggir = zona() === 'katana' && !o.terbang && ATURAN.tebas; if (pinggir) for (const [p, q] of o.gerak ? [[o.ke - pinggir.dekat, o.ke - pinggir.daerah], [o.ke + pinggir.daerah, o.ke + pinggir.dekat]] : [[o.ke - pinggir.dekat, o.ke + pinggir.dekat]]) { const a = SX(p), w = SX(q) - a, h = S * 0.5, gr = g.createLinearGradient(0, OY - h, 0, OY); gr.addColorStop(0, '#62f08c00'); gr.addColorStop(1, `rgba(98,240,140,${0.6 * pulsa})`); g.fillStyle = gr; g.fillRect(a, OY - h, w, h); g.fillStyle = '#62f08c'; g.fillRect(a, OY, w, px(9)); }
 }
 function garis(f, a, b, w, putus) { for (const [l, c] of [[6, '#150b1bc0'], [3, w]]) { g.strokeStyle = c; g.lineWidth = px(l); g.setLineDash(putus ? [px(7), px(6)] : []); g.beginPath(); for (let i = 0; i <= 90; i++) { const x = a + (b - a) * i / 90; g.lineTo(SX(x), SY(f(x))); } g.stroke(); } g.setLineDash([]); }
 function rencana(o) {   // bayangan di titik kontak + jalur raja
@@ -105,7 +105,7 @@ function gambarVertex() {
   if (m) {
     const um = G.t - m.tSiap, S0 = P.LAMA.siap; if (um < S0) { const u = um / S0; s.kumpul = { x: m.x0, y: m.y0, L: m.L, u }; }   // tenaga berkumpul di ORB
     if (m.x !== null && m.tLedak === null) s.terbang = { f: m.f, x0: m.x0, x: m.x, d: Math.sign(m.x2 - m.x0), L: m.L };
-    if (m.tLedak !== null) { const umur = G.t - m.tLedak; s.ledak = { x: m.h, y: m.k, L: m.L, jenis: m.jenis, umur }; s.debris = { f: m.f, h: m.h, x2: m.x2, L: m.L, jenis: m.jenis, umur, laju: m.laju }; }
+    if (m.tLedak !== null) { const umur = G.t - m.tLedak; s.ledak = { x: m.h, y: m.k, L: m.L, jenis: m.jenis, umur }; s.debris = { f: m.f, h: m.h, x2: m.x2, L: m.L, jenis: m.jenis, umur, laju: m.laju, ...m.debris }; }
   } else if (G.simpan) s.simpanan = { x: orb.x, y: orb.y, L: P.tingkatDuel(G.simpan) };
   P.gambar(g, { W, H, S, OX, OY }, G.t, s); if (orb && G.senjata === 'staff') gambarKristalOrb(orb);   // kristal staff melayang di tempat ORB (aturan j)
 }
@@ -115,8 +115,8 @@ function tepiArena() { for (const s of [-1, 1]) { const x = SX(s * (ATURAN.arena
 function penunjukOrigin() { const h = G.hero; if (Math.abs(h.x) <= ATURAN.dekatOrigin || !G.gridA || G.judul || G.mode === 'buka') return; const s = Math.sign(h.x), Y = px(112), X = s > 0 ? px(12) : W - px(12); g.fillStyle = '#96f0ff'; g.strokeStyle = '#150b1b'; g.lineWidth = px(3); g.beginPath(); g.moveTo(X, Y); g.lineTo(X + s * px(11), Y - px(8)); g.lineTo(X + s * px(11), Y + px(8)); g.closePath(); g.stroke(); g.fill(); teks('Origin Stone', X + s * px(18), Y, '#96f0ff', 13, s > 0 ? 'left' : 'right'); }
 function gambar() {
   if (!W) return; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.save(); if (G.goyang > G.t) g.translate((Math.random() - 0.5) * px(7), (Math.random() - 0.5) * px(5));
-  kamera(); latar(); if (G.tempat === 'hutan') { gambarJebakan(); gambarTajuk(); } tepiArena(); batuOrigin(); grid(); const o = G.o, r = G.raja, h = G.hero;
-  if (o && G.lihat) bahaya(o); gear(); angkaSumbu();
+  aturBawah(); kamera(); latar(); gambarTanah(); if (G.tempat === 'hutan') { gambarJebakan(); gambarTajuk(); } tepiArena(); batuOrigin(); grid(); gridBawah(); const o = G.o, r = G.raja, h = G.hero;
+  if (o && G.lihat) bahaya(o); gear(); angkaSumbu(); angkaBawah();
   if (o && o.sapu && G.lihat && !G.main) {   // sapuan lantai: garis setinggi lompatan yang diperlukan
     const Y = SY(ATURAN.sapu.tinggi), [p, q] = o.bahaya[0]; g.strokeStyle = '#ff7a68'; g.lineWidth = px(2.5); g.setLineDash([px(9), px(6)]); g.beginPath(); g.moveTo(SX(p), Y); g.lineTo(SX(q), Y); g.stroke(); g.setLineDash([]); teks('Lompati!', SX(h.x), SY(h.y + 2.15), '#ff9d8f', 17);
   }
@@ -130,12 +130,12 @@ function gambar() {
   for (const t of G.titik) tanda(t.x, t.t, t.w, t.y, t.polos);
   if (G.selisih) { const { x, y, ke } = G.selisih, Y = Math.max(px(60), Math.min(H - px(8), SY(ke))); g.strokeStyle = '#ff7a68'; g.lineWidth = px(3); g.setLineDash([px(6), px(5)]); g.beginPath(); g.moveTo(SX(x), SY(y)); g.lineTo(SX(x), Y); g.stroke(); g.setLineDash([]); g.fillStyle = '#ff7a68'; g.beginPath(); g.arc(SX(x), Y, px(5), 0, 7); g.fill(); }   // lintasannya lewat di titik merah, bukan di tempat berangkat
   const m = G.sapuan; if (m && Math.abs(m.x) < 16) tempel(m.s, m.f[Math.floor(G.t / 70) % 4], m.x, m.y, { arah: m.arah, skala: m.skala });
-  gambarVertex();
+  gambarLembah(); gambarVertex();
   const p = G.peluru; if (p) tempel(p.s, Math.floor(G.t / 80) % 4, p.x, p.y, { putar: p.putar, skala: p.skala || 1 });
   for (const e of G.fx) { const i = Math.floor((G.t - e.t0) / e.d); if (i < 0) continue; if (e.ke !== undefined) { const u = Math.min(1, (G.t - e.t0) / e.ms); tempel(e.s, e.f[i % e.f.length], e.x + (e.ke - e.x) * u, e.y + ((e.yk ?? e.y) - e.y) * u, { arah: e.arah, putar: e.putar, skala: e.skala }); } else if (i < e.f.length) tempel(e.s, e.f[i], e.x, e.y, { arah: e.arah, skala: e.skala }); }
   G.fx = G.fx.filter(e => G.t - e.t0 < (e.ms || e.d * e.f.length));
   if (G.fase !== 'latihan') { const w = S * 1.25, X = SX(h.x) - w / 2, Y = SY(h.y + 1.62); bar(X, Y, w, px(7), G.nyawa / ATURAN.pendekar.nyawa, '#62f08c'); teks(String(Math.max(0, G.nyawa)), X + w / 2, Y - px(9), '#f7eee0', 14); if (G.simpan) teks('+' + G.simpan, X + w + px(6), Y + px(3), '#cfd8ff', 14, 'left'); }
   for (const a of G.angka) { const u = (G.t - a.t0) / 1100; if (u >= 0 && u < 1) { g.globalAlpha = Math.min(1, (1 - u) * 3); teks(a.n, SX(a.x), SY(a.y) - u * px(34), a.w, a.b || 24); g.globalAlpha = 1; } } G.angka = G.angka.filter(a => G.t - a.t0 < 1100);
   if (G.fase !== 'latihan') { const w = Math.min(W * 0.72, px(620)), X = (W - w) / 2, Y = px(24); bar(X, Y, w, px(10), G.nyawaRaja / angkaLawan(G.fase).nyawa, '#e8402f'); for (const b of angkaLawan(G.fase).cekPoin || []) { const m = X + w * b / angkaLawan(G.fase).nyawa, lewat = G.cek && G.cek.g.nyawaRaja <= b; g.fillStyle = lewat ? '#ffd23c' : '#f7eee0'; g.fillRect(m - px(1), Y - px(2), px(2), px(14)); g.beginPath(); g.moveTo(m, Y + px(12)); g.lineTo(m + px(5), Y + px(17)); g.lineTo(m, Y + px(22)); g.lineTo(m - px(5), Y + px(17)); g.closePath(); g.strokeStyle = '#150b1b'; g.lineWidth = px(3); g.stroke(); g.fill(); } teks(lawan().nama, X, px(11), '#f7eee0', 14, 'left'); teks(String(Math.max(0, G.nyawaRaja)), X + w, px(11), '#f7eee0', 14, 'right'); }
-  penunjukOrigin(); if (G.judul) teks(G.judul, W / 2, G.fase === 'latihan' ? px(24) : px(68), '#ffd23c', 20); g.restore(); if (G.gelap) { g.fillStyle = `rgba(16,8,20,${G.gelap})`; g.fillRect(0, 0, W, H); }
+  penunjukOrigin(); if (G.judul) teks(G.judul, W / 2, G.fase === 'latihan' ? px(24) : px(W < px(560) ? 100 : 68), '#ffd23c', 20); g.restore(); if (G.gelap) { g.fillStyle = `rgba(16,8,20,${G.gelap})`; g.fillRect(0, 0, W, H); }
 }

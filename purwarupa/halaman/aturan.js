@@ -32,8 +32,11 @@ const ATURAN = {
   pental: 3,                             // serangan raja yang mengenai tempat pendekar melemparnya sejauh ini (kotak), menjauhi raja; di tepi arena ia terlempar melewati raja
   sapu: { tinggi: 1 },                   // serangan yang menyapu lantai: lompatan (katana atau Charge) setinggi ini lolos; yang menembak dari lantai pasti terkena damage dan terpental (aturan j)
   penanda: 6,                            // damage panah penanda crossbow: lurus ke titik lemah di bayangan, ditembakkan sebelum raja bergerak, menembus tubuh dan medan
-  charge: 20, chargeMaks: 40, ultimate: 40, damageJatuh: 6, waktuHitung: 9,
-  combo: 4,                              // banyak slot combo (aturan j): sebanyak ini bentuk lintasan berbeda yang mengenai titik lemah membuka ULTIMATE
+  charge: 20, chargeMaks: 40, ultimate: 30, damageJatuh: 6, waktuHitung: 9,
+  combo: 3,                              // banyak slot combo (aturan j): sebanyak ini bentuk lintasan berbeda yang mengenai titik lemah membuka ULTIMATE
+  /* Serangan lewat bawah tanah, dipakai bila a > 0 (permintaan j). slot = isi combo yang dipakai (aturan j); tambah = damage di atas nilai titik lemah / tubuh senjatanya, untuk semua senjata (sepertiga ULTIMATE, jadi satu slot sama nilainya di keduanya);
+     dalam = titik terendah paling dalam; atas = setinggi ini serangannya menghilang; cepat = ms per kotak lintasan */
+  lembah: { slot: 1, tambah: 10, dalam: 6, atas: 7, cepat: 85, nama: { katana: 'Rising Slash', crossbow: 'Burrow Shot', staff: 'Buried Meteor' } },
   bantuanSetelah: 2,                     // sekian giliran beruntun tanpa kena, satu atau dua nilai diisikan
 };
 /* SERANGAN RAJA. Jarak ditulis dari kaki pendekar (h), positif ke arah raja.
@@ -157,7 +160,7 @@ const kotakRaja = (o, z, bagian = 'badan') => (_P[z.pose][bagian] || []).map(b =
    jenis: 'inti' | 'badan' | 'lintas' (staff, di luar puncak) | 'tebas' (katana mendarat di dekat raja) | 'penghalang' | 'perisai' (tertahan sebelum menyentuh tubuh) | 'lewat' | 'charge' | 'tersangkut' */
 function nilai([a, p, q], w, o, aksi = 'serang') {
   const st = w === 'staff'; let x0 = aksi === 'charge' ? o.h : asal(w, o); const yAwal = st && aksi !== 'charge' ? ATURAN.senjata.staff.tinggi : 0, f = st ? x => a * (x - p) ** 2 + q : x => a * (x - p) * (x - q), T = ATURAN.tolAwal, W = ATURAN.senjata[w];
-  if (!a) return { gagal: 'nol', x0 };
+  if (!a) return { gagal: 'nol', x0 }; if (a > 0 && aksi === 'serang') return nilaiLembah([a, p, q], w, o);
   const diP = Math.abs(p - x0) <= T, diQ = Math.abs(q - x0) <= T;
   if (st && aksi === 'charge' && diP) return { gagal: 'nol', x0 };   // puncak tepat di atas tempat berangkat: tidak ada parabola yang memuat keduanya
   const kecil = st && aksi !== 'charge' && (diP || Math.abs(f(x0) - yAwal) > T), xk = x0;
@@ -248,4 +251,41 @@ function panduStaff(o) {
 }
 /* Situasi adil: ketiga senjata punya jawaban sederhana yang mengenai titik lemah. Situasi lain tidak dipakai. */
 const adil = (o, boleh = ['katana', 'crossbow', 'staff']) => !!o && boleh.every(w => { const p = pandu(o, w, 'x2'); return p?.k > 0 || w === 'staff' && (o.kebal.length > 0 || o.inti[1] <= ATURAN.senjata.staff.tinggi) && p?.b > 0; });   // titik lemah di balik perisai atau tidak lebih tinggi dari ORB: titik puncak staff cukup mengenai tubuh
-if (typeof module !== 'undefined') module.exports = { kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, senjataBoleh, kenaJebakan, situasi, asal, nilai, waktu, jadwal, letakRaja, waktuRaja, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };
+/* SERANGAN LEWAT BAWAH TANAH (a > 0). Hanya bagian di atas lantai yang bisa mengenai musuh.
+   katana   = tebasan masuk ke tanah di kaki (akar pertama), keluar di akar kedua, lalu melanjutkan grafiknya ke atas dalam bentuk tebasan (aturan j)
+   crossbow = crystal berangkat 1 kotak di depan kaki, menempuh parabola di bawah tanah, keluar di akar kedua, lalu terus naik
+   staff    = meteor berangkat dari ORB, meledak di titik terendah, lalu debrisnya naik mengikuti parabola. Tanpa lewat ORB: berangkat dari akar terdekat, damage kecil
+   gagal: 'nol' | 'asal' | 'dalam' | 'arena' | 'akar'. Hasilnya memuat jalur = [[x, y, jarak tempuh], ...] dan sKena = jarak tempuh saat kena. Pendekar tidak berpindah. */
+function nilaiLembah([a, p, q], w, o) {
+  const K = ATURAN.lembah, st = w === 'staff', T = ATURAN.tolAwal, x0 = asal(w, o), yo = st ? ATURAN.senjata.staff.tinggi : 0, f = st ? x => a * (x - p) ** 2 + q : x => a * (x - p) * (x - q), h = { x0, xk: x0, yAwal: yo, lembah: true };
+  const bawah = st ? [p, q] : [(p + q) / 2, f((p + q) / 2)], diP = Math.abs(p - x0) <= T, diQ = Math.abs(q - x0) <= T; let xa = x0, kecil = false;
+  if (!st && !diP && !diQ) return { ...h, gagal: 'asal', y0: f(x0) };
+  if (st && (diP || Math.abs(f(x0) - yo) > T)) { if (q >= -0.05) return { ...h, gagal: 'akar', y0: f(x0) }; kecil = true; xa = p - (diP ? o.s : Math.sign(p - x0)) * Math.sqrt(-q / a); }
+  if (-bawah[1] > K.dalam + E6) return { ...h, gagal: 'dalam', dalam: -bawah[1] };
+  const x2 = st ? 2 * p - xa : diP ? q : p, d = x2 > xa ? 1 : -1; if (Math.abs(x2 - xa) < 0.25) return { ...h, gagal: 'nol' };
+  const muncul = !st ? x2 : q < 0 ? p + d * Math.sqrt(-q / a) : p; if (Math.abs(muncul) > ATURAN.arena) return { ...h, gagal: 'arena', x2: muncul };
+  /* jalur: titik-titik berjarak kurang lebih 0,02 kotak */
+  const J = [[xa, f(xa), 0]]; let s = 0, x = xa, y = f(xa), pk = null, mk = null; const tambah = (u, v) => { s += Math.hypot(u - x, v - y); x = u; y = v; J.push([x, y, s]); };
+  const sampai = b => { while ((b - x) * d > E6) { const m = st ? 2 * a * (x - p) : a * (2 * x - p - q), u = x + d * 0.02 / Math.hypot(1, m), v = (b - u) * d <= 0 ? b : u; tambah(v, f(v)); } };
+  if (st) { sampai(p); pk = s; } if (!st || q < 0) sampai(muncul); mk = s;
+  while (y < K.atas && Math.abs(x) < ATURAN.arena) { const m = st ? 2 * a * (x - p) : a * (2 * x - p - q), u = x + d * 0.02 / Math.hypot(1, m); tambah(u, f(u)); }
+  const r = { ...h, x0: xa, y0: f(xa), yk: f(x0), kecil, x2: muncul, d, f, puncak: bawah, jalur: J, sPuncak: pk, sMuncul: mk, lompat: false, hijau: false, jenis: 'lewat', akhir: x }, badan = (x, y) => o.badan.some(k => dlm(k, x, y));
+  Object.assign(r, { x, y, sKena: s, sAkhir: s }); const kena = (j, t) => Object.assign(r, { jenis: j, x: t[0], y: t[1], sKena: t[2] });
+  /* staff yang titik terendahnya masih di atas lantai: ledakannya sendiri bisa kena */
+  if (st && q >= 0) { const L = ATURAN.senjata.staff.jangkau, t = J.find(t => t[2] >= pk); if (dlm(o.kotakInti, p, q)) return kena('inti', t); if (o.badan.some(k => dlm([k[0], k[1] - L, k[2], k[3] + L], p, q, L))) { kena('badan', t); r.diPuncak = true; } }
+  for (const t of J) { if (t[2] < (pk ?? mk) || t[1] < 0) continue; const [u, v] = t;
+    if (r.jenis === 'lewat' && o.jebakan && kenaJebakan(o, u, v, false)) { kena('penghalang', t); r.sAkhir = t[2]; break; } if (r.jenis === 'lewat' && o.kebal.some(k => dlm(k, u, v))) { kena('perisai', t); r.sAkhir = t[2]; break; }
+    if (dlm(o.kotakInti, u, v)) { r.diPuncak = false; return kena('inti', t); } if (r.jenis === 'lewat' && badan(u, v)) kena('badan', t); }
+  return r;
+}
+/* Letak kepala serangan setelah menempuh jarak s */
+function letakLembah(r, s) { const J = r.jalur; let a = 0, b = J.length - 1; while (a < b) { const m = (a + b) >> 1; if (J[m][2] < s) a = m + 1; else b = m; } return J[a]; }
+/* Sama seperti jadwal(): serangan dan musuh bertemu di bayangan pada saat yang sama; lintasan yang meleset dari bayangan tetapi menyentuh musuh yang bergerak dihitung kena tubuh. */
+function jadwalLembah(r, w, o) {
+  const c = ATURAN.lembah.cepat * ATURAN.senjata[w].tempo, tr = waktuRaja(o), tk = (r.jenis === 'lewat' ? r.sMuncul : r.sKena) * c, kontak = Math.max(tk, tr), j = { cepat: c, mulai: kontak - tk, raja: kontak - tr, kontak };
+  if (r.jenis === 'lewat') for (const [x, y, s] of r.jalur) { if (s < r.sMuncul || y < 0) continue; const z = letakRaja(o, j.mulai + s * c - j.raja);
+    if (kotakRaja(o, z, 'kebal').some(k => dlm(k, x, y))) { Object.assign(r, { jenis: 'perisai', x, y, sKena: s, sAkhir: s }); break; }
+    if (kotakRaja(o, z).some(b => dlm([b[0] + 0.15, b[1] + 0.15, b[2] - 0.15, b[3] - 0.15], x, y))) { Object.assign(r, { jenis: 'badan', serempet: true, x, y, sKena: s }); break; } }
+  j.kontak = Math.max(j.mulai + (r.jenis === 'lewat' ? r.sAkhir : r.sKena) * c, r.jenis === 'lewat' ? kontak : 0); j.sampai = j.mulai + r.sAkhir * c; return j;
+}
+if (typeof module !== 'undefined') module.exports = { nilaiLembah, letakLembah, jadwalLembah, kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, senjataBoleh, kenaJebakan, situasi, asal, nilai, waktu, jadwal, letakRaja, waktuRaja, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };

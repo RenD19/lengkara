@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><title>Lengkara: versi uji coba Level 1 dan 2</title>
-<meta name="claude:search" content="Purwarupa pertarungan bebas untuk belajar fungsi kuadrat: latihan bersama Nenek Parabela, Goblin Archer, Goblin Petarung, dan Goblin Shaman di Level 1, lalu Dire Wolf, Moon Guard, dan Werewolf King di Level 2. Pemain memilih katana, crossbow, atau staff, menyusun persamaan bentuk akar atau bentuk puncak, lalu mengenai bayangan musuh di titik kontak. Arena piksel halaman rumah, hutan goblin, dan kastil malam, dengan daftar hitbox tiap pose dan aturan rancangannya.">
+<meta name="claude:search" content="Purwarupa pertarungan bebas untuk belajar fungsi kuadrat: latihan bersama Nenek Parabela, Goblin Archer, Goblin Petarung, dan Goblin Shaman di Level 1, lalu Dire Wolf, Moon Guard, dan Werewolf King di Level 2. Pemain memilih katana, crossbow, atau staff, menyusun persamaan bentuk akar atau bentuk puncak, lalu mengenai bayangan musuh di titik kontak. Arena piksel halaman rumah, hutan goblin, dan kastil malam. Nilai a positif membuka serangan lewat bawah tanah.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="gaya.css"></head><body>
@@ -54,6 +54,9 @@
   <h2>Combo</h2>
   <p><span class="nCombo"></span> slot di kiri atas arena terisi bila siswa mengenai <b class="kuning">titik lemah</b> dengan bentuk lintasan yang belum ada di sana. Bentuk ditentukan nilai <i class="v">a</i> dan jarak kedua akarnya, jadi lintasan yang hanya digeser atau dibalik arahnya tetap dianggap sama. Kena tubuh, tebasan, dan meleset tidak mengisi dan tidak mengurangi combo.</p>
   <p>Combo yang penuh membuka ULTIMATE (+<span id="nUlt"></span> damage), juga di Level 1. Slot kosong lagi setelah ULTIMATE kena, dan tetap terisi bila ULTIMATE meleset.</p>
+  <h2>Serangan lewat bawah tanah: <i class="v">a</i> positif</h2>
+  <p>Bila <i class="v">a</i> &gt; 0 dan combo berisi <span class="nLembah"></span> slot atau lebih, serangannya masuk ke tanah. Slot tertua terpakai (<span class="nLembah"></span> slot) saat serangan itu kena, dan tetap tersimpan bila meleset. Serangan ini tidak mengisi combo. Pendekar tetap di tempatnya, jadi serangan musuh masih harus dihindari, dan titik terendahnya paling dalam <i class="v">y</i> = −<span id="nDalam"></span>.</p>
+  <div id="lembahTabel"></div>
   <h2>Serangan tiap musuh</h2>
   <p>Tiap serangan hanya berisi tempat musuh, titik lemah, dan daerah bahaya. Arenanya datar, dan hanya hutan goblin yang punya jebakan gantung, dari <i class="v">x</i> = −12 sampai 12, dan tampilannya bergeser mengikuti pertarungan. Origin Stone menandai (0, 0). Siswa bebas bertarung jauh darinya, tetapi angkanya membesar, jadi satu peringatan muncul saat ia pertama kali lebih dari 5 kotak dari sana. Serangan musuh tidak melemparnya lebih jauh dari batas itu; hanya lompatannya sendiri yang bisa. Tidak ada soal atau pengecoh yang ditulis.</p>
   <div id="seranganTabel"></div>
@@ -63,5 +66,5 @@
   <h2>Hasil uji komputer</h2>
   <div id="uji"></div>
 </main>
-<script src="hitbox-raja.js"></script><script src="hitbox-level1.js"></script><script src="aturan.js"></script><script src="gambar.js"></script><script src="arena-level1.js"></script><script src="proyektil-vertex.js"></script><script src="latihan.js"></script><script src="duel.js"></script><script src="penjelasan.js"></script>
+<script src="hitbox-raja.js"></script><script src="hitbox-level1.js"></script><script src="aturan.js"></script><script src="gambar.js"></script><script src="arena-level1.js"></script><script src="proyektil-vertex.js"></script><script src="lembah.js"></script><script src="latihan.js"></script><script src="duel.js"></script><script src="penjelasan.js"></script>
 </body></html>
