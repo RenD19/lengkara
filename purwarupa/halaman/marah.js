@@ -5,21 +5,21 @@ const POSE_MARAH = { shaman: { s: 'shamanRapal', f: [1, 2, 3] }, murka: { s: 'sh
 const KATA_MARAH = { shaman: 'Arwah menarikmu', murka: 'Angin arwah mendorongmu', 1: 'Raungannya mendorongmu', 2: 'Raungannya mendorongmu', wyvern: 'Kepakannya menghembusmu', badai: 'Kepakannya menghembusmu' };
 async function marah(r) {
   if (r.jenis !== 'inti' || G.naikFase || G.nyawaRaja <= 0 || G.nyawa <= 0) return;
-  const h = G.hero, b = G.raja; if (G.akarLama?.fase !== G.fase || G.giliranLawan < G.akarLama.g) G.akarLama = { fase: G.fase, L: [] }; const Q = G.akarLama; Q.g = G.giliranLawan; Q.L = [jejakAkar(r), ...Q.L].slice(0, A.marah.ingat);
+  await rapikanKaki(); const h = G.hero, b = G.raja; if (G.akarLama?.fase !== G.fase || G.giliranLawan < G.akarLama.g) G.akarLama = { fase: G.fase, L: [] }; const Q = G.akarLama; Q.g = G.giliranLawan; Q.L = [jejakAkar(r), ...Q.L].slice(0, A.marah.ingat);
   const M = dorongMarah(G.fase, h.x, b.x, G.sisi, Q.L, boleh()); if (!M) return;
-  const P = POSE_MARAH[G.fase], x0 = h.x, y0 = b.y, y1 = P.y || 0; h.s = 'diam'; h.y = 0; Object.assign(G, { lihat: false, kurva: null, bidik: null, titik: [], crystal: null, jejakBayangan: false });
+  const P = POSE_MARAH[G.fase], x0 = h.x, y0 = b.y, y1 = P.y || 0; h.s = 'diam'; h.y = h.dasar; Object.assign(G, { lihat: false, kurva: null, bidik: null, titik: [], crystal: null, jejakBayangan: false });
   if (M.pindah) {   // boss berpindah sisi supaya pendekar punya tempat bergeser
     if (lawan().gerak === 'asap') { await asap(true); b.x = M.boss; b.y = y1; pasang(lawan().pose.siaga); b.arah = Math.sign(h.x - b.x) || 1; await asap(false); }
     else { const a = b.x; b.arah = Math.sign(M.boss - a) || 1; await gerak(520, u => { pasang(lawan().pose.pindah); b.x = a + (M.boss - a) * u; b.y = y0 * (1 - u) + 4 * 3 * u * (1 - u); }); b.y = 0; G.goyang = G.t + 120; }
   } else if (y0 !== y1) { pasang(lawan().pose.siaga); await gerak(260, u => { b.y = y0 + (y1 - y0) * u; }); }
   b.y = y1; b.arah = Math.sign(h.x - b.x) || b.arah; h.arah = -b.arah; const pose = () => { b.s = P.s; b.f = P.f[Math.floor(G.t / 110) % P.f.length]; };
-  G.judul = `${M.nama}!`; G.REKAP.marah = (G.REKAP.marah || 0) + 1; kata(`<b class="kuning">${Sebut()} marah karena titik lemahnya kena.</b> ${KATA_MARAH[G.fase]} ${M.dua ? `dua kali: ${tulis(M.dua[0])} + ${par(M.dua[1])} = ${tulis(M.d * M.n)}` : `${M.n} satuan ke ${M.d < 0 ? 'kiri' : 'kanan'}`}.`, G.kenal.has('marah') ? '' : 'Tanpa damage. Tempat berangkatmu berubah, jadi hitung akarnya lagi.'); G.kenal.add('marah');
+  G.judul = `${M.nama}!`; G.REKAP.marah = (G.REKAP.marah || 0) + 1; kata(`<b class="kuning">${Sebut()} marah karena titik lemahnya kena.</b> ${KATA_MARAH[G.fase]} ${M.dua ? `dua kali: ${tulis(M.dua[0])} + ${par(M.dua[1])} = ${tulis(M.d * M.n)}` : `${M.n} satuan ke ${M.d < 0 ? 'kiri' : 'kanan'}`}.`, G.kenal.has('marah') ? '' : 'Tanpa damage. Tempat berangkatmu berubah, jadi hitung lagi dari sana.'); G.kenal.add('marah');
   G.marah = { fase: G.fase, x: b.x + b.arah * 0.6, y: y1 + (P.y ? 1 : 1.7), x0, x1: M.ke, n: M.n, d: M.d, t0: G.t, tGeser: null }; G.goyang = G.t + 420; await gerak(420, pose);
   /* Satu dorongan, atau dua hembusan berurutan yang dijumlahkan (Twin Gust) */
   let dari_ = x0; for (const [i, v] of (M.dua || [M.d * M.n]).entries()) { const a = dari_, b = a + v, n = Math.abs(v), d = Math.sign(v); let debu = 0; if (i) { await gerak(260, pose); G.marah.lalu = { x0: G.marah.x0, x1: G.marah.x1, n: G.marah.n, d: G.marah.d }; G.goyang = G.t + 250; }
     Object.assign(G.marah, { x0: a, x1: b, n, d, t0: i ? G.t : G.marah.t0, tGeser: G.t }); h.arah = -d;   // terseret: badannya menghadap ke arah datangnya
-    await gerak(260 + 130 * n, u => { pose(); h.s = 'hempas'; h.f = 3; h.x = a + (b - a) * (1 - (1 - u) ** 2); if (G.t - debu > 90) { debu = G.t; G.fx.push({ s: 'debu', f: [8, 9, 10, 11], d: 70, x: h.x, y: 0, t0: G.t, skala: 0.7 }); } }); h.x = dari_ = b; }
-  h.x = M.ke; h.f = 5; await gerak(450, u => { if (u < 0.3) pose(); else pasang(lawan().pose.siaga); }); h.s = 'diam'; h.arah = Math.sign(b.x - h.x) || h.arah; await jeda(G.REKAP.marah === 1 ? 1200 : 200); G.marah = null; G.judul = null;
+    await gerak(260 + 130 * n, u => { pose(); h.s = 'hempas'; h.f = 3; h.x = a + (b - a) * (1 - (1 - u) ** 2); h.y = Math.max(permukaanG(h.x, h.dasar), h.y - 0.13); if (G.t - debu > 90) { debu = G.t; G.fx.push({ s: 'debu', f: [8, 9, 10, 11], d: 70, x: h.x, y: h.y, t0: G.t, skala: 0.7 }); } }); h.x = dari_ = b; }
+  h.x = M.ke; h.y = h.dasar = permukaanG(h.x, h.dasar); h.f = 5; await gerak(450, u => { if (u < 0.3) pose(); else pasang(lawan().pose.siaga); }); h.s = 'diam'; h.arah = Math.sign(b.x - h.x) || h.arah; await jeda(G.REKAP.marah === 1 ? 1200 : 200); G.marah = null; G.judul = null;
 }
 
 /* ---------- Gambar ---------- */

@@ -1,5 +1,5 @@
 /* LEVEL 3, Vertex Mount: arena gunung, batu yang menghalangi lintasan, fase terbang Mountain Wyvern, dan soal penutup dengan Staff of Vertex. Angka dan bentuk serangannya di aturan.js.
-   G.batu = batu yang sedang berdiri { kiri, kanan, bawah, atas, t0, runtuh (jam mulai runtuh), kena }. G.tongkat = Staff of Vertex yang tertancap { x }. */
+   G.batu = batu penghalang yang sedang berdiri { kiri, kanan, bawah, atas, dari, t0, kena }, G.pijak = pijakan pendekar, G.runtuhan = batu yang sedang runtuh. G.tongkat = Staff of Vertex yang tertancap { x }. */
 'use strict';
 /* ---------- Latar ---------- */
 const SUSUN_GUNUNG = [['dinding-tebing', -9.5], ['batu-salju', -7.5], ['gapura-batu', -5.5], ['pinus', -3.5], ['menara-batu', -2.5], ['tumpukan-batu', -0.5], ['pinus', 1.5], ['batu-salju', 3.5], ['dinding-tebing', 5.5], ['menara-batu', 7.5], ['sarang', 9.5], ['gapura-batu', 11.5], ['pinus', 13.5]];
@@ -13,37 +13,62 @@ function latarGunung() {
 
 /* ---------- Batu ---------- */
 const LAMA_BATU = 620;
-/* Mengganti batu yang berdiri. null = runtuh. Batu yang letaknya sama tidak runtuh dulu. */
+/* Mengganti batu penghalang yang berdiri. null = runtuh. Batu yang letaknya sama tidak runtuh dulu. */
+const runtuhkan = b => { if (!b) return; G.runtuhan.push({ ...b, runtuh: G.t }); if (b.bawah === 0) G.goyang = G.t + 200; };
 function pasangBatu(B) {
-  const b = G.batu; if (b && !b.runtuh && B && ['kiri', 'kanan', 'bawah', 'atas'].every(k => Math.abs(b[k] - B[k]) < 0.01)) return false;
-  if (b && !b.runtuh) { b.runtuh = G.t; G.batuLama = b; if (b.bawah === 0) G.goyang = G.t + 200; } G.batu = B ? { ...B, t0: G.t } : null; if (B && B.bawah === 0) G.goyang = G.t + 500; return !!B;
+  const b = G.batu; if (b && B && ['kiri', 'kanan', 'bawah', 'atas'].every(k => Math.abs(b[k] - B[k]) < 0.01)) return false;
+  runtuhkan(b); G.batu = B ? { ...B, dari: B.bawah === 0 ? 0 : B.atas + 1, t0: G.t } : null; if (B && B.bawah === 0) G.goyang = G.t + 500; return !!B;
+}
+/* ---------- Pijakan pendekar (aturan j: bertingkat mulai Level 3) ----------
+   G.pijak = batu tempat pendekar berdiri { kiri, kanan, bawah, atas, dari (tinggi sebelum bergerak), t0 }; hero.dasar = tinggi tempat ia berdiri. */
+Object.assign(G, { pijak: null, batu: null, runtuhan: [], umurPijak: 0 });
+const permukaanG = (x, maks) => permukaan([G.pijak, G.batu].filter(Boolean), x, maks);
+/* Ketinggian yang dicoba untuk serangan ini; di luar Level 3 selalu lantai. Giliran pertama memakai pijakan rendah. */
+function kakiUntuk(id) { if (!SERANGAN[id].kaki) return [0]; const h = G.hero, L = pilihKaki(id, h.dasar, G.umurPijak, Math.round(h.x), G.akarLama?.fase === G.fase ? G.akarLama.L : [], boleh()), a = A.pijakan.awal; return G.giliran === 0 && L.includes(a) ? [a, ...L.filter(k => k !== a)] : L; }
+/* Pendekar melangkah ke angka bulat terdekat di pijakan yang sama: bentuk puncak jarang mendarat tepat di angka bulat */
+async function rapikanKaki() {
+  const h = G.hero, x0 = h.x; if (Math.abs(x0 - Math.round(x0)) < 1e-6) { h.x = Math.round(x0); return; } if (!LEVEL3.includes(G.fase)) return;
+  const B = [G.pijak, G.batu].filter(Boolean), kini = B.find(b => x0 > b.kiri - 0.01 && x0 < b.kanan + 0.01 && Math.abs(b.atas - h.dasar) < 0.01), ok = x => Math.abs(x) < A.arena && (kini ? x >= kini.kiri && x <= kini.kanan : !B.some(b => b.bawah === 0 && x > b.kiri && x < b.kanan));
+  const L = [Math.round(x0), Math.floor(x0), Math.ceil(x0), Math.floor(x0) - 1, Math.ceil(x0) + 1].filter(ok), x1 = L.sort((a, b) => Math.abs(a - x0) - Math.abs(b - x0))[0] ?? Math.round(x0);
+  h.arah = Math.sign(x1 - x0) || h.arah; await gerak(150 + 120 * Math.abs(x1 - x0), u => { h.s = 'lompat'; h.f = 6; h.x = x0 + (x1 - x0) * u; h.y = h.dasar + 0.25 * Math.sin(Math.PI * u); }); Object.assign(h, { x: x1, y: h.dasar, s: 'diam' });
+}
+/* Pendekar mendarat di batu penghalang: batu itu menjadi pijakannya, dan pijakan lamanya runtuh */
+function tukarPijak() { const h = G.hero, b = G.batu; if (!b || !h.dasar || Math.abs(b.atas - h.dasar) > 0.01 || h.x < b.kiri - 0.02 || h.x > b.kanan + 0.02) return; runtuhkan(G.pijak); G.pijak = { ...b, dari: b.atas }; G.batu = null; G.umurPijak = 0; }
+/* Pijakan di bawah kaki pendekar naik atau turun menjadi setinggi k */
+async function pasangPijak(k) {
+  const h = G.hero, P = G.pijak, K = A.pijakan, y0 = h.dasar, x = Math.round(h.x), di = P && y0 && Math.abs(P.atas - y0) < 0.01 && x > P.kiri && x < P.kanan; G.umurPijak = k === y0 && (di || !k) ? G.umurPijak + 1 : 1; if (P && !di) { runtuhkan(P); G.pijak = null; }
+  if (k === y0 && (!k || di && Math.abs(P.kiri + K.lebar - x) < 0.01)) return; const bukit = K.bukit.includes(G.fase);
+  if (!k) { runtuhkan(G.pijak); G.pijak = null; } else G.pijak = { kiri: x - K.lebar, kanan: x + K.lebar, bawah: bukit ? 0 : k - K.tebal, atas: k, dari: y0, t0: G.t, pijak: true }; if (bukit || !k) G.goyang = G.t + 350;
+  if (!G.kenal.has('naik')) { G.kenal.add('naik'); kata('<b class="kuning">Batunya bergerak!</b> Pijakanmu naik.'); } h.s = 'diam'; await gerak(LAMA_BATU, u => { h.y = y0 + (k - y0) * u * (2 - u); }); h.y = h.dasar = k;
 }
 function satuBatu(b) {
-  const u = b.runtuh ? 1 : Math.min(1, (G.t - b.t0) / LAMA_BATU), r = b.runtuh ? (G.t - b.runtuh) / 480 : 0; if (r >= 1) return; const n = u * (2 - u), tengah = (b.kiri + b.kanan) / 2, goyang = b.kena && G.t - b.kena < 400 ? Math.sin(G.t / 18) * px(2) : 0; g.save();
-  if (b.bawah === 0) { const i = IMG['gunung-bukit-S'], z = (b.kanan - b.kiri + 0.3) * S / i.naturalWidth, y = SY(b.atas * n * (1 - r * r)); g.beginPath(); g.rect(0, 0, W, OY + 1); g.clip(); g.globalAlpha = 1 - r * 0.6; g.imageSmoothingEnabled = z < 1; g.drawImage(i, SX(tengah) - i.naturalWidth * z / 2 + goyang, y, i.naturalWidth * z, i.naturalHeight * z); }
-  else { const i = IMG['gunung-platform-M-a'], w = (b.kanan - b.kiri) * S, h = (b.atas - b.bawah) * S; g.globalAlpha = (1 - r) * n; g.imageSmoothingEnabled = w < i.naturalWidth; g.drawImage(i, SX(b.kiri) + goyang, SY(b.atas) - (1 - n) * S + r * r * S * 2 + (b.runtuh ? 0 : Math.sin(G.t / 600) * px(1)), w, h * 1.08); }
-  g.restore(); const f = r ? Math.floor(r * 4) : u < 1 && b.bawah === 0 ? Math.floor(u * 4) : -1; if (f >= 0) { const i = IMG[r ? 'gunung-runtuh' : 'gunung-naik'], z = S / U * 1.2; g.imageSmoothingEnabled = z < 1; g.drawImage(i, f * 96, 0, 96, i.naturalHeight, SX(tengah) - 48 * z, (b.bawah ? SY(b.bawah) + r * S : OY) - i.naturalHeight * z + 2, 96 * z, i.naturalHeight * z); }
+  const u = b.runtuh ? 1 : Math.min(1, (G.t - b.t0) / LAMA_BATU), r = b.runtuh ? (G.t - b.runtuh) / 480 : 0; if (r >= 1) return; const n = u * (2 - u), atas = b.dari + (b.atas - b.dari) * n, tengah = (b.kiri + b.kanan) / 2, lebar = b.kanan - b.kiri, goyang = b.kena && G.t - b.kena < 400 ? Math.sin(G.t / 18) * px(2) : 0; g.save();
+  if (b.bawah === 0) { const i = IMG[lebar > 2 ? 'gunung-bukit-L' : 'gunung-bukit-S'], z = (lebar + 0.3) * S / i.naturalWidth, y = SY(atas * (1 - r * r)); g.beginPath(); g.rect(0, 0, W, OY + 1); g.clip(); g.globalAlpha = 1 - r * 0.6; g.imageSmoothingEnabled = z < 1; g.drawImage(i, SX(tengah) - i.naturalWidth * z / 2 + goyang, y, i.naturalWidth * z, i.naturalHeight * z); }
+  else { const i = IMG[lebar > 2 ? 'gunung-platform-L-a' : 'gunung-platform-M-a'], w = lebar * S, h = (b.atas - b.bawah) * S; g.globalAlpha = (1 - r) * (b.pijak ? 1 : n); g.imageSmoothingEnabled = w < i.naturalWidth; g.drawImage(i, SX(b.kiri) + goyang, SY(atas) + r * r * S * 2 + (b.runtuh || b.pijak ? 0 : Math.sin(G.t / 600) * px(1)), w, h * (b.pijak ? 1.2 : 1.08)); }
+  g.restore(); const f = r ? Math.floor(r * 4) : u < 1 && b.bawah === 0 && b.atas > b.dari ? Math.floor(u * 4) : -1; if (f >= 0) { const i = IMG[r ? 'gunung-runtuh' : 'gunung-naik'], z = S / U * 1.2; g.imageSmoothingEnabled = z < 1; g.drawImage(i, f * 96, 0, 96, i.naturalHeight, SX(tengah) - 48 * z, (b.bawah ? SY(b.bawah) + r * S : OY) - i.naturalHeight * z + 2, 96 * z, i.naturalHeight * z); }
 }
-function gambarBatu() { if (G.tempat !== 'gunung') return; for (const b of [G.batuLama, G.batu]) if (b) satuBatu(b); if (G.batuLama && G.t - G.batuLama.runtuh > 480) G.batuLama = null; if (G.tongkat) { const i = IMG['gunung-tongkat'], z = S / U * 1.15; g.imageSmoothingEnabled = z < 1; g.drawImage(i, 48 * (Math.floor(G.t / 400) % 2), 0, 48, 72, SX(G.tongkat.x) - 24 * z, OY - 70 * z, 48 * z, 72 * z); } }
+function gambarBatu() { if (G.tempat !== 'gunung') return; for (const b of [...G.runtuhan, G.batu, G.pijak]) if (b) satuBatu(b); G.runtuhan = G.runtuhan.filter(b => G.t - b.runtuh < 480); if (G.tongkat) { const i = IMG['gunung-tongkat'], z = S / U * 1.15; g.imageSmoothingEnabled = z < 1; g.drawImage(i, 48 * (Math.floor(G.t / 400) % 2), 0, 48, 72, SX(G.tongkat.x) - 24 * z, OY - 70 * z, 48 * z, 72 * z); } }
 /* Kotak batu + batas yang berlaku untuk senjata yang dipegang: bukit dilewati di atasnya, platform di bawahnya */
 function batasBatu(o) {
   const B = o.batu; if (!B) return; const bukit = B.bawah === 0, t = bukit ? B.atas : B.bawah - (G.senjata === 'katana' ? ATURAN.tubuhJebakan : 0), X = SX(B.kiri), w = (B.kanan - B.kiri) * S; kotak([B.kiri, B.bawah, B.kanan, B.atas], '#ff7a68', 1.5, '#ff3a2e20');
   if (!bukit && t < B.bawah) { g.fillStyle = '#ff3a2e26'; g.fillRect(X, SY(B.bawah), w, (B.bawah - t) * S); } g.strokeStyle = '#150b1bcc'; g.lineWidth = px(5); g.beginPath(); g.moveTo(X - px(6), SY(t)); g.lineTo(X + w + px(6), SY(t)); g.stroke(); g.strokeStyle = '#ff7a68'; g.lineWidth = px(2.5); g.setLineDash([px(8), px(5)]); g.stroke(); g.setLineDash([]);
-  teks(`${bukit ? 'di atas' : 'di bawah'} ${bilangan(t)}`, X + w / 2, SY(t) + (bukit || t < B.bawah ? -px(12) : px(13)), '#ff9d8f', 14);
+  teks(`${bukit ? 'di atas' : 'di bawah'} ${bilangan(t)}`, X + w / 2, (bukit ? SY(t) : SY(B.atas)) - px(12), '#ff9d8f', 14);   // tulisannya selalu di atas batu, supaya tidak menutupi titik lemah
 }
 /* Kalimat saat lintasan terhalang: jebakan goblin atau batu */
 function kataHalang(r, o) {
-  const x = tulis(Math.round(r.x * 2) / 2), J = o.jebakan, B = o.batu; if (!B) return `<b class="merah">Menabrak jebakan</b> di sekitar ${x_} = ${x}.` + (r.lembah ? '' : ` Lintasanmu di sana lebih tinggi dari batas ${tulis(r.lompat ? J.batas : J.bawah)}.`);
+  const x = tulis(Math.round(r.x * 2) / 2), J = o.jebakan, B = (o.medan || []).find(b => r.x > b.kiri - 0.05 && r.x < b.kanan + 0.05); if (!B) return `<b class="merah">Menabrak jebakan</b> di sekitar ${x_} = ${x}.` + (r.lembah ? '' : ` Lintasanmu di sana lebih tinggi dari batas ${tulis(r.lompat ? J.batas : J.bawah)}.`);
   const bukit = B.bawah === 0; return `<b class="merah">Menabrak ${bukit ? 'bukit batu' : 'batu melayang'}</b> di sekitar ${x_} = ${x}. Tinggimu di sana ${tulis(Math.max(0, Math.round(r.y * 4) / 4))}, ${bukit ? `puncak bukitnya ${tulis(B.atas)}` : `batasnya ${tulis(B.bawah - (r.lompat ? A.tubuhJebakan : 0))}`}.`;
 }
 
 /* ---------- Penjelasan sekali per hal baru, dan percakapan antar lawan ---------- */
 const KENAL_GUNUNG = [
-  ['crossbow', () => boleh().includes('crossbow') && !G.ulang && G.tingkat !== 'sulit', () => `<b class="kuning">Crossbow</b> itu sekarang milikmu. Buka lewat ikon gear. Crystalnya berangkat 1 kotak di depan kakimu, jadi <b>akarnya di sana</b>, bukan di kakimu.`, 5],
+  ['pijakan', o => o.k > 0, o => `Kamu berdiri di (${tulis(o.h)}, ${o.k}), jadi kakimu <b>bukan akar</b>. Pilih titik puncak (${NAMA.xp}, ${NAMA.yp}), lalu masukkan letak kakimu untuk mencari ${NAMA.a}.`, 1],
+  ['rendah', o => o.k >= o.inti[1] && o.k > 0 && G.giliran > 2, () => 'Titik lemahnya <b class="kuning">tidak lebih tinggi dari kakimu</b>. Taruh titik puncak di antara kalian, supaya lintasannya turun ke sana.', 2],
+  ['crossbow', () => boleh().includes('crossbow') && !G.ulang && G.tingkat !== 'sulit', () => `<b class="kuning">Crossbow</b> itu sekarang milikmu. Buka lewat ikon gear. Crystalnya berangkat <b>1 kotak di depan kakimu</b>, setinggi pijakanmu.`, 5],
   ['tukik', o => o.tukik, () => 'Sambarannya turun lalu naik lagi: parabola yang <b class="biru">terbuka ke atas</b>. Serang bayangannya di dekat titik terendahnya.', 2],
-  ['platform', o => o.batu && o.batu.bawah > 0, () => 'Batu melayang menghalangi jalanmu. Lintasanmu harus lewat <b class="merah">di bawah garis putus-putus</b>, atau di atas batunya.', 4],
-  ['bukit', o => o.batu && o.batu.bawah === 0, o => `Bukit itu setinggi ${tulis(o.batu.atas)}. Tinggimu harus <b class="merah">lebih dari itu</b> di ${x_} = ${tulis(o.batu.kiri)} dan di ${x_} = ${tulis(o.batu.kanan)}.`, 1],
-  ['angin', o => o.id === 'gust', () => 'Angin itu tidak melukaimu, tetapi menghempaskanmu. Tempat berangkatmu berubah, jadi akarnya juga berubah.', 1],
+  ['platform', o => o.batu && o.batu.bawah > 0, () => 'Batu melayang menghalangi jalanmu. Lintasanmu harus lewat <b class="merah">di bawah garis putus-putus</b>, atau mendarat di atas batunya.', 4],
+  ['bukit', o => o.batu && o.batu.bawah === 0, o => `Bukit itu setinggi ${tulis(o.batu.atas)}. Tinggimu harus <b class="merah">lebih dari itu</b> di ${x_} = ${tulis(o.batu.kiri)} dan di ${x_} = ${tulis(o.batu.kanan)}. Dengan katana, kamu juga boleh mendarat di puncaknya.`, 1],
+  ['angin', o => o.id === 'gust', () => 'Angin itu tidak melukaimu, tetapi menghempaskanmu. Tempat berangkatmu berubah, jadi hitung lagi dari sana.', 1],
 ];
 async function kenalkanGunung(o) { const k = KENAL_GUNUNG.find(([n, ada]) => !G.kenal.has(n) && ada(o)); if (!k) return; G.kenal.add(k[0]); await dialog(k[2](o), { potret: k[3], tombol: ['Mengerti'] }); }
 const ANTAR_GUNUNG = { hawk: ['Batunya menjadi liar karena Vertex Crystal ada di puncak. Teruslah naik. Griffin sudah menunggumu.', 0], griffin: ['Dulu Mountain Wyvern menggendong murid-muridku ke puncak ini. Retakannya menyala, ia sedang kesakitan. Tolong tenangkan dia.', 4] };
@@ -60,7 +85,7 @@ const perluStaff = () => G.fase === 'badai' && !boleh().includes('staff');
 function rajaHabis() { if (perluStaff() && G.nyawaRaja <= A.wyvern.sisa) { G.nyawaRaja = A.wyvern.sisa; return true; } return G.nyawaRaja <= 0; }
 const isiPuncak = o => { const [xp, yp] = o.inti; G.E.xp = dari(xp); G.E.yp = dari(yp); G.buka = ['a']; G.pilih = 'a'; G.segar = true; };
 async function penutupStaff() {
-  const h = G.hero, r = G.raja, K = A.penutup; mode('gerak'); pasangBatu(null); Object.assign(G, { lihat: false, o: null, kurva: null, bidik: null, titik: [], selisih: null, crystal: null, main: false, simpan: 0, judul: null }); h.s = 'diam'; h.y = 0; $('rumus').innerHTML = ''; $('sederhana').innerHTML = '';
+  const h = G.hero, r = G.raja, K = A.penutup; mode('gerak'); pasangBatu(null); Object.assign(G, { lihat: false, o: null, kurva: null, bidik: null, titik: [], selisih: null, crystal: null, main: false, simpan: 0, judul: null }); h.s = 'diam'; await pasangPijak(0); await rapikanKaki(); h.y = 0; $('rumus').innerHTML = ''; $('sederhana').innerHTML = '';
   kata('<b class="kuning">Wyvern hampir tumbang,</b> tetapi Vertex Crystal masih mengikatnya. Katana dan crossbow tidak bisa melepaskannya.'); { const y = r.y; await gerak(420, u => { pasang('wyvern-pental'); r.y = y * (1 - u); }); } G.goyang = G.t + 500; await jeda(1500);
   const x0 = Math.round(h.x), s0 = Math.sign(r.x - x0) || 1, muat = [[x0 - 2 * s0, s0], [x0 + 2 * s0, s0], [x0 - 2 * s0, -s0], [0, s0]].find(([x, s]) => Math.abs(x) <= A.dekatOrigin && situasi('penutup', x, s)) || [0, 1], [xt, s] = muat;
   G.tongkat = { x: xt }; G.fx.push({ s: 'bautBiru', f: [4, 5, 4, 5], d: 110, x: xt, y: 1.2, t0: G.t, skala: 1.4 }); kata('<b class="biru">Sebuah tongkat tua tertancap di antara batu.</b> Pendekar melesat meraihnya.'); await jeda(900); { const a = h.x; h.arah = Math.sign(xt - a) || 1; h.s = 'lompat'; h.f = 3; await gerak(420, u => { h.x = a + (xt - a) * u; h.y = 1.2 * 4 * u * (1 - u); }); }
@@ -68,7 +93,7 @@ async function penutupStaff() {
   const o = situasi('penutup', xt, s); { const [xa, ya] = [r.x, r.y]; r.arah = Math.sign(o.bayangan.x - xa) || -s; await gerak(700, u => { pasang('wyvern-terbang'); r.x = xa + (o.bayangan.x - xa) * u; r.y = ya + (o.bayangan.y - ya) * u; }); r.arah = -s; pasang('wyvern-raung'); }
   G.judul = null; const [xo, yo] = [asal('staff', o), A.senjata.staff.tinggi];
   await dialog('Itu tongkat lamaku, Staff of Vertex. Ia dekat dengan crystal wyvern, jadi hanya tongkat itu yang bisa melepaskannya.', { potret: 4 });
-  await dialog(`Persamaannya memakai <b class="kuning">titik puncak</b>: ${NAMA.xp} dan ${NAMA.yp}. Meteornya meledak tepat di sana.`, { rumus: `${y_} = <i class="v">a</i>(${x_} − ${NAMA.xp})<sup>2</sup> + ${NAMA.yp}` });
+  await dialog(`Bentuknya sama seperti yang kamu pakai di gunung ini. Bedanya, <b class="kuning">titik puncaknya sendiri</b> yang harus kena: meteornya meledak tepat di sana.`, { rumus: `${y_} = <i class="v">a</i>(${x_} − ${NAMA.xp})<sup>2</sup> + ${NAMA.yp}` });
   await dialog(`Kristalnya melayang di (${tulis(xo)}, ${yo}), dan lintasanmu harus melewatinya. Jadi hanya ada satu nilai ${NAMA.a} yang cocok.`, { potret: 2, tombol: ['Coba'] });
   G.bisaTanya = true; G.kosong = 0;
   for (let salah = 0; ;) {

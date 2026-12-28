@@ -85,13 +85,14 @@ Terpasang 28 Des di versi coba terpisah. Urutan lawan dan desain gambarnya dari 
 | Mountain Wyvern | 260, badai mulai HP 130 | 25 | Boulder Drop, Peak Raise, Tail Tremor; lalu Summit Dive, Stone Barrier, Rockstorm |
 
 - Permainan pertama memakai katana dan crossbow. Staff didapat di serangan terakhir Mountain Wyvern. **[j]**
-- Batu melayang dan bukit adalah penghalang lintasan: harus dilewati di atas atau di bawahnya. Lantainya tetap datar. **[usulan]**
+- Batu melayang dan bukit adalah penghalang lintasan: harus dilewati di atas atau di bawahnya. **[usulan]**
+- Pendekar berdiri di pijakan bertingkat, jadi kakinya bukan akar. **[j]** Semua senjata memakai bentuk puncak: pilih titik puncak, lalu cari a dari letak kaki. Tingginya 0 sampai 2 dan berganti paling lama tiap dua giliran. **[usulan]**
 - Mountain Wyvern marah dengan Twin Gust: dua dorongan bilangan bulat berturut-turut, siswa menjumlahkannya. **[usulan]**
 - Penutup: pada sisa HP 12 Mountain Wyvern hanya bisa dijatuhkan dengan titik puncak staff tepat di titik lemahnya. Tanpa batas waktu; setelah dua kali keliru titik puncaknya diisikan, dan a tetap dicari siswa. **[usulan]**
 
 ## Arena
 
-- Datar, tanpa penghalang tambahan kecuali sesuai tema. **[j]**
+- Level 1 dan 2 datar, tanpa penghalang tambahan kecuali sesuai tema. Mulai Level 3 pijakannya bertingkat. **[j]**
 - Bisa bergeser jauh; siswa diberi peringatan bahwa persamaan lebih mudah di sekitar Origin Stone (0, 0). **[j]** Batasnya x = −12 sampai 12, dan peringatan muncul lewat 5 kotak. **[usulan]**
 - Pemain mengatur posisinya sendiri dengan lompatan katana. **[j]**
 

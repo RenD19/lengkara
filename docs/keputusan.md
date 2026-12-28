@@ -109,6 +109,8 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | Tanggal | Keputusan |
 |---|---|
 | 28 Des 20.11 | "Buat level 3 di versi ini" (versi coba yang berisi serangan tertunda, serangan cepat, dan senjata terbuka bertahap) |
+| 29 Des 03.36 | Memilih "Pijakan bertingkat" untuk lantai Level 3 (kartu pilihan: datar atau bertingkat), sesuai keputusan 23 Des |
+| 29 Des 03.57 | "Coba buat untuk pijakan bertingkat di cabang baru kemudian deploy" (cabang `claude/level3-pijakan-bertingkat`, halaman coba tersendiri; versi lantai datar tetap ada) |
 
 ## Aturan dari game sebelumnya yang masih dipakai di purwarupa
 

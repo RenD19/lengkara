@@ -479,3 +479,35 @@ Pembanding: Werewolf King di permainan pertama, siswa lemah 20,9 giliran dan tum
 Level 1 dan 2 tidak berubah: aturan lama dan baru memberi hasil sama pada 476.928 persamaan. Uji bentuk umum, tempo, kemarahan, dan bawah tanah lolos.
 
 Pantau saat dicoba siswa: apakah batu dibaca sebagai penghalang, berapa kali serangan tertahan batu, dan apakah titik puncak di penutup dibaca dari titik kuning atau ditebak. Belum diuji: siswa, vivo Y21, Smartboard.
+
+## Perubahan 2026-12-29: Level 3 dengan pijakan bertingkat (cabang dan versi coba tersendiri)
+
+Pilihan j ada di [keputusan.md](keputusan.md). Kaki pendekar bukan lagi akar, jadi ketiga senjata memakai bentuk puncak di Level 3.
+
+Simulasi permainan pertama, katana dan crossbow bergantian, 400 pertarungan, siswa kuat / sedang / lemah. Nilai a yang keliru ditolak tanpa memakai giliran, seperti di halaman, jadi separuh kekeliruan siswa tidak berakibat damage:
+
+| Lawan | Giliran | Tumbang | Lantai datar, siswa lemah |
+|---|---|---|---|
+| Mountain Hawk | 3,1 / 3,5 / 4,5 | 0 / 0 / 0 | 5,8 |
+| Griffin | 4,1 / 4,7 / 5,7 | 0 / 0 / 0 | 6,4 |
+| Mountain Wyvern | 7,8 / 9,2 / 12,5 | 0 / 0 / 0,28 | 14,2, tumbang 1,15 |
+
+Main ulang dengan tiga senjata melawan Mountain Wyvern (300 pertarungan): 7,6 / 9,7 / 12,4 giliran, tanpa tumbang.
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Konsep menguat: siswa memakai titik puncak dan satu titik lain untuk mencari a | Setiap giliran Level 3 sekarang membutuhkannya. Apakah siswa paham atau hanya mengikuti langkah belum diketahui | ⏳ siswa |
+| Beban naik terutama di dua giliran pertama | Nenek menjelaskan pijakan di giliran pertama. Simulasi tidak mengukur beban | ⏳ siswa |
+| Hitung cepat berkurang | Siswa sedang mendapat 0,6 soal cepat per giliran melawan Griffin (lantai datar 1,3 dengan tiga senjata) dan 0,1 melawan Hawk | ✅ simulasi |
+| Siswa lemah selalu menaruh titik puncak di titik kuning | Bisa dilakukan di 80% giliran melawan Hawk, 85% melawan Wyvern, dan 39% melawan Griffin. Melawan Wyvern cara itu lebih lambat daripada memilih lintasan dengan cermat: 14,7 giliran dan tumbang 1,05 | ⚠️ sering bisa, tetapi bukan cara terbaik |
+| Siswa lemah lebih sering tumbang | Tidak terjadi: 0,28 kali, lebih ringan daripada lantai datar. Simulasinya menganggap siswa mau menghitung ulang a yang ditolak | ❌ simulasi, ⏳ siswa |
+| Nilai a menjadi pecahan yang rumit | Setiap serangan punya jawaban katana dan crossbow di titik lemah dengan a yang muat di isian dua angka. 1.408 situasi, 0 kontak tidak selaras | ✅ |
+| Arena ponsel lebih penuh | 93 bentuk serangan dilihat di layar 360x670. Batu pijakan awalnya sulit terlihat, jadi warnanya diubah dan garis bahayanya ditipiskan | ✅ halaman, ⏳ ponsel asli |
+| Persamaan lama tidak bisa diulang | Setelah boss marah, persamaan yang sama kena lagi di 0% sampai 0,2% giliran berikutnya | ✅ simulasi |
+| Motivasi naik | Tidak bisa dinilai simulasi | ⏳ siswa |
+
+Ditemukan dan diperbaiki saat menguji: di main ulang, Wing Gust dan Summit Tremor tidak pernah muncul karena titik puncak staff dari pijakan tinggi tidak bisa mengenai musuh yang rendah. Keduanya sekarang juga muncul saat pendekar di lantai.
+
+Level 1 dan 2 tidak berubah: 635.904 persamaan memberi hasil sama. Permainan otomatis dari Archer, Dire Wolf, Hawk, Griffin (main ulang), dan Wyvern selesai di tiga ukuran layar tanpa galat dan tanpa teks yang meluap.
+
+Pantau saat dicoba siswa: berapa kali a ditolak sebelum benar, apakah siswa memasukkan letak kaki atau menebak, dan apa yang mereka lakukan saat titik lemah lebih rendah dari kaki. Belum diuji: siswa, vivo Y21, Smartboard.
