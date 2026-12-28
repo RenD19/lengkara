@@ -4,7 +4,7 @@ const R = require('../halaman/aturan.js'), A = R.ATURAN, W = Object.keys(A.senja
 const sederhana = L => L.every(v => [1, 2, 3, 4].some(n => bulat(v * n)));
 let galat = 0; const T = [];
 for (const id in R.SERANGAN) R.SERANGAN[id].inti.forEach((_, v) => {
-  const t = (R.SERANGAN[id].inti[v][4] || {}).tempo; if (!t) return; const boleh = R.senjataBoleh(R.SERANGAN[id].fase, 'normal'), n = { id, bentuk: v, tempo: t, situasi: 0 }, S = Object.fromEntries(W.map(w => [w, []]));
+  const t = (R.SERANGAN[id].inti[v][4] || {}).tempo; if (!t) return; const boleh = R.senjataBoleh(R.SERANGAN[id].fase, 'normal', !R.LEVEL1.includes(R.SERANGAN[id].fase)), n = { id, bentuk: v, tempo: t, situasi: 0 }, S = Object.fromEntries(W.map(w => [w, []]));
   for (let h = -5; h <= 5; h++) for (const s of [1, -1]) { const o = R.situasi(id, h, s, v); if (!o) continue; if (!R.adil(o, boleh)) { console.log('GAGAL tidak adil', id, v, h, s); galat++; continue; } n.situasi++;
     const geser = Math.abs(o.bayangan.x - o.dari), dekat = Math.abs(o.inti[0] - o.h); if (t === 'tunda' ? geser > A.tempo.tunda.geser : dekat > A.tempo.cepat.dekat) { console.log('GAGAL letak', id, v, geser, dekat); galat++; } if (o.puncak > 4.1) { console.log('GAGAL jalur terlalu tinggi', id, v, o.puncak); galat++; }
     for (const w of W) { const x0 = R.asal(w, o); let akar = 0, umum = 0; const L = []; if (w === 'staff') { for (let d = 1; d <= 8; d++) for (const e of [s, -s]) for (const yp of R.NILAI_YP) { const p = R.aPuncak(x0 + e * d, yp, x0, A.senjata.staff.tinggi); if (p) L.push([-p[0] / p[1], x0 + e * d, yp]); } } else for (const [m, k] of R.NILAI_A) for (const d of Q) for (const e of [s, -s]) if (d > 1 && d <= 10) L.push([-m / k, x0, x0 + e * d]);

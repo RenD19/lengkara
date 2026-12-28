@@ -18,6 +18,9 @@ const ATURAN = {
   /* LEVEL 1. minHp = HP pendekar tidak turun di bawah ini (archer masih bagian latihan); senjata yang tersedia diatur senjataBoleh() */
   latihan: { nyawa: 999, balas: 0 }, archer: { nyawa: 100, balas: 5, minHp: 1 }, petarung: { nyawa: 120, balas: 10 },
   shaman: { nyawa: 200, ganti: 100, cekPoin: [100], balas: 15 },   // ganti = nyawa saat ia mulai terbang (fase 'murka')
+  /* Senjata didapat setelah menyelesaikan level sekian (aturan j); katana selalu ada. Saat main ulang dan di Sulit, senjata yang sudah terbuka bisa dipakai di semua level.
+     Kemajuan game belum disimpan karena Level 3 dan 4 belum ada: "Main ulang" di layar awal dan Sulit dianggap semua senjatanya sudah terbuka. */
+  buka: { crossbow: 2, staff: 3 },
   /* Nilai yang dibuka di giliran-giliran pertama melawan tiap musuh Level 1; sesudahnya semua nilai bebas */
   panduan: { archer: ['x2', 'a'], petarung: ['a'], shaman: [] },
   tubuhJebakan: 1.25,                    // tinggi pendekar di atas lintasan kakinya: jebakan gantung dipasang setinggi ini di atas batas lintasan
@@ -115,8 +118,8 @@ const URUTAN = { latihan: ['boneka', 'boneka', 'boneka'], archer: ['rain', 'step
   serigala: ['pounce', 'howl', 'dash'], penjaga: ['bash', 'halfmoon', 'moonfall'], 1: ['mark', 'leap', 'volley'], 2: ['lunge', 'crusher', 'crescent'] };
 
 const LEVEL1 = ['latihan', 'archer', 'petarung', 'shaman', 'murka'];
-/* Level 1 hanya memakai katana, kecuali di Sulit: di sana ketiga senjata tersedia di semua level (aturan j). */
-const senjataBoleh = (fase, tingkat) => LEVEL1.includes(fase) && (fase === 'latihan' || tingkat !== 'sulit') ? ['katana'] : Object.keys(ATURAN.senjata);
+/* Senjata yang bisa dipakai, menurut ATURAN.buka. ulang = main ulang. Latihan Nenek selalu katana. */
+const levelFase = fase => LEVEL1.includes(fase) ? 1 : 2, senjataBoleh = (fase, tingkat, ulang = false) => Object.keys(ATURAN.senjata).filter(w => w === 'katana' || fase !== 'latihan' && (ulang || tingkat === 'sulit' || levelFase(fase) > ATURAN.buka[w]));
 
 /* Susun satu situasi. h = kaki pendekar, s = sisi raja (1 kanan, -1 kiri), v = varian letak titik lemah. null bila tidak muat di arena. */
 function situasi(id, h, s, v = 0, letak = null) {   // letak = pengganti S.inti (dipakai latihan)

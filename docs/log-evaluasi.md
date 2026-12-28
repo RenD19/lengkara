@@ -427,3 +427,25 @@ Permintaan j ada di [keputusan.md](keputusan.md). Bentuknya di `SERANGAN.inti` (
 3.522 situasi: 0 kontak tidak selaras pada serangan yang berubah. Belum diuji: siswa, vivo Y21, Smartboard. Pantau: apakah siswa membaca tanda Tertunda dan Cepat, atau hanya melihat titik kuning.
 
 Skrip: `skrip/uji-tempo.js`.
+
+## Perubahan 2026-12-28: senjata terbuka bertahap (versi coba terpisah)
+
+Aturan j ada di [keputusan.md](keputusan.md). Datanya `ATURAN.buka`, aturannya `senjataBoleh()`. Briefing awal hanya membahas staff yang hilang dari Level 2; aturan crossbow datang saat perubahan sedang dikerjakan.
+
+Simulasi 500 pertarungan, siswa kuat / sedang / lemah:
+
+| Lawan | Permainan pertama, katana saja (giliran) | Main ulang, berganti senjata (giliran) | Tumbang siswa lemah |
+|---|---|---|---|
+| Dire Wolf | 2,2 / 3,1 / 4,6 | 2,3 / 3,1 / 4,3 | 0 dan 0 |
+| Moon Guard | 3,2 / 4,3 / 6,9 | 3,2 / 4,2 / 6,3 | 0 dan 0 |
+| Werewolf King | 7,7 / 10,9 / 20,9 | 7,4 / 9,6 / 14,6 | 1,65 dan 0,26 |
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Siswa lemah lebih sering tumbang melawan Werewolf King | 0,26 menjadi 1,65 kali per permainan, dan 43% lebih lama | ✅ simulasi, lebih berat dari dugaan |
+| Beban kognitif turun: satu rumus | Isian Level 2 hanya bentuk akar; menu senjata hilang | ⏳ siswa |
+| Layar ponsel lebih ringkas | Panel lebih ringkas, tetapi layar awal bertambah satu baris. Dua keterangan disembunyikan di layar selebar 400 px ke bawah supaya tombol Mulai terlihat di 360x670 | ✅ |
+
+Pembanding, BELUM dipasang: balasan raja 30 menjadi 20 atau 15 saat katana hanya mengenai tubuh. Siswa lemah 20,9 menjadi 18,5 atau 17,0 giliran, tumbang 1,65 menjadi 1,43 atau 1,35. Jadi balasan bukan penyebab utamanya.
+
+Simulasi tidak menghitung bantuan Tanya Nenek, yang sekarang ikut muncul di Level 2 selama hanya katana yang terbuka. Permainan otomatis Level 2 selesai 6 kali (permainan pertama dan main ulang, 3 ukuran layar) tanpa galat. Belum diuji: siswa, vivo Y21, Smartboard.

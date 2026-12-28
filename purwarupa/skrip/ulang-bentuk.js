@@ -1,7 +1,7 @@
 /* Siswa yang terus memakai satu lintasan (a dan jarak akar), atau dua lintasan yang selalu dipilih tepat. Menunjukkan apakah satu persamaan cukup untuk menang.
    node ulang-bentuk.js <archer|petarung|shaman|serigala|penjaga|raja> [katana|crossbow|staff] [jumlah pertarungan] */
 const R=require('../halaman/aturan.js'),A=R.ATURAN;
-const M=process.argv[2],w=process.argv[3]||'katana',N=+(process.argv[4]||200),L1=['archer','petarung','shaman'].includes(M),boleh=L1?['katana']:['katana','crossbow','staff'],bal=A[M].balas??A.balasKatana,NY=A[M].nyawa,q=.75;
+const M=process.argv[2],w=process.argv[3]||'katana',N=+(process.argv[4]||200),L1=['archer','petarung','shaman'].includes(M),boleh=R.senjataBoleh(M==='raja'?1:M,'normal',w!=='katana'||!!process.env.ULANG),bal=A[M].balas??A.balasKatana,NY=A[M].nyawa,q=.75;
 const sm=new Map(),memo=new Map();
 function sit(id,h,s,v){const k=[id,h,s,v].join();if(!sm.has(k)){const o=R.situasi(id,h,s,v);sm.set(k,R.adil(o,boleh)?o:null);}return sm.get(k);}
 function pilih(id,h,s,st){for(const t of[s,-s]){const L=R.SERANGAN[id].inti.map((_,v)=>[sit(id,h,t,v),v,t]).filter(z=>z[0]);if(!L.length)continue;const v=R.pilihBentuk(id,L.map(z=>z[1]),boleh,st.jejak);return L.find(z=>z[1]===v);}return null;}

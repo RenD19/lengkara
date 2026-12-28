@@ -18,7 +18,8 @@ Belum ada yang disetujui j di halaman ini. Bila j setuju, pindahkan ke [keputusa
 | Berganti lawan | HP pendekar penuh lagi; crystal dan Charge terbawa |
 | ULTIMATE | +30, terbuka saat 3 slot combo penuh |
 | Bantuan | Giliran 1 dan 2 hanya satu nilai; kembali setelah 2 giliran tanpa kena |
-| Senjata di Level 1 | Hanya katana di Mudah dan Normal. Tiga senjata di Sulit, mengikuti keinginan j agar Sulit memakai ketiganya di level mana pun |
+| Main pertama / Main ulang | Pilihan di layar awal versi coba. Main ulang dan Sulit menganggap ketiga senjata sudah terbuka; di versi jadi mengikuti kemajuan siswa |
+| Tanya Nenek di Level 2 | Muncul selama hanya katana yang terbuka, menempati tombol ganti senjata |
 | HP lawan Level 1 | Goblin Archer 100, Goblin Petarung 120, Goblin Shaman 200 (terbang mulai 100) |
 | Balasan ke katana, Level 1 | 5, 10, dan 15; melawan archer HP pendekar tidak turun di bawah 1 |
 | Jebakan gantung | Batas tinggi lompatan pada Ambush Leap, Cleaver Rush, Spirit Orb, dan Diving Orb |

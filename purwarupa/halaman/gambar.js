@@ -90,7 +90,7 @@ function tanda(x, t, w, y = 0, polos) {   // polos = hanya tulisannya (kristal s
   if (y) { g.fillStyle = '#150b1b'; g.beginPath(); g.arc(SX(x), SY(y), px(8), 0, 7); g.fill(); g.strokeStyle = w; g.lineWidth = px(2.5); g.beginPath(); g.arc(SX(x), SY(y), px(5.5), 0, 7); g.stroke(); if (t) teks(t, SX(x), SY(y) + px(19), w, 13); return; }
   g.fillStyle = '#150b1b'; g.beginPath(); g.arc(SX(x), OY, px(7), 0, 7); g.fill(); g.fillStyle = w; g.beginPath(); g.arc(SX(x), OY, px(4.5), 0, 7); g.fill(); if (t) teks(t, SX(x), OY + px(28), w, 14); }
 function gear() {   // gear melayang di belakang pendekar, memuat tiga crystal
-  if (senjataBoleh(G.fase, G.tingkat).length < 2) return;   // satu senjata saja: belum ada crystal untuk ULTIMATE
+  if (senjataBoleh(G.fase, G.tingkat, G.ulang).length < 2) return;   // satu senjata saja: belum ada crystal untuk ULTIMATE
   const h = G.hero, z = S / U, X = SX(h.x) - h.arah * 50 * z, Y = SY(h.y) - (80 + Math.sin(G.t / 420) * 1.5) * z, i = IMG.gear, c = IMG.crystal; g.save(); g.imageSmoothingEnabled = z < 1; g.translate(X - 24 * z, Y); g.scale(z, z); g.drawImage(i, 48, 0, 48, 48, 0, 0, 48, 48);
   ['katana', 'crossbow', 'staff'].forEach((w, k) => { g.globalAlpha = k < G.isi.size ? 1 : 0.45; const [x, y] = [[10, 36], [38, 36], [24, 9]][k]; g.drawImage(c, k * 16, 0, 16, 24, x - 8, y - 23, 16, 24); }); g.globalAlpha = 1; g.drawImage(i, 336, 0, 48, 48, 0, 0, 48, 48); g.restore();
 }

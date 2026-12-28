@@ -89,7 +89,7 @@ Low Shot, Charge Sweep, dan Soul Wave harus dilompati. Di hutan, jebakan gantung
 
 - Giliran pertama hanya mengisi satu nilai, lalu bertahap bebas. Bantuan kembali setelah dua giliran tanpa kena. **[usulan]**
 - Mudah: lintasan terlihat saat mengisi. Normal: hanya tanda x₁ dan x₂. Sulit: tanpa tanda, kotak tubuh tersembunyi. **[usulan]** Di versi selain uji coba, hitbox tersembunyi di semua tingkat. **[j]**
-- Di Sulit, ketiga senjata harus bisa dipakai di level mana pun. **[j]**
+- Permainan pertama: Level 1 dan 2 hanya katana, crossbow didapat setelah Level 2, staff setelah Level 3. Saat main ulang atau di Sulit, senjata yang sudah terbuka bisa dipakai di level mana pun. Satu senjata boleh lebih sulit di level tertentu. **[j]**
 
 ## Belum dirancang
 
