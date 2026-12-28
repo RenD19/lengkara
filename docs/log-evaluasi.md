@@ -250,4 +250,4 @@ Layar akhir kini menulis banyak bentuk berbeda dan ULTIMATE yang dipakai; gilira
 
 ### Kembali ke 3 slot (2026-12-28)
 
-j: "Ganti cost nya menjadi 1 charge combo saja. Combo tetap max 3". ULTIMATE menjadi 30, seperti di kartu yang dipilih j. Ini menggantikan 4 slot di atas; tampilan dan aturan pengisiannya sama. Simulasi (800 dan 400 permainan): Level 1 10,0 / 15,1 / 23,1 giliran, Level 2 11,4 / 15,0 / 22,2 untuk siswa kuat / sedang / lemah. Pengulang satu lintasan tetap 0 ULTIMATE. Biaya 1 slot untuk serangan a > 0 belum ikut disimulasikan.
+j: "Ganti cost nya menjadi 1 charge combo saja. Combo tetap max 3". ULTIMATE menjadi 30, seperti di kartu yang dipilih j. Ini menggantikan 4 slot di atas; tampilan dan aturan pengisiannya sama. Simulasi (400 permainan): Level 1 10,1 / 15,2 / 23,0 giliran, Level 2 11,4 / 14,9 / 22,4 untuk siswa kuat / sedang / lemah. Pengulang satu lintasan tetap 0 ULTIMATE. Biaya 1 slot untuk serangan a > 0 belum ikut disimulasikan.
