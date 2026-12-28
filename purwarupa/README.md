@@ -12,6 +12,7 @@ Buka `halaman/index.html` di peramban. Di bawah permainannya ada penjelasan atur
 | `duel.js` | Jalannya pertarungan dan isian persamaan |
 | `umum.js` | Mode bentuk umum: menjabarkan, jenis kekeliruan, dan bantuannya |
 | `lembah.js` | Serangan lewat bawah tanah (a > 0): tampilan dan jalannya |
+| `tempo.js` | Tanda serangan tertunda dan serangan cepat sebelum siswa menulis persamaan |
 | `gambar.js`, `proyektil-vertex.js` | Gambar arena, tokoh, dan efek staff |
 | `penjelasan.js` | Tabel di bawah permainan, dibaca dari `aturan.js` |
 
@@ -28,6 +29,7 @@ node skrip/bot.js /tmp/hasil/ archer    # memainkan halaman di 3 ukuran layar, m
 node skrip/uji-combo.js /tmp/w/         # aturan combo di halaman, 3 ukuran layar
 ATURAN=3 node skrip/combo.js $PWD/.. 1 400   # simulasi combo Level 1 (2 = Level 2); SLOT, ULT, SISWA=1
 node skrip/ulang-akar.js                 # seberapa sering akar yang sama masih bisa dipakai; CARA=tanpa|acak|ingat, FASE=1
+node skrip/uji-tempo.js                  # serangan tertunda dan cepat: letak bayangan dan banyak jawaban wajar
 node skrip/uji-marah.js /tmp/w/         # boss marah di halaman, 3 ukuran layar
 node skrip/uji-grafik.js /tmp/w/        # grafik langsung dan tombol Lihat lintasan di Mudah
 node skrip/uji-umum.js /tmp/w/          # mode bentuk umum, ketiga senjata dan tingkat

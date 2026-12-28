@@ -92,7 +92,7 @@ function tanda(x, t, w, y = 0, polos) {   // polos = hanya tulisannya (kristal s
 function gear() {   // gear melayang di belakang pendekar, memuat tiga crystal
   if (senjataBoleh(G.fase, G.tingkat).length < 2) return;   // satu senjata saja: belum ada crystal untuk ULTIMATE
   const h = G.hero, z = S / U, X = SX(h.x) - h.arah * 50 * z, Y = SY(h.y) - (80 + Math.sin(G.t / 420) * 1.5) * z, i = IMG.gear, c = IMG.crystal; g.save(); g.imageSmoothingEnabled = z < 1; g.translate(X - 24 * z, Y); g.scale(z, z); g.drawImage(i, 48, 0, 48, 48, 0, 0, 48, 48);
-  ['katana', 'crossbow', 'staff'].forEach((w, k) => { g.globalAlpha = G.isi.has(w) ? 1 : 0.45; const [x, y] = [[10, 36], [38, 36], [24, 9]][k]; g.drawImage(c, k * 16, 0, 16, 24, x - 8, y - 23, 16, 24); }); g.globalAlpha = 1; g.drawImage(i, 336, 0, 48, 48, 0, 0, 48, 48); g.restore();
+  ['katana', 'crossbow', 'staff'].forEach((w, k) => { g.globalAlpha = k < G.isi.size ? 1 : 0.45; const [x, y] = [[10, 36], [38, 36], [24, 9]][k]; g.drawImage(c, k * 16, 0, 16, 24, x - 8, y - 23, 16, 24); }); g.globalAlpha = 1; g.drawImage(i, 336, 0, 48, 48, 0, 0, 48, 48); g.restore();
 }
 function bar(x, y, w, h, u, warna) { g.fillStyle = '#150b1b'; g.fillRect(x - px(2), y - px(2), w + px(4), h + px(4)); g.fillStyle = '#4a2a3a'; g.fillRect(x, y, w, h); g.fillStyle = warna; g.fillRect(x, y, w * Math.max(0, u), h); }
 /* Proyektil Staff of Vertex (proyektil-vertex.js). G.vertex diisi duel.js:
@@ -124,6 +124,7 @@ function gambar() {
   if (o && G.main && G.jejakBayangan) { const P = POSE[o.bayangan.pose]; tempel(P.s, P.f, o.bayangan.x, o.bayangan.y, { arah: -o.s, warna: '#57b8f0', alpha: 0.45 }); }
   if (!r.hilang) tempel(r.s, r.f, r.x, r.y, { arah: r.arah, alpha: G.lihat && o && o.gerak && !G.main ? 0.92 : 1 }); gambarAsap(); if (r.putih > G.t) tempel(r.s, r.f, r.x, r.y, { arah: r.arah, warna: '#fff4e8', alpha: 0.85 });
   if (o && G.lihat && !G.main) rencana(o);
+  gambarTempo();
   if (G.bidikAsal) garis(G.bidikAsal.f, G.bidikAsal.a, G.bidikAsal.b, '#8fdcff', true); if (G.bidik) garis(G.bidik.f, G.bidik.a, G.bidik.b, '#ffffff', true); if (G.kurva) garis(G.kurva.f, G.kurva.a, G.kurva.b, G.kurva.w);
   if (G.crystal !== null && G.crystal !== undefined) tempel('kristal', 0, G.crystal, 0);
   const s = h.s === 'diam' ? G.tangan ? ['santai', Math.floor(G.t / 450) % 4] : { katana: ['diam', Math.floor(G.t / 220) % 4], crossbow: ['panah', 0], staff: ['staff', 0] }[G.senjata] : [h.s, h.f]; tempel(s[0], s[1], h.x, h.y, { arah: h.arah }); if (h.putih > G.t) tempel(s[0], s[1], h.x, h.y, { arah: h.arah, warna: '#ffffff', alpha: 0.8 });

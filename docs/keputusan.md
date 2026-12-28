@@ -91,6 +91,12 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | 28 Des 18.54 | "Buat versi untuk tiap boss fight. Agar lebih banyak variasi. Dorongan hanya bilangan bulat dan tidak memberi damage." |
 | 28 Des 18.56 | Tujuannya: "Ini untuk mencegah serangan dengan persamaan serupa (akar sama) secara berulang kali" |
 
+## Serangan tertunda dan serangan cepat
+
+| Tanggal | Keputusan |
+|---|---|
+| 28 Des 19.26 | "Buat beberapa serangan ter delay sehingga bayangan sangat dekat dengan posisi awal, untuk menambah variasi. Untuk musuh yang gerakannya cepat, bayangannya sangat dekat dengan target." |
+
 ## Aturan dari game sebelumnya yang masih dipakai di purwarupa
 
 - Angka pertarungan dibuat modular di satu berkas (23 Des).

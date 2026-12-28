@@ -62,7 +62,7 @@ function hasilLembah(r, o) {
   return r.jenis === 'badan' ? `<b class="hijau">${r.serempet ? `Menyerempet ${sebut()} saat ia bergerak.` : 'Kena tubuh.'}</b> ${curam ? curam.slice(1) : pun}` : `<b class="merah">Tidak kena.</b> ${pun}`;
 }
 async function mainLembah(r) {
-  const o = G.o, w = G.senjata, W_ = A.senjata[w], K = A.lembah, h = G.hero, raja = G.raja, J = jadwalLembah(r, w, o), lama = o.gerak ? LAMA[o.id] : 0, st = w === 'staff', kena = () => r.jenis === 'inti' || r.jenis === 'badan', warna = WARNA[r.jenis] || WARNA.lain;
+  const o = G.o, w = G.senjata, W_ = A.senjata[w], K = A.lembah, h = G.hero, raja = G.raja, J = jadwalLembah(r, w, o), lama = o.gerak ? lamaGerak(o) : 0, st = w === 'staff', kena = () => r.jenis === 'inti' || r.jenis === 'badan', warna = WARNA[r.jenis] || WARNA.lain;
   Object.assign(G, { main: true, bawahTanah: true, jejakBayangan: o.gerak, bidik: null, jalurBidik: null, tuju: r.x2, titik: [{ x: r.x0, y: r.y0, w: '#8fdcff' }], judul: namaLembah(), selisih: r.kecil ? { x: r.xk, y: A.senjata.staff.tinggi, ke: r.yk } : null }); lihatBawah(-r.puncak[1]); mode('gerak'); kata(`<b class="kuning">${namaLembah()}!</b>`); h.arah = r.d;
   const L = G.lembah = { r, w, s: 0, warna: '#ffffff', tPenuh: null }, dekat = o.sapu && o.gerak; let henti = false, masuk = false, keluar = false;
   const semburat = (x, n = 1.1) => { G.fx.push({ s: 'debu', f: [8, 9, 10, 11], d: 80, x, y: 0, t0: G.t, skala: n }); G.goyang = Math.max(G.goyang, G.t + 150); };

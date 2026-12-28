@@ -44,6 +44,9 @@ const ATURAN = {
     shaman: { nama: 'Soul Pull',   arah: 'dekat', satuan: [1, 2] }, murka: { nama: 'Spirit Gale', arah: 'acak', satuan: [1, 3] },
     1:      { nama: 'Royal Roar',  arah: 'jauh',  satuan: [1, 3] }, 2:     { nama: 'Royal Roar',  arah: 'jauh', satuan: [1, 3] } },
   grafik: { langsung: 2, lihat: 2 },     // tingkat dengan kurva: true (dipilih j): grafik tampil saat diketik di sekian giliran pertama tiap musuh dan setelah bantuanSetelah giliran tanpa kena; selain itu lewat tombol Lihat lintasan, sekian kali per giliran
+  /* Tempo gerakan musuh (permintaan j). 'tunda' = ia menahan serangannya, jadi saat bertemu baru bergerak sedikit dan bayangannya hampir di tempat awalnya; 'cepat' = saat bertemu ia sudah sangat dekat dengan pendekar.
+     lama = pengali lama gerakan; geser = paling jauh bayangan 'tunda' dari tempat awalnya (kotak); dekat = paling jauh titik lemah 'cepat' dari kaki pendekar. Dua yang terakhir diperiksa skrip/uji-tempo.js */
+  tempo: { tunda: { nama: 'Tertunda', lama: 1, geser: 0.9 }, cepat: { nama: 'Cepat', lama: 0.6, dekat: 2 } },
   bantuanSetelah: 2,                     // sekian giliran beruntun tanpa kena, satu atau dua nilai diisikan
 };
 /* SERANGAN RAJA. Jarak ditulis dari kaki pendekar (h), positif ke arah raja.
@@ -53,29 +56,29 @@ const ATURAN = {
 const SERANGAN = {
   mark:     { nama: "Hunter's Mark",  fase: 1, pose: 'xbow-bidik',  inti: [[3, 2], [4, 2], [5, 2], [6, 2]], bahaya: [[-20, 'inti']], damage: 12, sapu: true,
               kata: 'Raja menembak rendah ke arahmu, menyusuri lantai. Lompati!' },
-  leap:     { nama: 'Moonlit Leap',   fase: 1, pose: 'xbow-lompat', inti: [[2, 2, 5.5, -0.5], [4, 4, 7.5, -0.5], [2, 3, 5.5, -0.5], [2, 4, 6.5, -0.5]], dari: 5.5, ke: -0.5, bahaya: [[-2, 1]], damage: 16,
+  leap:     { nama: 'Moonlit Leap',   fase: 1, pose: 'xbow-lompat', inti: [[2, 2, 5.5, -0.5], [4, 4, 7.5, -0.5], [2, 3, 5.5, -0.5], [2, 4, 6.5, -0.5], [5, 2, 7.5, -0.5, { tempo: 'tunda' }]], dari: 5.5, ke: -0.5, bahaya: [[-2, 1]], damage: 16,
               kata: 'Raja melompat ke tempatmu berdiri.' },
-  volley:   { nama: 'Crimson Volley', fase: 1, pose: 'xbow-hentak', inti: [[3, 3, 2.5, 5.5], [4, 3, 3.5, 4.5], [3, 4, 2.5, 4.5], [5, 4, 2.5, 6.5, { bahaya: [[-1, 1], [5.25, 7.75]] }]], dari: 2.5, ke: 4.5, bahaya: [[-1, 1], [3.75, 7.5]], damage: 16,
+  volley:   { nama: 'Crimson Volley', fase: 1, pose: 'xbow-hentak', inti: [[3, 3, 2.5, 5.5], [4, 3, 3.5, 4.5], [3, 4, 2.5, 4.5], [5, 4, 2.5, 6.5, { bahaya: [[-1, 1], [5.25, 7.75]] }], [5, 3, 5, 6.5, { tempo: 'tunda', bahaya: [[-1, 1], [5.25, 7.75]] }]], dari: 2.5, ke: 4.5, bahaya: [[-1, 1], [3.75, 7.5]], damage: 16,
               kata: 'Raja melompat mundur. Bola jatuh di tempatmu dan di sekitar tempatnya mendarat.' },
-  lunge:    { nama: 'Savage Lunge',   fase: 2, pose: 'terjang-2',   inti: [[3, 2, 5.5, -0.5], [4, 3, 2.5, 5.5, { tipu: 5.5, kata: 'Raja pura-pura menerjang, lalu melompat mundur sambil menyabet tempatmu.' }], [5, 2, 5.5, 0.5], [5, 4, 5.5, 0.5]], dari: 5.5, ke: 0.5, bahaya: [[-1.5, 2.5]], damage: 18,
+  lunge:    { nama: 'Savage Lunge',   fase: 2, pose: 'terjang-2',   inti: [[3, 2, 5.5, -0.5], [4, 3, 2.5, 5.5, { tipu: 5.5, kata: 'Raja pura-pura menerjang, lalu melompat mundur sambil menyabet tempatmu.' }], [5, 2, 5.5, 0.5], [5, 4, 5.5, 0.5], [2, 2, 6.5, 0.5, { tempo: 'cepat' }]], dari: 5.5, ke: 0.5, bahaya: [[-1.5, 2.5]], damage: 18,
               kata: 'Raja menerjang tempatmu berdiri.' },
-  crusher:  { nama: 'Gem Crusher',    fase: 2, pose: 'hantam-1',    inti: [[3, 4, 5, 3], [4, 4, 6.5, 4.5], [2, 3, 5, 3], [2, 4, 5, 3]], dari: 5, ke: 3, bahaya: [[-1, 'ke']], damage: 18,
+  crusher:  { nama: 'Gem Crusher',    fase: 2, pose: 'hantam-1',    inti: [[3, 4, 5, 3], [4, 4, 6.5, 4.5], [2, 3, 5, 3], [2, 4, 5, 3], [5, 3, 7, 3, { tempo: 'tunda' }]], dari: 5, ke: 3, bahaya: [[-1, 'ke']], damage: 18,
               kata: 'Raja menghantam lantai di depanmu. Getarannya sampai ke tempatmu.' },
   crescent: { nama: 'Crescent Claw',  fase: 2, pose: 'cakar-1',     inti: [[3, 1.5], [4, 1.5], [5, 1.5], [6, 1.5]], bahaya: [[-20, 'inti']], damage: 14, sapu: true,
               kata: 'Gelombang cakar menyapu lantai di depan raja. Lompati!' },
 };
 Object.assign(SERANGAN, {
-  pounce:   { nama: 'Moonlit Pounce', fase: 'serigala', pose: 'wolf-lompat', inti: [[4, 3, 6.5, -0.5], [2, 1.5, 5, -0.5], [2, 3, 5, -0.5]], dari: 5, ke: -0.5, bahaya: [[-1.5, 1]], damage: 10,
+  pounce:   { nama: 'Moonlit Pounce', fase: 'serigala', pose: 'wolf-lompat', inti: [[4, 3, 6.5, -0.5], [2, 1.5, 6.5, 0.5, { tempo: 'cepat' }], [2, 2, 6.5, 0.5, { tempo: 'cepat' }], [2, 3, 5, -0.5]], dari: 5, ke: -0.5, bahaya: [[-1.5, 1]], damage: 10,
               kata: 'Serigala menerkam tempatmu berdiri.' },
-  dash:     { nama: 'Wild Dash',      fase: 'serigala', pose: 'wolf-lari',   inti: [[3, 0.75, 6.5, -2], [4, 0.75, 6.5, -2], [2, 0.75, 6.5, -2]], dari: 5, ke: -2, bahaya: [[-20, 'inti']], damage: 10, sapu: true,
+  dash:     { nama: 'Wild Dash',      fase: 'serigala', pose: 'wolf-lari',   inti: [[3, 0.75, 6.5, -2], [4, 0.75, 6.5, -2], [2, 0.75, 6.5, -2, { tempo: 'cepat', kata: 'Serigala berlari sangat cepat: saat bertemu ia sudah di dekatmu. Lompati!' }]], dari: 5, ke: -2, bahaya: [[-20, 'inti']], damage: 10, sapu: true,
               kata: 'Serigala berlari melewatimu, menyusuri lantai. Lompati!' },
   howl:     { nama: 'Moon Howl',      fase: 'serigala', pose: 'wolf-lolong', inti: [[3, 0.75], [2, 0.75], [5, 0.75]], bahaya: [[-1, 1]], damage: 10,
               kata: 'Serigala melolong. Cahaya bulan jatuh di tempatmu.' },
-  bash:     { nama: 'Shield Bash',    fase: 'penjaga',  pose: 'guard-dorong', inti: [[4, 2, 6, 0.5], [4, 1.25, 5, 0.5], [5, 2, 7, 0.5]], dari: 5, ke: 0.5, bahaya: [[-1.5, 2]], damage: 14,
+  bash:     { nama: 'Shield Bash',    fase: 'penjaga',  pose: 'guard-dorong', inti: [[4, 2, 6, 0.5], [4, 1.25, 5, 0.5], [5, 2, 7, 0.5], [6, 2, 6.5, 0.5, { tempo: 'tunda' }]], dari: 5, ke: 0.5, bahaya: [[-1.5, 2]], damage: 14,
               kata: 'Penjaga mendorong perisainya ke tempatmu. Lewat di atas perisai!' },
   halfmoon: { nama: 'Half-Moon Wave', fase: 'penjaga',  pose: 'guard-tancap', inti: [[3, 1], [5, 1], [6, 1]], bahaya: [[-20, 'inti']], damage: 12, sapu: true,
               kata: 'Perisai menghantam lantai, gelombangnya menyapu ke arahmu. Lompati!' },
-  moonfall: { nama: 'Moonfall',       fase: 'penjaga',  pose: 'guard-dorong', inti: [[4, 2, 5, 0.5], [3, 3, 5, 0.5], [5, 4, 6.5, 0.5]], dari: 5, ke: 0.5, bahaya: [[-1.5, 2]], damage: 14,
+  moonfall: { nama: 'Moonfall',       fase: 'penjaga',  pose: 'guard-dorong', inti: [[4, 2, 5, 0.5], [3, 3, 5, 0.5], [5, 4, 6.5, 0.5], [5, 3, 5.5, 0.5, { tempo: 'tunda' }]], dari: 5, ke: 0.5, bahaya: [[-1.5, 2]], damage: 14,
               kata: 'Penjaga melompat dan jatuh di tempatmu berdiri.' },
 });
 /* LEVEL 1. jebakan = [dari, ke, batas]: papan berduri yang digantung goblin; lintasan katana di sana tidak boleh lebih tinggi dari batas.
@@ -84,27 +87,27 @@ Object.assign(SERANGAN, {
   boneka:   { nama: 'Boneka jerami',  fase: 'latihan',  pose: 'boneka',        inti: [[4, 1]], bahaya: [], damage: 0, kata: '' },
   rain:     { nama: 'Arrow Rain',     fase: 'archer',   pose: 'archer-bidik',  inti: [[2, 1], [5, 1], [6, 1]], bahaya: [[-1, 1]], damage: 5,
               kata: 'Panah akan jatuh di tempatmu berdiri.' },
-  step:     { nama: 'Back Step',      fase: 'archer',   pose: 'archer-lompat', inti: [[3, 3, 2.5, 4.5], [4, 3, 2, 5.5], [5, 3, 2, 6.5]], dari: 2.5, ke: 5.5, bahaya: [[-1, 1]], damage: 5,
+  step:     { nama: 'Back Step',      fase: 'archer',   pose: 'archer-lompat', inti: [[3, 3, 2.5, 4.5], [4, 3, 2, 5.5], [5, 3, 2, 6.5], [5, 2, 4.5, 6.5, { tempo: 'tunda' }]], dari: 2.5, ke: 5.5, bahaya: [[-1, 1]], damage: 5,
               kata: 'Archer melompat mundur sambil memanah tempatmu.' },
   low:      { nama: 'Low Shot',       fase: 'archer',   pose: 'archer-bidik',  inti: [[3, 1], [4, 1], [5, 1]], bahaya: [[-20, 'inti']], damage: 5, sapu: true,
               kata: 'Panahnya melesat rendah ke arahmu. Lompati!' },
   sweep:    { nama: 'Charge Sweep',   fase: 'petarung', pose: 'goblin-tarik',  inti: [[3, 0.5], [2, 0.5], [6, 0.5]], bahaya: [[-20, 'inti']], damage: 10, sapu: true,
               kata: 'Goloknya menyapu lantai ke arahmu. Lompati!' },
-  ambush:   { nama: 'Ambush Leap',    fase: 'petarung', pose: 'goblin-lompat', inti: [[4, 2, 6.5, -0.5], [3, 3, 6.5, 0.5, { jebakan: null }], [4, 3, 5.5, -0.5, { jebakan: null }]], dari: 5.5, ke: 0.5, bahaya: [[-1.5, 1.75]], damage: 10, jebakan: [0.75, 2.5, 2.5],
+  ambush:   { nama: 'Ambush Leap',    fase: 'petarung', pose: 'goblin-lompat', inti: [[4, 2, 6.5, -0.5], [3, 3, 6.5, 0.5, { jebakan: null }], [4, 3, 5.5, -0.5, { jebakan: null }], [5, 2, 5.5, -0.5, { tempo: 'tunda', jebakan: null }]], dari: 5.5, ke: 0.5, bahaya: [[-1.5, 1.75]], damage: 10, jebakan: [0.75, 2.5, 2.5],
               kata: 'Goblin melompat ke tempatmu berdiri.' },
-  rush:     { nama: 'Cleaver Rush',   fase: 'petarung', pose: 'goblin-lompat', inti: [[3, 1.5, 5.5, 0], [3, 1, 5.5, 1], [2, 1.5, 5.5, 0]], dari: 5.5, ke: 1, bahaya: [[-1, 2.25]], damage: 10, jebakan: [1, 2.75, 2],
+  rush:     { nama: 'Cleaver Rush',   fase: 'petarung', pose: 'goblin-lompat', inti: [[3, 1.5, 5.5, 0], [3, 1, 5.5, 1], [2, 1.5, 6.5, 1, { tempo: 'cepat', jebakan: null }], [1, 1.5, 6.5, 0.5, { tempo: 'cepat', jebakan: null }]], dari: 5.5, ke: 1, bahaya: [[-1, 2.25]], damage: 10, jebakan: [1, 2.75, 2],
               kata: 'Goblin menyerbu sambil mengangkat golok.' },
   wave:     { nama: 'Soul Wave',      fase: 'shaman',   pose: 'shaman-angkat', inti: [[3, 1.5], [4, 1.5], [6, 1.5]], bahaya: [[-20, 'inti']], damage: 12, sapu: true,
               kata: 'Gelombang arwah menyapu lantai ke arahmu. Lompati!' },
   orb:      { nama: 'Spirit Orb',     fase: 'shaman',   pose: 'shaman-rapal',  inti: [[3, 1.5], [4, 1.5], [5, 1.5]], bahaya: [[-1.25, 1.25]], damage: 12, jebakan: [0.75, 2.5, 2.5],
               kata: 'Bola arwah akan jatuh di tempatmu.' },
-  grave:    { nama: 'Grave Leap',     fase: 'shaman',   pose: 'shaman-lompat', inti: [[3, 4, 5.5, 1], [4, 4, 6.5, -0.5], [2, 3, 6.5, -0.5]], dari: 5.5, ke: -0.5, bahaya: [[-2, 1]], damage: 14,
+  grave:    { nama: 'Grave Leap',     fase: 'shaman',   pose: 'shaman-lompat', inti: [[3, 4, 5.5, 1], [4, 4, 6.5, -0.5], [2, 3, 6.5, -0.5], [5, 3, 6, -0.5, { tempo: 'tunda' }]], dari: 5.5, ke: -0.5, bahaya: [[-2, 1]], damage: 14,
               kata: 'Shaman melompat ke tempatmu berdiri.' },
   diving:   { nama: 'Diving Orb',     fase: 'murka',    pose: 'shaman-ancang', inti: [[3, 3], [4, 3], [2, 4, undefined, undefined, { jebakan: null }]], bahaya: [[-1.25, 1.25]], damage: 12, terbang: true, jebakan: [0.5, 2.25, 3.5],
               kata: 'Dari udara, shaman melempar bola ke tempatmu.' },
   storm:    { nama: 'Soul Storm',     fase: 'murka',    pose: 'shaman-terbang', inti: [[4, 2], [6, 3], [6, 4]], bahaya: [[-2.5, 2.5]], damage: 14, terbang: true,
               kata: 'Badai arwah menutup lantai di sekitarmu.' },
-  swoop:    { nama: 'Spirit Swoop',   fase: 'murka',    pose: 'shaman-tukik',  inti: [[3, 2, 7, 1], [3, 4, 5.5, 0.5], [4, 4, 5.5, 0.5]], dari: 5.5, ke: 0.5, bahaya: [[-1.5, 1.75]], damage: 14,
+  swoop:    { nama: 'Spirit Swoop',   fase: 'murka',    pose: 'shaman-tukik',  inti: [[3, 2, 7, 1], [3, 4, 5.5, 0.5], [4, 4, 5.5, 0.5], [2, 2, 7, 1, { tempo: 'cepat' }], [1, 2, 7, 0.5, { tempo: 'cepat' }]], dari: 5.5, ke: 0.5, bahaya: [[-1.5, 1.75]], damage: 14,
               kata: 'Shaman menukik ke tempatmu berdiri.' },
 });
 /* Tiap fase: urutan serangan dan musuhnya. nyawa musuh = ATURAN[musuh].nyawa */
@@ -224,10 +227,10 @@ function waktu(r, w) {
 /* Letak raja t ms setelah ia mulai bergerak. Di waktu kontaknya ia tepat berada di bayangan. */
 const LAMA = { boneka: 300, rain: 500, step: 800, low: 500, sweep: 500, ambush: 1100, rush: 950, wave: 500, orb: 500, grave: 1150, diving: 500, storm: 500, swoop: 1050,
    pounce: 1050, dash: 1250, howl: 500, bash: 1100, halfmoon: 500, moonfall: 1100, leap: 1150, volley: 760, lunge: 980, crusher: 820, mark: 500, crescent: 500 };
-const waktuRaja = o => o.gerak ? LAMA[o.id] * o.uc : LAMA[o.id];
+const lamaGerak = o => LAMA[o.id] * (ATURAN.tempo[o.bentuk.tempo]?.lama || 1), waktuRaja = o => o.gerak ? lamaGerak(o) * o.uc : LAMA[o.id];
 function letakRaja(o, t) {
   const B = o.bayangan; if (!o.gerak) return { x: B.x, y: B.y, pose: B.pose };   // raja yang diam sudah memakai pose kontaknya, jadi kotaknya cocok sejak awal
-  const u = Math.max(0, Math.min(1, t / LAMA[o.id])), x = o.dari + (o.ke - o.dari) * u, y = o.puncak * 4 * u * (1 - u), d = Math.abs(u - o.uc) * LAMA[o.id];
+  const u = Math.max(0, Math.min(1, t / lamaGerak(o))), x = o.dari + (o.ke - o.dari) * u, y = o.puncak * 4 * u * (1 - u), d = Math.abs(u - o.uc) * lamaGerak(o);
   const mulai = { step: 'archer-darat', ambush: 'goblin-siaga', rush: 'goblin-siaga', grave: 'shaman-siaga', swoop: 'shaman-terbang',  pounce: 'wolf-ancang', dash: 'wolf-ancang', bash: 'guard-siaga', moonfall: 'guard-tancap', leap: 'xbow-jongkok', volley: 'xbow-siaga', lunge: 'terjang-0', crusher: 'hantam-0' }[o.id], usai = { step: 'archer-darat', ambush: 'goblin-bacok', rush: 'goblin-bacok', grave: 'shaman-hantam', swoop: 'shaman-siaga',  pounce: 'wolf-darat', dash: 'wolf-siaga', bash: 'guard-dorong', moonfall: 'guard-tancap', leap: 'xbow-siaga', volley: 'xbow-siaga', lunge: 'terjang-3', crusher: 'hantam-2' }[o.id];
   if (t <= 0) return { x, y: 0, pose: mulai }; if (u >= 1) return { x, y: 0, pose: usai === 'terjang-3' ? 'darat-0' : usai };
   if (o.id === 'lunge') return { x, y, pose: d < 150 ? 'terjang-2' : u < o.uc ? 'terjang-1' : 'terjang-3' };
@@ -249,7 +252,7 @@ function jadwal(r, w, o) {
 }
 /* Tebas: pendekar dan raja mendarat hampir bersamaan. Selisihnya dipilih supaya keduanya tidak bersentuhan di udara; bila tidak ada, serangan dihitung kena tubuh. */
 function jadwalTebas(r, w, o) {
-  const c = waktu(r, w), tr = o.gerak ? LAMA[o.id] : 0; let awal = null;
+  const c = waktu(r, w), tr = o.gerak ? lamaGerak(o) : 0; let awal = null;
   for (const g of o.gerak ? [80, 0, 160, -100, 240, -200, 350, -300, 500, -450, 700] : [0]) {   // g = pendekar mendarat sekian ms setelah raja
     const m = Math.max(0, tr + g - c.total), raja = Math.max(0, c.total - tr - g), j = { mulai: m, raja, sampai: m + c.total, lama: c.total }; j.kontak = Math.max(j.sampai, raja + tr); let sentuh = null;
     for (let t = 0; t < c.total && o.gerak; t += 12) { const x = r.x0 + r.d * Math.abs(r.x2 - r.x0) * t / c.total, y = r.f(x), z = letakRaja(o, m + t - raja); if (kotakRaja(o, z, 'kebal').some(k => dlm(k, x, y))) { sentuh = { t: m + t, x, y, perisai: true }; break; } if (kotakRaja(o, z).some(b => dlm([b[0] + 0.15, b[1] + 0.15, b[2] - 0.15, b[3] - 0.15], x, y))) { sentuh = { t: m + t, x, y }; break; } }
@@ -279,7 +282,7 @@ function panduStaff(o) {
 }
 /* Situasi adil: ketiga senjata punya jawaban sederhana yang mengenai titik lemah. Situasi lain tidak dipakai. */
 const adil = (o, boleh = ['katana', 'crossbow', 'staff']) => !!o && boleh.every(w => { const p = pandu(o, w, 'x2'); return p?.k > 0 || w === 'staff' && (o.kebal.length > 0 || o.inti[1] <= ATURAN.senjata.staff.tinggi) && p?.b > 0; });   // titik lemah di balik perisai atau tidak lebih tinggi dari ORB: titik puncak staff cukup mengenai tubuh
-/* VARIASI BENTUK SERANGAN. inti[v] = [jarak, tinggi, dari, ke, { jebakan, bahaya: pengganti milik serangannya, tipu: jarak tempat raja berpura-pura, kata: penjelasan }].
+/* VARIASI BENTUK SERANGAN. inti[v] = [jarak, tinggi, dari, ke, { jebakan, bahaya: pengganti milik serangannya, tipu: jarak tempat raja berpura-pura, tempo: 'tunda' | 'cepat', kata: penjelasan }].
    Bentuk berikutnya diutamakan yang tidak bisa dikenai lintasan yang mengenai bentuk sebelumnya; hanya bergantung pada musuhnya, bukan pada jawaban siswa. */
 const LINTASAN = {}; function lintasanInti(id, v, boleh) {   // semua lintasan wajar (relatif terhadap pendekar) yang mengenai titik lemah bentuk ini
   const k = [id, v, boleh].join('|'); if (LINTASAN[k]) return LINTASAN[k]; const o = situasi(id, 0, 1, v), K = new Set(); if (!o) return LINTASAN[k] = K;
@@ -334,4 +337,4 @@ function jadwalLembah(r, w, o) {
     if (kotakRaja(o, z).some(b => dlm([b[0] + 0.15, b[1] + 0.15, b[2] - 0.15, b[3] - 0.15], x, y))) { Object.assign(r, { jenis: 'badan', serempet: true, x, y, sKena: s }); break; } }
   j.kontak = Math.max(j.mulai + (r.jenis === 'lewat' ? r.sAkhir : r.sKena) * c, r.jenis === 'lewat' ? kontak : 0); j.sampai = j.mulai + r.sAkhir * c; return j;
 }
-if (typeof module !== 'undefined') module.exports = { pilihBentuk, jejakBaru, samaBanyak, lintasanInti, pengaliLembah, nilaiLembah, letakLembah, jadwalLembah, kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, senjataBoleh, kenaJebakan, situasi, asal, nilai, keUmum, nilaiUmum, waktu, jadwal, letakRaja, waktuRaja, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dorongMarah, jejakAkar, bisaDiulang, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };
+if (typeof module !== 'undefined') module.exports = { pilihBentuk, jejakBaru, samaBanyak, lintasanInti, pengaliLembah, nilaiLembah, letakLembah, jadwalLembah, kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, senjataBoleh, kenaJebakan, situasi, asal, nilai, keUmum, nilaiUmum, waktu, jadwal, letakRaja, waktuRaja, lamaGerak, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dorongMarah, jejakAkar, bisaDiulang, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };

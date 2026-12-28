@@ -243,7 +243,7 @@ Siswa pengulang = selalu memakai satu lintasan terbaik melawan lawan itu, dituli
 | Prediksi (briefing) | Hasil | Status |
 |---|---|---|
 | Lintasan lama meleset, jadi persamaan perlu dihitung ulang | Berlaku di lima lawan; di Dire Wolf hanya sedikit, karena dua dari tiga serangannya rendah (y = 0,75) | ⚠️ simulasi |
-| Siswa lemah 1 sampai 3 giliran lebih lama | Paling banyak 0,6 giliran lebih lama (600 pertarungan). Melawan raja dengan berganti senjata, tumbang rata-rata 0,19 menjadi 0,36 kali; katana saja 1,42 menjadi 1,99 | ❌ giliran meleset (lebih ringan), ⚠️ tumbang naik |
+| Siswa lemah 1 sampai 3 giliran lebih lama | Paling banyak 1,2 giliran lebih lama (katana saja melawan raja, 21,1 menjadi 22,3; 600 pertarungan). Melawan raja dengan berganti senjata, tumbang rata-rata 0,19 menjadi 0,36 kali; katana saja 1,42 menjadi 1,99 | ❌ giliran meleset (lebih ringan), ⚠️ tumbang naik |
 | Siswa kuat hampir sama | Selisih paling banyak 0,3 giliran untuk katana dan berganti senjata | ✅ simulasi |
 | Ada senjata yang jadi terlalu lemah | Siswa lemah yang hanya memakai crossbow melawan Moon Guard: 11,2 menjadi 12,8 giliran. Senjata lain hampir sama | ⚠️ |
 | Bayangan jauh atau tinggi keluar layar | 78 bentuk muat di 1366×700, 820×1080, dan 360×670 saat pendekar di x = −2 | ✅ |
@@ -406,3 +406,24 @@ Celah yang tersisa:
 Pelajaran: periksa juga akar kedua. Tempat mendarat adalah tempat berangkat yang sah untuk persamaan yang sama.
 
 Skrip: `skrip/ulang-akar.js`, `skrip/uji-marah.js`; `MARAH=0` pada `seimbang.js`, `combo.js`, dan `ulang-bentuk.js` mematikan dorongan. Belum diuji: siswa, vivo Y21, Smartboard.
+
+## Perubahan 2026-12-28: serangan tertunda dan serangan cepat (versi coba terpisah)
+
+Permintaan j ada di [keputusan.md](keputusan.md). Bentuknya di `SERANGAN.inti` (`tempo: 'tunda' | 'cepat'`), angkanya di `ATURAN.tempo`, tandanya di `halaman/tempo.js`.
+
+- Tertunda, 8 bentuk: Back Step, Ambush Leap, Grave Leap, Shield Bash, Moonfall, Moonlit Leap, Crimson Volley, Gem Crusher. Bayangan paling jauh 0,75 kotak dari tempat awal musuh.
+- Cepat, 8 bentuk: Cleaver Rush (2), Spirit Swoop (2), Moonlit Pounce (2), Wild Dash, Savage Lunge. Titik lemah 1 atau 2 kotak dari kaki pendekar. Jarak 1 hanya saat katana satu-satunya senjata, karena crossbow berangkat tepat di bawahnya dan staff tidak bisa berpuncak di sana.
+- Kedua bentuk cepat Cleaver Rush tanpa jebakan, karena tulisan batasnya menutupi titik lemah.
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Bayangan sangat dekat berisiko untuk siswa lemah | Terbalik. Bila a bergeser satu langkah atau akar kedua meleset 1 kotak, katana masih kena titik lemah 48% pada bentuk cepat, 24% pada tertunda, 23% pada bentuk biasa. Crossbow 65%, 23%, 44% | ❌ meleset: yang lebih sulit adalah tertunda dengan crossbow |
+| Selalu ada jawaban wajar | Bentuk senjata: paling sedikit 6 jawaban titik lemah untuk katana dan 5 untuk crossbow. Staff paling sedikit 4, termasuk puncak di tubuh, karena perisai Moon Guard menghalangi titik lemahnya | ✅ |
+| Bentuk umum tetap bisa dikerjakan | Penyebut sampai 4: katana paling sedikit 5, crossbow 4. Staff 0 di sebagian situasi, untuk semua serangan tertunda Level 2 | ⚠️ staff di bentuk umum |
+| Mengulang satu lintasan lebih sulit | Hanya katana, 300 pertarungan, lintasan terbaik (sebelum, sesudah): raja 22,6 dan 28,0 giliran, dua lintasan 11,8 dan 19,7. Moon Guard 5,8 dan 6,3. Dire Wolf tetap 3,9; Archer, Petarung, dan Shaman hampir sama | ✅ raja, sebagian kecil Moon Guard; ❌ lainnya |
+| Lama pertarungan hampir sama | Siswa kuat, sedang, lemah yang berganti senjata melawan raja: 7,4 / 9,7 / 14,9 menjadi 7,4 / 9,5 / 14,9 giliran. Tumbang siswa lemah 0,34 menjadi 0,33; hanya katana 1,92 menjadi 1,72; Shaman hanya katana 0,18 menjadi 0,24 | ✅ simulasi (500 pertarungan) |
+| Tanda terbaca di ponsel | 91 bentuk di 1366x700, 360x670, 820x1080: tidak ada yang keluar layar; permainan otomatis selesai 6 kali tanpa galat | ✅ halaman, ⏳ siswa |
+
+3.522 situasi: 0 kontak tidak selaras pada serangan yang berubah. Belum diuji: siswa, vivo Y21, Smartboard. Pantau: apakah siswa membaca tanda Tertunda dan Cepat, atau hanya melihat titik kuning.
+
+Skrip: `skrip/uji-tempo.js`.

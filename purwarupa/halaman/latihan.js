@@ -13,6 +13,8 @@ const rumusAkar = (a, p, q) => `${y_} = ${tulis(a, false)}(${x_} − ${par(p)})(
 /* ---------- Bantuan selama pertarungan Level 1 ---------- */
 /* Tiap hal baru dijelaskan sekali, saat pertama kali muncul. */
 const KENAL = [
+  ['tunda', o => tempoSerang(o) === 'tunda', () => `<b class="kuning">Tertunda.</b> Musuhmu menahan gerakannya. Saat kamu tiba, ia masih di dekat tempat berdirinya, jadi <b class="biru">bayangannya</b> juga di sana.`, 1],
+  ['cepat', o => tempoSerang(o) === 'cepat', () => `<b class="kuning">Cepat.</b> Saat kamu tiba, musuhmu sudah hampir sampai, jadi <b class="biru">bayangannya</b> dekat sekali denganmu.`, 1],
   ['jebakan', o => o.jebakan, () => 'Goblin menggantung jebakan berduri. Lintasanmu harus lewat <b class="merah">di bawah garis putus-putus</b>, jadi a tidak boleh terlalu curam.', 4],
   ['terbang', o => o.terbang, () => 'Ia terbang, jadi tidak ada daerah hijau di bawahnya. Incar <b class="kuning">permata mahkotanya</b>.', 4],
   ['sapu', o => o.sapu, () => 'Serangan ini menyusuri lantai. Lompatan <b>setinggi 1 kotak atau lebih</b> akan melewatinya.', 1],
