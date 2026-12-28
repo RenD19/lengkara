@@ -39,6 +39,7 @@ function pasangJebakan(J) {   // Goblin Trapper mengangkat, menggeser, lalu menu
 }
 async function asap(keluar) { const r = G.raja; G.asap = { x: r.x, y: r.y, t0: G.t, ms: 520, keluar }; await jeda(260); r.hilang = keluar; await jeda(260); }
 async function faseMurka() {
+  G.jejak = jejakBaru();
   const r = G.raja; Object.assign(G, { naikFase: false, fase: 'murka', urut: 0, giliranLawan: 0, o: null }); pasangJebakan(null); r.y = 0; mode('gerak'); kata('<b class="kuning">Shaman murka!</b> Ia menancapkan goloknya dan terbang.');
   for (const [f, d] of [[0, 350], [1, 450], [2, 350], [3, 900]]) { r.s = 'shamanMurka'; r.f = f; if (f >= 2) G.goyang = G.t + (f === 3 ? 600 : 200); await jeda(d); } const y0 = r.y; await gerak(600, u => { pasang('shaman-terbang'); r.y = y0 + 1.5 * u; }); await jeda(300);
 }

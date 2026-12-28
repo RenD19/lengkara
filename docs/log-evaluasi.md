@@ -224,3 +224,30 @@ Permintaan j: "Masukkan level 1 ke versi uji coba. Termasuk tutorial nenek". Has
 | Perangkat | Layar awal perlu dicek di 360×670 | Muat tanpa gulir di 360×670, 820×1080, 1366×700; di 360×560 teks pembuka disembunyikan supaya tombol Mulai terlihat | ⏳ vivo Y21, Smartboard |
 
 HP Archer mula-mula 60: siswa kuat menang dalam 1,2 giliran sehingga soal terpandu kedua tidak pernah muncul. Dinaikkan ke 100, dan Petarung dari 90 ke 120.
+
+## Versi coba 2026-12-28: variasi bentuk serangan (belum terbit)
+
+Permintaan j: "Bagaimana jika bentuk serangan dari musuh yang diberi variasi?", lalu "Rancang dan uji". Damage tidak diubah. Tiap serangan Level 1 dan 2 punya 3 atau 4 bentuk. Angka di bawah dari simulasi tingkat Normal, bukan dari siswa.
+
+Siswa pengulang = selalu memakai satu lintasan terbaik melawan lawan itu, ditulis tanpa salah (500 pertarungan, katana). "Kena lagi" = setelah kena titik lemah, lintasan yang sama kena titik lemah lagi di giliran berikutnya.
+
+| Lawan | Giliran, dulu | Giliran, variasi | Kena lagi, dulu | Kena lagi, variasi |
+|---|---|---|---|---|
+| Goblin Archer | 2,2 | 4,0 | 84% | 24% |
+| Goblin Petarung | 4,6 | 6,0 | 50% | 0% |
+| Goblin Shaman | 9,2 | 13,7 | 25% | 14% |
+| Dire Wolf | 3,5 | 3,9 | 100% | 66% |
+| Moon Guard | 3,0 | 5,9 | 100% | 2% |
+| Werewolf King | 16,6 | 21,8 | 43% | 35% |
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Lintasan lama meleset, jadi persamaan perlu dihitung ulang | Berlaku di lima lawan; di Dire Wolf hanya sedikit, karena dua dari tiga serangannya rendah (y = 0,75) | ⚠️ simulasi |
+| Siswa lemah 1 sampai 3 giliran lebih lama | Paling banyak 0,6 giliran lebih lama (600 pertarungan). Melawan raja dengan berganti senjata, tumbang rata-rata 0,19 menjadi 0,36 kali; katana saja 1,42 menjadi 1,99 | ❌ giliran meleset (lebih ringan), ⚠️ tumbang naik |
+| Siswa kuat hampir sama | Selisih paling banyak 0,3 giliran untuk katana dan berganti senjata | ✅ simulasi |
+| Ada senjata yang jadi terlalu lemah | Siswa lemah yang hanya memakai crossbow melawan Moon Guard: 11,2 menjadi 12,8 giliran. Senjata lain hampir sama | ⚠️ |
+| Bayangan jauh atau tinggi keluar layar | 78 bentuk muat di 1366×700, 820×1080, dan 360×670 saat pendekar di x = −2 | ✅ |
+| Serangan dan musuh tetap bertemu di bayangan | 3.068 situasi, 0 tidak selaras; soal terpandu selalu ada | ✅ |
+| Beban kognitif naik sedikit, motivasi naik | Perlu siswa | ⏳ |
+
+Pelajaran: mengacak bentuk saja sudah menolong. Memilih bentuk dengan urutan tetap membuat pola yang bisa dimanfaatkan, jadi pilihannya tetap acak dan hanya diberatkan. Siswa dengan dua lintasan yang dipilih tepat masih cepat, dan itu wajar karena ia membaca letak titik lemahnya.

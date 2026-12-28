@@ -33,6 +33,7 @@ Belum ada yang disetujui j di halaman ini. Bila j setuju, pindahkan ke [keputusa
 
 ## Diusulkan, belum terpasang
 
+- **Variasi bentuk serangan** Level 1 dan 2: 3 atau 4 bentuk tiap serangan, termasuk satu gerak pura-pura raja. Ada di cabang `claude/project-thread-ryc3uq` dan versi coba terpisah, menunggu persetujuan j. Hasil ujinya di [log-evaluasi.md](log-evaluasi.md).
 - Anak judul "Duel Parabola". Lengkara berarti "mustahil" menurut [KBBI](https://kbbi.web.id/lengkara) dan jarang dikenal siswa, jadi anak judul menjelaskan isi gamenya.
 - Mendorong pendekar 2 kotak setelah 2 giliran di tempat yang sama. Diusulkan sebelum j meminta boss selalu mengincar dan membuat terpental, jadi mungkin tidak perlu lagi.
 - Arena Level 1, 3, dan 4 dari versi lama ([gambar](../arsip/arena-lama/)). Serangan musuh di gambar itu masih andaian.

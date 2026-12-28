@@ -21,6 +21,7 @@ Perlu Node. Skrip yang membuka peramban juga perlu Playwright.
 node skrip/uji.js rain step low         # semua persamaan untuk serangan yang disebut; tanpa nama = semuanya, beberapa menit
 node skrip/uji-orb.js                   # staff yang tidak melewati kristal
 node skrip/seimbang.js '{}' 1500 raja   # simulasi siswa; juga archer, petarung, shaman, serigala, penjaga
+node skrip/ulang-bentuk.js penjaga katana 200   # siswa yang mengulang satu lintasan terus
 node skrip/bot.js /tmp/hasil/ archer    # memainkan halaman di 3 ukuran layar, mulai dari lawan ini
 node skrip/uji-latihan.js 360 670 salah B   # memainkan latihan Nenek; foto ke /tmp/w/
 ```
