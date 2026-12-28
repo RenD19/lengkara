@@ -235,7 +235,7 @@ Giliran untuk tiga lawan, kuat / sedang / lemah (simulasi, 400 permainan; pengul
 |---|---|---|
 | Tanpa combo | 12,0 / 17,5 / 26,6 | 13,0 / 17,1 / 25,4 |
 | Syarat lama: 3 senjata, ULTIMATE 40 | 11,9 / 17,4 / 26,2 | 11,5 / 14,9 / 22,6 |
-| 4 slot, ULTIMATE 40 (terpasang) | 10,9 / 15,5 / 23,6 | 11,8 / 15,1 / 22,6 |
+| 4 slot, ULTIMATE 40 (sempat terpasang, lihat 3 slot di bawah) | 10,9 / 15,5 / 23,6 | 11,8 / 15,1 / 22,6 |
 | 4 slot, ULTIMATE 30 | 10,9 / 16,1 / 24,0 | 12,0 / 15,3 / 23,2 |
 
 | Prediksi (briefing) | Hasil | Status |
@@ -247,3 +247,31 @@ Giliran untuk tiga lawan, kuat / sedang / lemah (simulasi, 400 permainan; pengul
 | Pemahaman konsep dan motivasi naik | Belum terukur | menunggu siswa |
 
 Layar akhir kini menulis banyak bentuk berbeda dan ULTIMATE yang dipakai; giliran ULTIMATE pertama tersimpan di REKAP. Skrip: `skrip/combo.js`, `skrip/uji-combo.js`.
+
+### Kembali ke 3 slot (2026-12-28)
+
+j: "Ganti cost nya menjadi 1 charge combo saja. Combo tetap max 3". ULTIMATE menjadi 30, seperti di kartu yang dipilih j. Ini menggantikan 4 slot di atas; tampilan dan aturan pengisiannya sama. Simulasi (400 permainan): Level 1 10,1 / 15,2 / 23,0 giliran, Level 2 11,4 / 14,9 / 22,4 untuk siswa kuat / sedang / lemah. Pengulang satu lintasan tetap 0 ULTIMATE. Biaya 1 slot untuk serangan a > 0 belum ikut disimulasikan.
+
+## Serangan lewat bawah tanah, a > 0 (2026-12-28, versi coba terpisah)
+
+Giliran untuk tiga lawan, kuat / sedang / lemah (simulasi, 120 permainan, combo 3, ULTIMATE 30, +10, biaya 1 slot):
+
+| Siswa memakai a > 0 | Level 1 | Level 2 |
+|---|---|---|
+| Tidak pernah | 10,1 / 14,9 / 22,4 | 11,4 / 15,1 / 22,3 |
+| Bila lebih baik daripada menabung | 10,1 / 14,2 / 19,9 | 10,8 / 14,8 / 21,3 |
+| Setiap kali lebih baik daripada serangan biasa | 10,5 / 13,9 / 20,6 | 11,1 / 15,1 / 21,7 |
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| a besar selalu menang | Tidak: satu bentuk mengenai titik lemah di 26 sampai 56% situasi per kelompok lawan; titik terendah dibatasi −6 | sesuai |
+| Terlalu menguntungkan dibanding ULTIMATE | Selisihnya paling banyak 1 giliran untuk siswa kuat dan sedang, 2,5 untuk siswa lemah di Level 1 | sesuai simulasi |
+| Siswa kuat lebih diuntungkan | Terbalik: siswa lemah Level 1 paling terbantu, karena 1 slot lebih mudah dicapai daripada 3 | meleset |
+| Siswa lemah di Level 2 | Tumbang 0,31 menjadi 0,47 per permainan; kemungkinan karena pendekar tidak berpindah | pantau |
+| Tiap situasi punya jawaban | Katana dan crossbow 1.590 dari 1.590; staff 1.352, dengan titik puncak di x bulat saja | batasan |
+| Musuh dan serangan bertemu di bayangan | 0 kontak tidak selaras | sesuai |
+| Ruang untuk y negatif | Muat di 1366x700, 360x670, 820x1080; sekitar 30 ms per frame dengan CPU 6x lebih lambat saat arena mengecil | vivo Y21 belum |
+| a positif ditulis tanpa sengaja | Tombol berganti nama dan slot berwarna biru sebelum menyerang; belum terukur | menunggu siswa |
+| Pemahaman konsep dan motivasi naik | Belum terukur | menunggu siswa |
+
+Skrip: `skrip/uji-lembah.js [id]`, `skrip/uji-lembah-halaman.js`, `skrip/combo.js` dengan `LEMBAH=1` atau `2`.

@@ -10,6 +10,7 @@ Buka `halaman/index.html` di peramban. Di bawah permainannya ada penjelasan atur
 | `latihan.js` | Latihan Nenek Parabela dan tombol Tanya Nenek |
 | `arena-level1.js` | Halaman Nenek, hutan goblin, dan jebakan gantung |
 | `duel.js` | Jalannya pertarungan dan isian persamaan |
+| `lembah.js` | Serangan lewat bawah tanah (a > 0): tampilan dan jalannya |
 | `gambar.js`, `proyektil-vertex.js` | Gambar arena, tokoh, dan efek staff |
 | `penjelasan.js` | Tabel di bawah permainan, dibaca dari `aturan.js` |
 

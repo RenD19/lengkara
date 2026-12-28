@@ -61,7 +61,15 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | Tanggal | Keputusan |
 |---|---|
 | 28 Des 12.12 | Combo dari bentuk lintasan berbeda dipasang di versi coba terpisah, termasuk Level 1 (pilihan di kartu). |
-| 28 Des 12.13 | Jumlah slot 4, dan serangan a > 0 memakai setengahnya, 2 slot. j: "Setuju" |
+| 28 Des 12.25 | "Ganti cost nya menjadi 1 charge combo saja. Combo tetap max 3" Biaya ini untuk serangan a > 0. Menggantikan persetujuan pukul 12.13 atas 4 slot dan biaya 2 slot. |
+
+## Serangan lewat bawah tanah (a > 0)
+
+| Tanggal | Keputusan |
+|---|---|
+| 28 Des 12.13 | "Saya ingin membuat serangan versi a>0 untuk tiap senjata." Crossbow: "lintasan serangan crystal melewati tanah". Staff: meledak "dipuncak bawah, tapi ledakan mengakibatkan debris menjadi lebih kuat". |
+| 28 Des 12.25 | Katana: "Serangan katana dari akar tetap melanjutkan grafik persamaan. Namun dalam bentuk tebasan" (menggantikan garis lurus ke atas) |
+| 28 Des 12.25 | "Ganti cost nya menjadi 1 charge combo saja. Combo tetap max 3" (menggantikan 4 slot dan biaya 2) |
 
 ## Aturan dari game sebelumnya yang masih dipakai di purwarupa
 

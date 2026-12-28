@@ -30,7 +30,8 @@ Dokumen ini menjelaskan rancangan seperti yang berjalan di purwarupa per 2026-12
 - Lintasan staff harus melewati kristal (ORB), 1 kotak di depan dan 1 kotak di atas pendekar. Bila tidak, ORB terbentuk di akar persamaannya dan damagenya jauh lebih kecil. **[j]**
 - Charge memakai persamaan staff untuk melompat dan menyimpan tenaga. ORB terlihat selama ada tenaga. **[j]**
 - Isian pecahan ditulis bersusun, pembilang di atas penyebut. **[j]**
-- Combo punya 4 slot. **[j]** Slot terisi bila serangan mengenai titik lemah dengan bentuk lintasan yang belum ada di sana. Bentuk = nilai a dan jarak kedua akar, jadi lintasan yang digeser tetap sama. Kena tubuh, tebasan, dan meleset tidak mengubah slot. **[j]**
+- Combo punya 3 slot. **[j]** Slot terisi bila serangan mengenai titik lemah dengan bentuk lintasan yang belum ada di sana. Bentuk = nilai a dan jarak kedua akar, jadi lintasan yang digeser tetap sama. Kena tubuh, tebasan, dan meleset tidak mengubah slot. **[j]**
+- a > 0 membuka serangan lewat bawah tanah untuk ketiga senjata, memakai 1 slot combo. **[j]** Rinciannya di `ATURAN.lembah`. **[usulan]**
 - Slot penuh membuka ULTIMATE di semua level. Isinya terbawa ke lawan berikutnya. **[j]**
 
 ### Damage sekarang
@@ -43,7 +44,7 @@ Semua angka ini **[usulan]**, kecuali sentuhan staff di luar puncak (12), yang d
 | Crossbow | 14 | 30 | Panah penanda 6 |
 | Staff | 28 bila puncaknya di tubuh, 12 bila hanya tersentuh | 44 bila puncaknya di sana | Tanpa melewati ORB tinggal 30%; Charge +20, paling banyak 40 |
 
-ULTIMATE menambah 40.
+ULTIMATE menambah 30.
 
 ## Musuh
 
