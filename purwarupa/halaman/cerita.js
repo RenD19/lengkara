@@ -133,7 +133,7 @@ const NASKAH = {
   },
 };
 /* Kalimat di layar akhir level: hadiah dan arah perjalanan berikutnya */
-const HADIAH = { 1: '<b class="kuning">Curve Crystal</b> menyalakan Busur Parabola lagi, dan berdenyut ke arah kastil runtuh di tepi tebing.', 2: '<b class="kuning">Root Crystal dan Magic Crossbow</b> menjadi milikmu. Crystalnya bergetar ke arah Vertex Mount.', 3: '<b class="kuning">Vertex Crystal dan Staff of Vertex</b> menjadi milikmu.' };
+const HADIAH = { 1: '<b class="kuning">Curve Crystal</b> menyalakan Busur Parabola lagi. Mulai sekarang combo yang penuh membuka <b class="kuning">ULTIMATE</b>. Crystalnya berdenyut ke arah kastil runtuh di tepi tebing.', 2: '<b class="kuning">Root Crystal dan Magic Crossbow</b> menjadi milikmu. Crystalnya bergetar ke arah Vertex Mount.', 3: '<b class="kuning">Vertex Crystal dan Staff of Vertex</b> menjadi milikmu.' };
 
 const kunciCerita = f => ({ murka: 'shaman', 1: 'raja', 2: 'raja', badai: 'wyvern', penutup: 'wyvern' })[f] || f, dilihat = new Set();
 const urai = s => s.replace(/\*([^*]+)\*/g, '<b class="kuning">$1</b>').replace(/_(\w)_/g, '<i class="v">$1</i>');
@@ -173,7 +173,7 @@ async function lepasCurve() {
   for (let i = 0; i < 4; i++) { h.f = Math.min(3, i); const x = h.x + (r.x - h.x) * (i + 1) / 4; G.fx.push({ s: 'arwah', f: [0, 1, 2, 3], d: 90, x, y: 1.1, t0: G.t, skala: 0.9 + i * 0.25 }); await jeda(150); } G.judul = null; h.s = 'diam';
 }
 async function tenangkanCurve() {
-  if (!G.benda) return; await cerita('shaman', 'tenang'); G.fx.push({ s: 'pemurnian', f: [0, 1, 2, 3, 8, 9, 10, 11], d: 110, x: G.benda.x, y: G.benda.y, t0: G.t, skala: 2.4 }); await jeda(800); await terbangBenda(600, ...letakBusur()); G.benda = null; G.hadiah = 1; G.judul = 'Curve Crystal didapat'; kata('<b class="kuning">Busur Parabola menyala lagi</b> untuk pertama kalinya sejak lama.'); await jeda(1900); G.judul = null; kata('');
+  if (!G.benda) return; await cerita('shaman', 'tenang'); G.fx.push({ s: 'pemurnian', f: [0, 1, 2, 3, 8, 9, 10, 11], d: 110, x: G.benda.x, y: G.benda.y, t0: G.t, skala: 2.4 }); await jeda(800); await terbangBenda(600, ...letakBusur()); G.benda = null; G.hadiah = 1; G.judul = 'Curve Crystal didapat'; kata('<b class="kuning">Busur Parabola menyala lagi</b> untuk pertama kalinya sejak lama. ULTIMATE terbuka.'); await jeda(1900); G.judul = null; kata('');
 }
 /* Crossbow raja dimurnikan: tiap akar yang tepat membirukan satu crystal. Tanpa batas waktu dan tanpa damage. */
 async function murnikanCrossbow() {

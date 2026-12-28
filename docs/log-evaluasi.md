@@ -526,3 +526,21 @@ Permintaan j: "Coba sesuaikan levelnya dengan Lore." / "Semua level". Angka HP, 
 | Motivasi naik | Belum terukur | ⏳ siswa |
 
 Cara mengukur di kelas: berapa siswa menekan Lewati, dan apakah mereka bisa menceritakan kembali siapa Ren.
+
+## Perubahan 2026-12-29 (2): ULTIMATE setelah Level 1
+
+Permintaan j: "Sistem combo sudah ada sejak awal. Ultimate setelah level 1". Simulasi Level 1 (`combo.js`, 300 sampai 400 permainan, katana, siswa kuat / sedang / lemah):
+
+| Aturan | Giliran | Tumbang siswa lemah |
+|---|---|---|
+| Sebelumnya, dengan ULTIMATE | 10,5 / 15,1 / 23,4 | 0,13 |
+| Tanpa ULTIMATE, combo tidak dipakai | 12,0 / 17,0 / 26,5 | 0,28 |
+| Tanpa ULTIMATE, combo dipakai untuk serangan bawah tanah | 10,9 / 14,8 / 22,2 | 0,12 |
+
+Goblin Shaman saja (600 permainan), siswa lemah: 14,2 menjadi 15,8 giliran, tumbang 0,17 menjadi 0,18.
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Siswa lemah lebih lama di Level 1 | 3 giliran lebih lama bila combo tidak dipakai; hilang bila serangan bawah tanah dipakai | sesuai simulasi |
+| Siswa mencoba a positif di Level 1 | Belum terukur | ⏳ siswa |
+| Bingung saat combo penuh tanpa tombol | Pesannya menunjuk serangan bawah tanah | ⏳ siswa |

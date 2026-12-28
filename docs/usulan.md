@@ -92,7 +92,7 @@ Naskah disalin dari game sebelumnya (disetujui j). Pilihan Claude, belum ditangg
 - Akhir Level 2: crossbow dimurnikan lewat dua soal akar, tanpa batas waktu dan tanpa damage.
 - Akhir Level 3: Nenek baru mengaku tongkat itu miliknya setelah wyvern tenang.
 - Busur Parabola terlihat padam selama Level 1 dan memuat satu crystal lagi setelah tiap level.
-- Perbedaan yang dibiarkan: menurut lore, ULTIMATE baru bisa dikendalikan setelah Curve Crystal didapat. Di Lengkara combo dan ULTIMATE sudah ada sejak Level 1.
+- ULTIMATE terbuka setelah Level 1 (aturan j). Pilihan Claude: di Main ulang dan Sulit terbuka sejak awal seperti senjata; di Level 1 tombolnya tidak ditampilkan dan combo yang penuh menunjuk serangan bawah tanah; penjelasannya muncul saat combo pertama kali penuh di Level 2; HP dan damage Level 1 tidak diubah.
 - Belum dipakai: adegan cerita bergambar di balik percakapan (perlu izin khusus j untuk PR).
 
 ## Bagian Level 1 lama yang belum masuk

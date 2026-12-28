@@ -27,7 +27,7 @@ const ATURAN = {
   penutup: { bantu: 2 },   // soal penutup (letaknya di SERANGAN.penutup): setelah `bantu` kali meleset titik puncaknya diisikan dan siswa hanya mencari a
   /* Senjata didapat setelah menyelesaikan level sekian (aturan j); katana selalu ada. Saat main ulang dan di Sulit, senjata yang sudah terbuka bisa dipakai di semua level.
      Kemajuan game belum disimpan karena Level 4 belum ada: "Main ulang" di layar awal dan Sulit dianggap semua senjatanya sudah terbuka. */
-  buka: { crossbow: 2, staff: 3 },
+  buka: { crossbow: 2, staff: 3, ultimate: 1 },   // ultimate: aturan j, combo ada sejak awal, ULTIMATE setelah Level 1 (Curve Crystal)
   /* Nilai yang dibuka di giliran-giliran pertama melawan tiap musuh Level 1; sesudahnya semua nilai bebas */
   panduan: { archer: ['x2', 'a'], petarung: ['a'], shaman: [] },
   tubuhJebakan: 1.25,                    // tinggi pendekar di atas lintasan kakinya: jebakan gantung dipasang setinggi ini di atas batas lintasan
@@ -161,6 +161,7 @@ const URUTAN = { latihan: ['boneka', 'boneka', 'boneka'], archer: ['rain', 'step
 const LEVEL1 = ['latihan', 'archer', 'petarung', 'shaman', 'murka'], LEVEL3 = ['hawk', 'griffin', 'wyvern', 'badai', 'penutup'];
 /* Senjata yang bisa dipakai, menurut ATURAN.buka. ulang = main ulang. Latihan Nenek selalu katana. */
 const levelFase = fase => LEVEL1.includes(fase) ? 1 : LEVEL3.includes(fase) ? 3 : 2, senjataBoleh = (fase, tingkat, ulang = false) => Object.keys(ATURAN.senjata).filter(w => fase === 'penutup' ? w === 'staff' : w === 'katana' || fase !== 'latihan' && (ulang || tingkat === 'sulit' || levelFase(fase) > ATURAN.buka[w]));
+const ultimateBoleh = (fase, tingkat, ulang = false) => ulang || tingkat === 'sulit' || levelFase(fase) > ATURAN.buka.ultimate;
 
 /* Susun satu situasi. h = kaki pendekar, s = sisi raja (1 kanan, -1 kiri), v = varian letak titik lemah. null bila tidak muat di arena. */
 function situasi(id, h, s, v = 0, letak = null, k = 0) {   // letak = pengganti S.inti (dipakai latihan); k = ketinggian pijakan pendekar
@@ -411,4 +412,4 @@ function jadwalLembah(r, w, o) {
     if (kotakRaja(o, z).some(b => dlm([b[0] + 0.15, b[1] + 0.15, b[2] - 0.15, b[3] - 0.15], x, y))) { Object.assign(r, { jenis: 'badan', serempet: true, x, y, sKena: s }); break; } }
   j.kontak = Math.max(j.mulai + (r.jenis === 'lewat' ? r.sAkhir : r.sKena) * c, r.jenis === 'lewat' ? kontak : 0); j.sampai = j.mulai + r.sAkhir * c; return j;
 }
-if (typeof module !== 'undefined') module.exports = { pilihBentuk, jejakBaru, samaBanyak, lintasanInti, pengaliLembah, nilaiLembah, letakLembah, jadwalLembah, kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, LEVEL3, levelFase, kenaBatu, senjataBoleh, kenaJebakan, situasi, asal, nilai, keUmum, nilaiUmum, waktu, jadwal, letakRaja, waktuRaja, lamaGerak, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dorongMarah, jejakAkar, bisaDiulang, pilihKaki, permukaan, pakaiPuncak, tinggiAsal, pilihanYp, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };
+if (typeof module !== 'undefined') module.exports = { pilihBentuk, jejakBaru, samaBanyak, lintasanInti, pengaliLembah, nilaiLembah, letakLembah, jadwalLembah, kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, LEVEL3, levelFase, ultimateBoleh, kenaBatu, senjataBoleh, kenaJebakan, situasi, asal, nilai, keUmum, nilaiUmum, waktu, jadwal, letakRaja, waktuRaja, lamaGerak, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dorongMarah, jejakAkar, bisaDiulang, pilihKaki, permukaan, pakaiPuncak, tinggiAsal, pilihanYp, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };
