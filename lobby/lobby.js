@@ -19,7 +19,7 @@ const berikut = () => LEVEL.find(l => !Kemajuan.tamat(l.n)) || null;
 const status = n => Kemajuan.tamat(n) ? "selesai" : !Kemajuan.terbuka(n) ? "terkunci" : berikut() === LEVEL[n - 1] ? "berikut" : "terbuka";
 const KET = { selesai: "✓ Selesai", berikut: "▶ Mulai di sini", terbuka: "Terbuka", terkunci: "Terkunci" };
 const masuk = n => DAFTAR.alamat({ lawan: Kemajuan.lanjutan(n), tingkat: Setelan.nilai("tingkat"), bentuk: Setelan.nilai("bentuk"), ...(Kemajuan.tamat(n) ? { ulang: "1" } : {}) });
-if (Kemajuan.pratinjau) scene.append(el("p", "pita-pratinjau", "Pratinjau guru: semua level terbuka, jawaban bisa dilihat"));
+if (Kemajuan.pratinjau) scene.append(el("p", "pita-pratinjau", "Pratinjau guru: jawaban terlihat"));
 
 /* ---------- Peta ---------- */
 let terpilih = 0, dekat = 0, kataK = -1;   // terpilih: diketuk · dekat: di bawah kursor
