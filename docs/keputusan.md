@@ -142,6 +142,7 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 |---|---|
 | 29 Des 05.10 | "Coba sesuaikan levelnya dengan Lore." Cakupannya: "Semua level". Dipasang di versi coba pijakan bertingkat. Lore dan naskah percakapan sudah disetujui 25 Des 10.37 di game sebelumnya. |
 | 29 Des 05.38 | "Sistem combo sudah ada sejak awal. Ultimate setelah level 1" (sebelumnya ULTIMATE bisa dipakai sejak Level 1) |
+| 29 Des 15.53 | "Ini yang saya pilih" (nameplate Gear legendaris buatan ChatGPT, dengan anak judul "Duel Parabola" di pitanya) |
 
 ## Aturan dari game sebelumnya yang masih dipakai di purwarupa
 

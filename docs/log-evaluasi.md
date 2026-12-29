@@ -667,3 +667,18 @@ Alat: `skrip/uji-lempar.js`, `skrip/foto-lempar.js`.
 | Muat di ponsel | Perlu dicek | 360×670 dan 1366×700, tidak menutupi combo | ✅ foto |
 | Risiko: tidak ada jawaban yang wajar diketik untuk senjata yang dipegang | Sesekali | Tombol menulis "Tidak ada, ganti senjata"; terjadi 5 kali dari 221 soal | ⚠️ |
 | Risiko: dipakai siswa | Mungkin | Hasil permainan di versi coba tidak bisa dipakai menilai siswa | ⏳ |
+
+## Layar judul dengan nameplate, 2026-12-29
+
+Nameplate pilihan j (ChatGPT, dipotong ke 347×182 piksel asli) di layar judul terpisah dengan satu tombol. Grid mati dan Origin Stone tidur sampai tombolnya ditekan. `?menu` di alamat melewati layar judul.
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Ide kunci: parabola, puncak, akar | Hampir tidak berubah | Belum terukur | ⏳ siswa |
+| Beban kognitif | Sedikit turun: satu tombol dulu | Tombol di layar pertama 1; menu lama tetap penuh di layar kedua. Kesan siswa belum terukur | ⏳ siswa |
+| Motivasi | Sedikit naik | Belum terukur | ⏳ siswa |
+| Terbaca di ponsel dan Smartboard | Ya, anak judul paling berisiko | Anak judul terbaca di foto 360 piksel; skala bulat 1×, 2×, 3× | ✅ foto, perangkat asli belum |
+| Risiko: terpotong di layar kecil | Mungkin | Terjadi di ponsel mendatar (tombol di luar layar), sudah diperbaiki. Lolos di 7 ukuran | ✅ uji |
+| Risiko: satu ketukan tambahan | Ya | Tepat satu; `?menu` melewatinya | ✅ uji |
+
+Alat: `skrip/uji-judul.js`.

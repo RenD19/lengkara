@@ -360,3 +360,6 @@ $('mulai').onclick = () => G.mode === 'tumbang' ? pulih() : (dilihat.clear(), mu
 window.claude?.hot?.snapshot(() => ({ main: !!G.REKAP && G.mode !== 'usai' && G.mode !== 'tumbang', tingkat: G.tingkat, ulang: G.ulang, bentukSoal: G.bentukSoal, x: Math.round(G.hero.x), isi: [...G.isi], g: Object.fromEntries(['nyawa', 'nyawaRaja', 'fase', 'giliran', 'urut', 'sisi', 'kosong', 'simpan', 'senjata', 'REKAP', 'merah', 'cek', 'diperingatkan', 'giliranLawan', 'tempat', 'jejak'].map(k => [k, G[k]])) }));
 const buka = d => siap.then(() => { ukur(); requestAnimationFrame(putaran); if (d?.tingkat) { G.tingkat = d.tingkat; pilihTingkat(); } if (d?.ulang) G.ulang = true; pilihMain(); if (d?.bentukSoal) { G.bentukSoal = d.bentukSoal; pilihBentukSoal(); } if (d?.main) mulai(d.g.fase, d); });
 if (window.claude?.hot?.ready) window.claude.hot.ready(buka); else buka(window.claude?.hot?.data);
+/* Layar judul. ?menu di alamat melewatinya (dipakai skrip uji dan guru yang ingin langsung memilih lawan).
+   Selama tampil, grid mati dan Origin Stone tidur; keduanya bangun saat tombolnya ditekan. mulai() selalu menyalakan grid lagi. */
+const keMenu = () => { $('judul').hidden = true; G.gridA = 1; }; $('keMenu').onclick = () => { keMenu(); $('mulai').focus({ preventScroll: true }); }; G.gridA = 0; if (new URLSearchParams(location.search).has('menu')) keMenu();

@@ -104,7 +104,6 @@ Naskah disalin dari game sebelumnya (disetujui j). Pilihan Claude, belum ditangg
 ## Diusulkan, belum terpasang
 
 - **Variasi bentuk serangan** Level 1 dan 2: 3 atau 4 bentuk tiap serangan, termasuk satu gerak pura-pura raja. Sudah digabung dengan combo dan serangan a > 0 di versi coba gabungan (cabang `claude/project-thread-f0mq2q`, permintaan j "Gabungkan"), belum terbit. Hasil ujinya di [log-evaluasi.md](log-evaluasi.md).
-- Anak judul "Duel Parabola". Lengkara berarti "mustahil" menurut [KBBI](https://kbbi.web.id/lengkara) dan jarang dikenal siswa, jadi anak judul menjelaskan isi gamenya.
 - Mendorong pendekar 2 kotak setelah 2 giliran di tempat yang sama. Diusulkan sebelum j meminta boss selalu mengincar dan membuat terpental, jadi mungkin tidak perlu lagi.
 - Arena Level 1, 3, dan 4 dari versi lama ([gambar](../arsip/arena-lama/)). Serangan musuh di gambar itu masih andaian.
 
