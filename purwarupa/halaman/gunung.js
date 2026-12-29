@@ -23,9 +23,9 @@ function pasangBatu(B) {
   runtuhkan(b); G.batu = B ? { ...B, dari: B.bawah === 0 ? 0 : B.atas + 1, t0: G.t } : null; if (B && B.bawah === 0) G.goyang = G.t + 500; return !!B;
 }
 /* ---------- Tebing dan jurang (aturan j: Level 3 dan Gema Wyvern, tata letaknya berubah tiap 2 giliran) ----------
-   G.tebing = tebing yang berdiri [{ kiri, kanan, atas, a, b, dari (tepi dan tinggi sebelum bergerak), t0 }]; kosong = lantai utuh. G.umurTebing = sudah berapa giliran tata letak itu dipakai.
+   G.tebing = tebing yang berdiri [{ kiri, kanan, atas, a, b, dari (tepi dan tinggi sebelum bergerak), t0 }]; kosong = lantai utuh. G.umurTebing = sudah berapa giliran tata letak itu dipakai, G.xTebing = tempat pendekar saat tata letak itu dipasang.
    G.pijak = batu penghalang yang didarati pendekar { kiri, kanan, bawah, atas }; hero.dasar = tinggi tempat ia berdiri. Cara memilih tata letak ada di aturan.js (pilihTebing). */
-Object.assign(G, { pijak: null, batu: null, runtuhan: [], tebing: [], umurTebing: 0 });
+Object.assign(G, { pijak: null, batu: null, runtuhan: [], tebing: [], umurTebing: 0, xTebing: null });
 const medanG = () => [...G.tebing, G.pijak, G.batu].filter(Boolean), permukaanG = (x, maks) => permukaan(medanG(), x, maks), LAMA_TEBING = 800;
 /* Tempat berdiri terdekat dari x di puncak tebing; bulat = hanya angka bulat (untuk pendekar) */
 function dekatTebing(x, m = 0.7, bulat = false) {
@@ -33,21 +33,21 @@ function dekatTebing(x, m = 0.7, bulat = false) {
   return L.reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a, L[0] ?? x);
 }
 /* Tata letak saat lawan baru datang, sebelum giliran pertama: pendekar dan lawan di tebing setinggi lantai */
-function siapkanTebing(x, xr) { let T = null; for (let i = 0; i < 40 && !T; i++) T = buatTebing(x, 0, [[xr, 0]]); G.tebing = (T || [{ kiri: -13, kanan: 13, atas: 0 }]).map(t => ({ ...t, a: t.kiri, b: t.kanan, dari: t.atas, t0: G.t })); G.umurTebing = A.tebing.tiap; }
+function siapkanTebing(x, xr) { let T = null; for (let i = 0; i < 40 && !T; i++) T = buatTebing(x, 0, [[xr, 0]]); G.tebing = (T || [{ kiri: -13, kanan: 13, atas: 0 }]).map(t => ({ ...t, a: t.kiri, b: t.kanan, dari: t.atas, t0: G.t })); G.umurTebing = A.tebing.tiap; G.xTebing = x; }
 /* Memilih serangan beserta tata letaknya: { o, sk (skala, hanya Level 4), T, baru } */
 function pilihGunung(blh) {
   const h = G.hero, U = URUTAN[G.fase], ids = [0, 1, 2].map(i => U[(G.urut + i) % 3]), lama = G.akarLama?.fase === G.fase ? G.akarLama.L : [];
-  const uji = L4() ? L => { if (G.sisaSkala > 0) { const muat = L.filter(o => muatSkala(o, blh, G.skala, G.senjata)); if (muat.length) return { K: G.skala, naik: 0, muat, tetap: true }; } return pilihSkala(L, blh, G.skala, G.senjata); } : L => { const muat = L.filter(o => amanTebing(o, blh, G.senjata)); return muat.length ? { muat } : null; };
-  let P = pilihTebing(ids, h.x, h.dasar, G.sisi, G.tebing.length ? { T: G.tebing, umur: G.umurTebing } : null, uji, t => (G.giliran === 0 && t === A.pijakan.awal ? -6 : 0) + lama.reduce((v, e, i) => v + (bisaDiulang(e, h.x, blh, t) ? 10 - i : 0), 0));
+  const cek = L4() ? L => { if (G.sisaSkala > 0) { const muat = L.filter(o => muatSkala(o, blh, G.skala, G.senjata)); if (muat.length) return { K: G.skala, naik: 0, muat, tetap: true }; } return pilihSkala(L, blh, G.skala, G.senjata); } : L => { const muat = L.filter(o => amanTebing(o, blh, G.senjata)); return muat.length ? { muat } : null; }, uji = L => { const B = lama.length ? L.filter(o => !masihKena(lama[0], o, blh)) : L; return B.length ? cek(B) : null; };   // serangan yang masih bisa dikenai persamaan terakhir tidak dipilih
+  let P = pilihTebing(ids, h.x, h.dasar, G.sisi, G.tebing.length ? { T: G.tebing, umur: G.umurTebing, pindah: h.x !== G.xTebing } : null, uji, t => (G.giliran === 0 && t === A.pijakan.awal ? -6 : 0) + lama.reduce((v, e, i) => v + (bisaDiulang(e, h.x, blh, t) ? 10 - i : 0), 0));
   if (!P) { const T = [{ kiri: -13, kanan: 13, atas: 0 }]; for (const id of ids) for (const s of [G.sisi, -G.sisi]) for (let v = 0; v < SERANGAN[id].inti.length && !P; v++) { const o = situasi(id, h.x, s, v, null, 0, T); if (o) P = { id, T, baru: true, hasil: { muat: [o], K: L4() && { sx: 1, sy: 1 }, naik: 0 } }; } }   // cadangan: satu puncak yang lebar
   G.urut = U.indexOf(P.id) + 1; const { muat, K, naik, tetap } = P.hasil, v = pilihBentuk(P.id, muat.map(o => o.v), blh, G.jejak), o = muat.find(z => z.v === v); return { o, sk: K ? { o, K: { sx: K.sx, sy: K.sy, ...titikAsal4(o, naik) }, baru: !tetap } : null, T: P.T, baru: P.baru };
 }
 /* Tebing naik, turun, dan bergeser ke tata letak baru; pendekar terbawa oleh tebing di bawahnya */
 async function pasangTebing(T, baru) {
-  if (!baru) { G.umurTebing++; return; } const h = G.hero, r = G.raja, y0 = h.y, r0 = r.y, lama = G.tebing, pakai = new Set(); G.umurTebing = 1; runtuhkan(G.pijak); G.pijak = null;
+  if (!baru) { G.umurTebing++; return; } const h = G.hero, r = G.raja, y0 = h.y, r0 = r.y, lama = G.tebing, pakai = new Set(); G.umurTebing = 1; G.xTebing = h.x; runtuhkan(G.pijak); G.pijak = null;
   G.tebing = T.map(t => { const m = (t.kiri + t.kanan) / 2, l = lama.filter(o => !pakai.has(o) && o.kanan > t.kiri && o.kiri < t.kanan).sort((p, q) => Math.abs((p.kiri + p.kanan) / 2 - m) - Math.abs((q.kiri + q.kanan) / 2 - m))[0]; if (l) pakai.add(l); return { kiri: t.kiri, kanan: t.kanan, atas: t.atas, a: l ? l.kiri : t.kiri, b: l ? l.kanan : t.kanan, dari: l ? l.atas : -4, t0: G.t }; });
   for (const l of lama) if (!pakai.has(l)) G.runtuhan.push({ ...l, tebing: true, runtuh: G.t }); const k = permukaanG(h.x), kr = Math.max(permukaanG(r.x), r0 > 1 ? r0 : 0); h.s = 'diam'; G.goyang = G.t + LAMA_TEBING * 0.7;
-  if (!G.kenal.has('naik')) { G.kenal.add('naik'); kata('<b class="kuning">Tebingnya bergerak!</b> Tempatmu berdiri ikut berubah.'); }
+  if (!G.kenal.has('naik')) { G.kenal.add('naik'); kata('<b class="kuning">Tebingnya bergerak!</b> Tebing pijakanmu tidak bergeser, tetapi yang lain berubah.'); }
   await gerak(LAMA_TEBING, u => { const n = u * u * (3 - 2 * u); h.y = y0 + (k - y0) * n; if (!r.hilang) r.y = r0 + (kr - r0) * n; }); h.y = h.dasar = k; r.y = kr;
 }
 /* Tebing merapat menjadi lantai utuh: soal penutup, dan lawan yang tidak memakai tebing */
