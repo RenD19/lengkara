@@ -1,5 +1,62 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><title>Lengkara: pratinjau guru</title>
-<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=../index.html?pratinjau=1"></head>
-<body><p><a href="../index.html?pratinjau=1">Buka pratinjau Lengkara: semua level terbuka dan jawaban bisa dilihat</a></p></body></html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Lengkara: pratinjau guru</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="../lobby/lobby.css">
+<style>
+html, body { overflow: auto; }
+body { min-height: 100dvh; display: grid; place-items: center; padding: 16px; }
+form { width: min(400px, 100%); background: var(--panel); border: 3px solid #000; box-shadow: 0 0 0 3px var(--line); padding: 20px; display: grid; gap: 12px; }
+img { display: block; width: min(260px, 100%); height: auto; margin: 0 auto; image-rendering: pixelated; }
+h1 { margin: 0; font: 700 24px/1.1 var(--f-display); } p { margin: 0; } label { font-weight: 700; }
+input { width: 100%; min-height: 48px; padding: 6px 12px; font: 18px var(--f-body); color: #fff; background: var(--ink); border: 2px solid var(--muted); border-radius: 0; }
+input:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.play { min-height: 48px; } .play:disabled { opacity: .6; cursor: default; }
+#pesan { min-height: 2.8em; color: #ffb09f; } a { color: var(--sand); padding: 8px 0; }
+</style>
+</head>
+<body>
+<form id="masuk">
+  <img src="../purwarupa/halaman/sprite/nameplate.png" alt="Lengkara: Duel Parabola" width="347" height="182">
+  <h1>Pratinjau guru</h1>
+  <p>Semua level terbuka dan jawabannya bisa dilihat.</p>
+  <label for="sandi">Kata sandi</label>
+  <input id="sandi" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" maxlength="200" aria-describedby="pesan">
+  <button class="play" id="buka" type="submit">Buka pratinjau</button>
+  <p id="pesan" role="alert"></p>
+  <a href="../index.html">Ke versi siswa</a>
+</form>
+<script src="server.js"></script>
+<script src="../purwarupa/coba/buka-jawaban.js"></script>
+<script>
+'use strict';
+/* Kata sandi dikirim lewat isi permintaan (bukan alamat) ke server; yang disimpan hanya kunci jawaban, di tab ini saja, dan hilang saat tab ditutup. */
+{
+  const $ = id => document.getElementById(id), PESAN = {
+    kosong: 'Tulis kata sandinya dulu.', salah: 'Kata sandi salah. Coba lagi.',
+    belum: 'Kata sandi di Google Sheet belum diisi, atau kurang dari 8 huruf.', pasang: 'Server kata sandi belum dipasang, jadi pratinjau belum bisa dibuka.',
+    mati: 'Server tidak menjawab. Periksa internet, lalu coba lagi.', kunci: 'Kunci dari server tidak cocok dengan game. Perbarui kode di Google Apps Script.'
+  };
+  const kata = s => { $('pesan').textContent = PESAN[s] || PESAN.mati; };
+  const tanya = async sandi => {
+    const henti = new AbortController(), t = setTimeout(() => henti.abort(), 30000);
+    /* text/plain: tanpa permintaan pendahuluan (CORS preflight), yang tidak dilayani Apps Script */
+    try { const r = await fetch(SERVER_PRATINJAU, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ sandi }), credentials: 'omit', signal: henti.signal }); return await r.json(); }
+    catch (e) { return { ok: false, sebab: 'mati' }; } finally { clearTimeout(t); }
+  };
+  if (!SERVER_PRATINJAU) kata('pasang'); else if (new URLSearchParams(location.search).get('galat') === 'kunci') kata('kunci');
+  $('masuk').onsubmit = async e => {
+    e.preventDefault(); const sandi = $('sandi').value.trim(); if (!SERVER_PRATINJAU) return kata('pasang'); if (!sandi) { kata('kosong'); return $('sandi').focus(); }
+    $('buka').disabled = true; $('buka').textContent = 'Memeriksa'; $('pesan').textContent = ''; const j = await tanya(sandi); let sebab = j.ok ? '' : j.sebab;
+    if (j.ok) try { await bukaJawaban(j.kunci); sessionStorage.setItem('lengkara.kunci', j.kunci); location.replace('../index.html?pratinjau=1'); return; } catch (e) { sebab = e instanceof TypeError ? 'mati' : 'kunci'; }
+    $('buka').disabled = false; $('buka').textContent = 'Buka pratinjau'; kata(sebab); $('sandi').select();
+  };
+}
+</script>
+</body>
+</html>

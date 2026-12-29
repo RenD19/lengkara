@@ -19,7 +19,7 @@ Pintu masuknya lobby (`../index.html`). `halaman/index.html` yang dibuka langsun
 | `lembah.js` | Serangan lewat bawah tanah (a > 0): tampilan dan jalannya |
 | `tempo.js` | Simbol dan efek bayangan serangan tertunda (jam pasir) dan cepat (dua panah) |
 | `gambar.js`, `proyektil-vertex.js` | Gambar arena, tokoh, dan efek staff |
-| `sambung.js` | Penghubung lobby: membaca `?lawan=`, mencatat kemajuan, tombol kembali, dan memuat `coba/isi-jawaban.js` di pratinjau |
+| `sambung.js` | Penghubung lobby: membaca `?lawan=`, mencatat kemajuan, tombol kembali, dan membuka `coba/isi-jawaban.terkunci` di pratinjau |
 | `kemajuan.js`, `layar-penuh.js` | Kemajuan siswa dan layar penuh, dipakai juga oleh lobby |
 | `penjelasan.js` | Tabel di bawah permainan, dibaca dari `aturan.js` |
 
@@ -45,7 +45,8 @@ node skrip/uji-tempo.js                  # serangan tertunda dan cepat: letak ba
 node skrip/uji-marah.js /tmp/w/         # boss marah di halaman, 3 ukuran layar
 node skrip/uji-grafik.js /tmp/w/        # grafik langsung dan tombol Lihat lintasan di Mudah
 node skrip/uji-umum.js /tmp/w/          # mode bentuk umum, ketiga senjata dan tingkat
-node skrip/gabung.js /tmp/coba.html     # satu berkas untuk versi coba terpisah, dengan tombol "Isi jawaban" dari coba/isi-jawaban.js
+node skrip/gabung.js /tmp/coba.html     # satu berkas untuk versi coba terpisah, dengan tombol "Isi jawaban" dari coba/isi-jawaban.js (tidak ikut repo, disimpan di luar)
+node skrip/kunci-jawaban.js <berkas kunci>   # wajib setelah coba/isi-jawaban.js berubah
 node skrip/uji-isi-jawaban.js /tmp/coba.html hawk ponsel mudah   # memainkan versi coba hanya dengan tombol itu
 node skrip/uji-latihan.js 360 670 salah B   # memainkan latihan Nenek; foto ke /tmp/w/
 ```

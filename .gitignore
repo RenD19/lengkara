@@ -1,3 +1,5 @@
 __pycache__/
 node_modules/
 .DS_Store
+# Alat jawaban tanpa kunci: hanya isi-jawaban.terkunci yang ikut repo
+purwarupa/coba/isi-jawaban.js

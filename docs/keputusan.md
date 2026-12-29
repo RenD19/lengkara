@@ -129,7 +129,7 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 - Tanpa pilihan ganda: siswa menulis a, b, c sendiri; di Mudah bentuk akar atau puncak dulu. **[usulan]**, mengikuti keputusan bentuk soal.
 - HP dan balasan: Gema Shaman 120/15, Gema Werewolf 150/25, Gema Wyvern 140/20, Ren 270/25 (naga mulai 190, berserk mulai 80). Mendarat di lava 10 damage lalu kembali ke pulau. **[usulan]**
 - Level 3 dan Gema Wyvern bermedan tebing tinggi dan penuh jurang, tata letaknya berubah tiap 2 giliran. **[j]** 29 Des 07.18: "Pada level 3 dan gema wyvern sebaiknya dibuat sebagai level dengan tebing tinggi dan penuh dengan jurang. Layout level bisa berubah tiap 2 putaran." Menggantikan pijakan bertingkat dan lantai padat.
-- Versi coba punya tombol "Isi jawaban" yang mengetikkan jawaban benar. **[j]** 29 Des 12.59: "Untuk versi trial, buat fitur untuk menulis jawaban benar agar mempermudah proses review". Kodenya di `purwarupa/coba/`. Sejak 29 Des 16.09 juga ada di versi pratinjau (lihat Lobby); versi siswa tidak memuatnya.
+- Versi coba punya tombol "Isi jawaban" yang mengetikkan jawaban benar. **[j]** 29 Des 12.59: "Untuk versi trial, buat fitur untuk menulis jawaban benar agar mempermudah proses review". Kodenya di `purwarupa/coba/` (sejak kata sandi dipasang, hanya versi terkuncinya yang ikut repo). Sejak 29 Des 16.09 juga ada di versi pratinjau (lihat Lobby); versi siswa tidak memuatnya.
 - Rincian tombol: ketukan berikutnya menampilkan jawaban lain, termasuk a > 0 bila combo cukup; di hitung cepat ia memilih jawaban benar; pintasan J. **[usulan]**
 - Dorongan Wyvern dan Gema Wyvern melempar pendekar ke tebing lain, dan tebing pijakannya tetap saat medan berubah. **[j]** 29 Des 12.26 (kartu): "Gabungan 1 dan 2", setelah pesan 12.22: "Saat melawan boss wyvern, boss menggeser pemain, namun setelah terrain berubah, pemain kembali ke tengah platform."
 - Rincian lemparan: paling jauh 5 kotak, sebisanya tidak jatuh kurang dari 2 kotak dari boss; tepi tebing pijakan tetap di semua medan tebing, tingginya juga tetap bila pendekar berpindah sejak tata letak itu dipasang; serangan yang masih bisa dikenai persamaan terakhir tidak dipilih. **[usulan]**
@@ -151,7 +151,8 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 - Level terbuka berurutan. Siswa melanjutkan dari lawan pertama yang belum dikalahkan. Main ulang satu lawan tidak memutar cerita dan tidak mengubah kemajuan. **[usulan]**
 - Main ulang dan Sulit memakai senjata yang sudah didapat, dibaca dari kemajuan yang tersimpan. Sulit di permainan pertama tidak lagi langsung membuka ketiga senjata. **[usulan]**, menafsirkan aturan j 28 Des 19.45 ("senjata yang telah di unlock").
 - Versi siswa tidak menampilkan kotak hitbox tubuh dan perisai; bayangan dan titik lemah tetap tampil. **[j]** aturan 28 Des 02.05 dan 02.06.
-- Versi pratinjau ada di `pratinjau/`, tanpa kata sandi. **[usulan]**
+- "Siapkan kata sandi yang terhubung dengan server untuk pratinjau." **[j]** 29 Des 16.37, lalu "Hubungkan saja ke google sheet". **[j]** 29 Des 16.37.
+- Tafsiran: kata sandi ditulis di Google Sheet milik j dan diperiksa Google Apps Script yang menempel di Sheet itu; Sheet tidak dibagikan. Alat jawaban di repo dikunci (AES-GCM) dan kuncinya hanya dikirim server. Minimal 8 huruf, tebakan salah ditahan 1 detik, dan pratinjau tertutup lagi saat tab ditutup. **[usulan]**
 
 ## Aturan dari game sebelumnya yang masih dipakai di purwarupa
 

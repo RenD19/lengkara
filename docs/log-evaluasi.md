@@ -701,3 +701,19 @@ Lobby peta dari game sebelumnya menjadi halaman pertama. Pertarungan dibuka lewa
 | Risiko: kemajuan hilang bila berganti perangkat | Ya | Kemajuan hanya di browser itu; ditulis di menu Pengaturan | ⚠️ |
 
 Alat: `skrip/uji-lobby.js`.
+
+## Kata sandi pratinjau lewat Google Sheet, 2026-12-29 (permintaan j)
+
+Pratinjau meminta kata sandi. Google Apps Script membandingkannya dengan isi Google Sheet milik j, lalu mengirim kunci pembuka alat jawaban.
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Konsep, beban kognitif, hitung cepat | Tidak berubah | Versi siswa lolos semua uji yang sama | ✅ uji |
+| Motivasi | Usaha siswa lebih terjaga | Belum terukur | ⏳ siswa |
+| Alamat pratinjau langsung | Ditolak | Lobby dan pertarungan sama-sama dialihkan ke halaman kata sandi; berkas jawaban tidak diminta | ✅ uji |
+| Kata sandi benar, salah, kosong, server mati | Masing-masing punya pesan | Sesuai, dan sesudah server hidup kembali bisa masuk | ✅ uji, server tiruan |
+| Ponsel dan Smartboard | Satu layar tambahan | Muat di 360×670 dan 1366×768; isian disamarkan | ✅ foto, perangkat asli belum |
+| Risiko: internet atau server bermasalah | Pratinjau tidak bisa dibuka | Benar; versi siswa tidak terpengaruh | ⚠️ |
+| Risiko: siswa yang paham kode | Masih bisa menghitung jawaban | Benar; alat jawaban lama juga masih ada di riwayat cabang publik | ⚠️ |
+
+Server Google yang asli belum diuji: `Kode.gs` dijalankan di Node dengan layanan Google tiruan. Alat: `skrip/uji-lobby.js` (kasus "kata sandi" dan "server belum dipasang").

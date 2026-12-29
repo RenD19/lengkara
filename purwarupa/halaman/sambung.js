@@ -1,6 +1,6 @@
 /* Penghubung lobby dan pertarungan. Tidak melakukan apa pun bila alamatnya tanpa ?lawan=.
    lawan = lawan pertama · tingkat = mudah|normal|sulit · bentuk = rumus|umum · ulang=1 = tanpa cerita, senjata yang sudah terbuka boleh dipakai
-   satu=1 = berhenti setelah lawan itu (Main ulang di lobby) · pratinjau=1 = memuat tombol "Isi jawaban", penjelasan, dan kotak hitbox */
+   satu=1 = berhenti setelah lawan itu (Main ulang di lobby) · pratinjau=1 = memuat tombol "Isi jawaban" (perlu kata sandi, lihat pratinjau/), penjelasan, dan kotak hitbox */
 'use strict';
 {
   const Q = new URLSearchParams(location.search), sah = (v, L, awal) => L.includes(v) ? v : awal, L0 = sah(Q.get('lawan'), Object.keys(LAWAN).filter(f => f !== 'penutup' && f !== 'skyfall'), null);
@@ -29,7 +29,8 @@
 
     siap.then(() => {
       G.tingkat = sah(Q.get('tingkat'), Object.keys(A.tingkat), 'normal'); G.bentukSoal = sah(Q.get('bentuk'), Object.keys(BENTUK_SOAL), 'rumus'); G.ulang = Q.get('ulang') === '1'; G.awal = kunci_(L0); mulai();
-      if (PV && !$('isiJawaban')) { const s = document.createElement('script'); s.src = '../coba/isi-jawaban.js'; document.body.append(s); }
+      if (PV && !$('isiJawaban')) { const s = document.createElement('script'); s.src = '../coba/buka-jawaban.js'; document.body.append(s);
+        s.onload = () => bukaJawaban(Kemajuan.kunci).then(isi => { const j = document.createElement('script'); j.textContent = isi; document.body.append(j); }, e => { if (!(e instanceof TypeError)) Kemajuan.tolak('kunci'); else console.warn('jawaban tidak termuat', e); }); }
     });
   }
 }
