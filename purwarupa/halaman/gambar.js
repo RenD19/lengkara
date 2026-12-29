@@ -96,8 +96,8 @@ function rencana(o) {   // bayangan di titik kontak + jalur raja
     const d = Math.sign(L), X = SX(o.ke), Y = SY(o.tinggi(1)) - px(3); g.fillStyle = '#8fdcff'; g.beginPath(); g.moveTo(X, Y); g.lineTo(X - d * px(4) - px(7), Y - px(12)); g.lineTo(X - d * px(4) + px(7), Y - px(12)); g.fill();
     const a = 0.6 + 0.14 * Math.sin(G.t / 300), d1 = px(2) / S; for (const [i, j] of [[d1, 0], [-d1, 0], [0, d1], [0, -d1]]) tempel(P.s, P.f, o.bayangan.x + i, o.bayangan.y + j, { arah: -o.s, warna: '#d6f3ff' }); tempel(P.s, P.f, o.bayangan.x, o.bayangan.y, { arah: -o.s, warna: '#2f6fae' }); tempel(P.s, P.f, o.bayangan.x, o.bayangan.y, { arah: -o.s, warna: '#57b8f0', alpha: a }); tempel(P.s, P.f, o.bayangan.x, o.bayangan.y, { arah: -o.s, alpha: 0.3 });
   }
-  batasJebakan(o); batasBatu(o); if (tk.kotak) for (const k of o.badan) kotak(k, '#62f08c', 1.5);
-  for (const k of o.kebal) kotak(k, '#8fdcff', 2, '#8fdcff30');   // perisai
+  batasJebakan(o); batasBatu(o); if (tk.kotak && !G.tanpaKotak) for (const k of o.badan) kotak(k, '#62f08c', 1.5);
+  if (!G.tanpaKotak) for (const k of o.kebal) kotak(k, '#8fdcff', 2, '#8fdcff30');   // perisai
   kotak(o.kotakInti, '#ffd23c', 2.5, '#ffd23c40');
   const [x, y] = o.inti; g.fillStyle = '#ffd23c'; g.beginPath(); g.arc(SX(x), SY(y), px(3.5), 0, 7); g.fill(); teks(`(${bilangan(dX(x))}, ${bilangan(dY(y))})`, SX(x), SY(y + ATURAN.inti) - px(12), '#ffd23c', 15);
 }
@@ -106,7 +106,7 @@ function tanda(x, t, w, y = 0, polos) {   // polos = hanya tulisannya (kristal s
   if (y) { g.fillStyle = '#150b1b'; g.beginPath(); g.arc(SX(x), SY(y), px(8), 0, 7); g.fill(); g.strokeStyle = w; g.lineWidth = px(2.5); g.beginPath(); g.arc(SX(x), SY(y), px(5.5), 0, 7); g.stroke(); if (t) teks(t, SX(x), SY(y) + (G.pijak?.bawah > 0 && y > 1.5 ? Math.max(px(19), S * 1.02) : px(19)), w, 13); return; }
   g.fillStyle = '#150b1b'; g.beginPath(); g.arc(SX(x), OY, px(7), 0, 7); g.fill(); g.fillStyle = w; g.beginPath(); g.arc(SX(x), OY, px(4.5), 0, 7); g.fill(); if (t) teks(t, SX(x), OY + px(28), w, 14); }
 /* Crystal di Busur Parabola: satu setelah tiap level. Di Level 1 busurnya masih padam (lore). */
-const punyaCrystal = () => senjataBoleh(G.fase, G.tingkat, G.ulang).length === 3 ? 3 : levelFase(G.fase) - 1 + (G.hadiah || 0);
+const punyaCrystal = () => senjataBoleh(G.fase, G.tingkat, G.ulang, G.tamat).length === 3 ? 3 : levelFase(G.fase) - 1 + (G.hadiah || 0);
 function gear() {   // Busur Parabola melayang di belakang pendekar
   if (G.fase === 'latihan' && !G.hadiahBusur || G.mode === 'buka') return; const n = punyaCrystal(), padam = n ? 48 : 0;
   const h = G.hero, z = S / U, X = SX(h.x) - h.arah * 50 * z, Y = SY(h.y) - (80 + Math.sin(G.t / 420) * 1.5) * z, i = IMG.gear, c = IMG.crystal; g.save(); g.imageSmoothingEnabled = z < 1; g.translate(X - 24 * z, Y); g.scale(z, z); g.drawImage(i, padam, 0, 48, 48, 0, 0, 48, 48);

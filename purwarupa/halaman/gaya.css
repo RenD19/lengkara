@@ -76,3 +76,8 @@ table,tbody,tr,td{display:block}thead{display:none}tr{padding:10px 0;border-bott
 #judul img{flex:none;width:347px;max-width:100%;height:auto;image-rendering:pixelated}#judul button{min-width:148px;min-height:52px;font-size:20px}
 @media(min-width:760px) and (min-height:620px){#judul img{width:694px}}@media(min-width:1700px) and (min-height:1000px){#judul{padding-bottom:12vh}#judul img{width:1041px}}
 @media(max-height:480px){#judul{justify-content:flex-start;gap:16px;padding:20px 0 0}}
+/* dibuka dari lobby (sambung.js): pilihan lawan ada di lobby, jadi layar ini hanya untuk tumbang dan selesai */
+#duel:not([data-lobby]) #keLobby{display:none}#duel[data-lobby] :is(#awal,#permainan,#tingkat,#bentukSoal,#ketMain,#ketTingkat,#ketBentuk){display:none!important}#duel[data-lobby][data-mode=buka] #layar>*{visibility:hidden}
+.tombol{display:inline-flex;align-items:center;color:var(--ink);background:var(--papan);border:2px solid var(--garis);min-height:44px;padding:4px 12px;text-decoration:none}
+#keluar{position:absolute;z-index:2;left:0;top:0;width:44px;height:42px;min-height:0;padding:0;font-size:28px;line-height:1;background:#170d1dcc;border-width:0 2px 2px 0}#keluar.yakin{width:auto;padding:0 12px;font-size:16px;background:#a63420}#duel:is([data-mode=buka],[data-mode=usai],[data-mode=tumbang]) #keluar{display:none}
+.siswa main{display:none}

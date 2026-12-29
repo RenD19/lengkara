@@ -1,6 +1,6 @@
-# Purwarupa Lengkara: Level 1 sampai 3
+# Purwarupa Lengkara: Level 1 sampai 4
 
-Buka `halaman/index.html` di peramban. Di bawah permainannya ada penjelasan aturan dan hitbox tiap pose.
+Pintu masuknya lobby (`../index.html`). `halaman/index.html` yang dibuka langsung menampilkan daftar semua lawan untuk uji coba. Di bawah permainannya ada penjelasan aturan dan hitbox tiap pose.
 
 | Berkas di `halaman/` | Isinya |
 |---|---|
@@ -19,6 +19,8 @@ Buka `halaman/index.html` di peramban. Di bawah permainannya ada penjelasan atur
 | `lembah.js` | Serangan lewat bawah tanah (a > 0): tampilan dan jalannya |
 | `tempo.js` | Simbol dan efek bayangan serangan tertunda (jam pasir) dan cepat (dua panah) |
 | `gambar.js`, `proyektil-vertex.js` | Gambar arena, tokoh, dan efek staff |
+| `sambung.js` | Penghubung lobby: membaca `?lawan=`, mencatat kemajuan, tombol kembali, dan memuat `coba/isi-jawaban.js` di pratinjau |
+| `kemajuan.js`, `layar-penuh.js` | Kemajuan siswa dan layar penuh, dipakai juga oleh lobby |
 | `penjelasan.js` | Tabel di bawah permainan, dibaca dari `aturan.js` |
 
 ## Uji
@@ -31,6 +33,7 @@ node skrip/uji-orb.js                   # staff yang tidak melewati kristal
 node skrip/seimbang.js '{}' 1500 raja   # simulasi siswa di permainan pertama (katana saja); ULANG=1 = main ulang dengan ketiga senjata; juga archer, petarung, shaman, serigala, penjaga, hawk, griffin, wyvern
 node skrip/ulang-bentuk.js penjaga katana 200   # siswa yang mengulang satu lintasan terus
 node skrip/bot.js /tmp/hasil/ archer    # memainkan halaman di 3 ukuran layar, mulai dari lawan ini
+node skrip/uji-lobby.js /tmp/w          # lobby sampai kembali ke lobby, versi siswa dan pratinjau; tambahkan nama kasus untuk menjalankan satu saja
 node skrip/uji-judul.js /tmp/w/         # layar judul di 7 ukuran layar; tambahkan berkas versi coba untuk mengujinya
 node skrip/uji-combo.js /tmp/w/         # aturan combo di halaman, 3 ukuran layar
 ATURAN=3 node skrip/combo.js $PWD/.. 1 400   # simulasi combo Level 1 (2 = Level 2); SLOT, ULT, SISWA=1

@@ -682,3 +682,22 @@ Nameplate pilihan j (ChatGPT, dipotong ke 347×182 piksel asli) di layar judul t
 | Risiko: satu ketukan tambahan | Ya | Tepat satu; `?menu` melewatinya | ✅ uji |
 
 Alat: `skrip/uji-judul.js`.
+
+## Lobby peta dan versi pratinjau, 2026-12-29 (permintaan j)
+
+Lobby peta dari game sebelumnya menjadi halaman pertama. Pertarungan dibuka lewat `?lawan=`, kemajuan disimpan per lawan, dan versi pratinjau memuat tombol "Isi jawaban".
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Ide kunci | Hampir netral; kartu level menyebut satu ide | Belum terukur | ⏳ siswa |
+| Beban kognitif | Turun: pilihan awal lebih sedikit | Layar awal dari 18 tombol lawan menjadi 4 level, satu terbuka. Kesan siswa belum terukur | ⏳ siswa |
+| Hitung cepat | Tidak berubah | Kodenya tidak disentuh | ✅ |
+| Motivasi | Naik | Belum terukur | ⏳ siswa |
+| Siswa lemah melanjutkan dari lawan terakhir | Ya | Kemajuan tercatat per lawan; kartu menulis "Lanjutkan" | ✅ uji |
+| Versi siswa tidak memuat jawaban | Ya | Berkasnya tidak diminta browser, tombolnya tidak ada | ✅ uji |
+| Pratinjau tidak mengubah kemajuan | Ya | Tidak menulis apa pun dan tidak tertinggal setelah alamat biasa dibuka | ✅ uji |
+| Muat di semua layar | Ya | Peta tanpa gulir di 6 ukuran, 320×568 sampai 1920×1080. Jendela Main ulang bisa digulir di ponsel mendatar | ✅ foto, perangkat asli belum |
+| Risiko: siswa menemukan alamat pratinjau | Mungkin | Alamatnya terbuka, tanpa kata sandi | ⚠️ |
+| Risiko: kemajuan hilang bila berganti perangkat | Ya | Kemajuan hanya di browser itu; ditulis di menu Pengaturan | ⚠️ |
+
+Alat: `skrip/uji-lobby.js`.

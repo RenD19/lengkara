@@ -129,7 +129,7 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 - Tanpa pilihan ganda: siswa menulis a, b, c sendiri; di Mudah bentuk akar atau puncak dulu. **[usulan]**, mengikuti keputusan bentuk soal.
 - HP dan balasan: Gema Shaman 120/15, Gema Werewolf 150/25, Gema Wyvern 140/20, Ren 270/25 (naga mulai 190, berserk mulai 80). Mendarat di lava 10 damage lalu kembali ke pulau. **[usulan]**
 - Level 3 dan Gema Wyvern bermedan tebing tinggi dan penuh jurang, tata letaknya berubah tiap 2 giliran. **[j]** 29 Des 07.18: "Pada level 3 dan gema wyvern sebaiknya dibuat sebagai level dengan tebing tinggi dan penuh dengan jurang. Layout level bisa berubah tiap 2 putaran." Menggantikan pijakan bertingkat dan lantai padat.
-- Versi coba punya tombol "Isi jawaban" yang mengetikkan jawaban benar. **[j]** 29 Des 12.59: "Untuk versi trial, buat fitur untuk menulis jawaban benar agar mempermudah proses review". Hanya di versi coba: kodenya di `purwarupa/coba/`, dipasang `skrip/gabung.js`, dan tidak dimuat `index.html`.
+- Versi coba punya tombol "Isi jawaban" yang mengetikkan jawaban benar. **[j]** 29 Des 12.59: "Untuk versi trial, buat fitur untuk menulis jawaban benar agar mempermudah proses review". Kodenya di `purwarupa/coba/`. Sejak 29 Des 16.09 juga ada di versi pratinjau (lihat Lobby); versi siswa tidak memuatnya.
 - Rincian tombol: ketukan berikutnya menampilkan jawaban lain, termasuk a > 0 bila combo cukup; di hitung cepat ia memilih jawaban benar; pintasan J. **[usulan]**
 - Dorongan Wyvern dan Gema Wyvern melempar pendekar ke tebing lain, dan tebing pijakannya tetap saat medan berubah. **[j]** 29 Des 12.26 (kartu): "Gabungan 1 dan 2", setelah pesan 12.22: "Saat melawan boss wyvern, boss menggeser pemain, namun setelah terrain berubah, pemain kembali ke tengah platform."
 - Rincian lemparan: paling jauh 5 kotak, sebisanya tidak jatuh kurang dari 2 kotak dari boss; tepi tebing pijakan tetap di semua medan tebing, tingginya juga tetap bila pendekar berpindah sejak tata letak itu dipasang; serangan yang masih bisa dikenai persamaan terakhir tidak dipilih. **[usulan]**
@@ -143,6 +143,15 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | 29 Des 05.10 | "Coba sesuaikan levelnya dengan Lore." Cakupannya: "Semua level". Dipasang di versi coba pijakan bertingkat. Lore dan naskah percakapan sudah disetujui 25 Des 10.37 di game sebelumnya. |
 | 29 Des 05.38 | "Sistem combo sudah ada sejak awal. Ultimate setelah level 1" (sebelumnya ULTIMATE bisa dipakai sejak Level 1) |
 | 29 Des 15.53 | "Ini yang saya pilih" (nameplate Gear legendaris buatan ChatGPT, dengan anak judul "Duel Parabola" di pitanya) |
+
+## Lobby
+
+- "Buat lobby seperti versi sebelumnya kemudian Masukkan ke repo, termasuk versi pratinjau dengan jawaban yang dapat dilihat." **[j]** 29 Des 16.09.
+- Lobby peta dari game sebelumnya dipindahkan ke akar repo ini. Mini Games lama tidak ikut; tempatnya dipakai "Main ulang". **[usulan]**
+- Level terbuka berurutan. Siswa melanjutkan dari lawan pertama yang belum dikalahkan. Main ulang satu lawan tidak memutar cerita dan tidak mengubah kemajuan. **[usulan]**
+- Main ulang dan Sulit memakai senjata yang sudah didapat, dibaca dari kemajuan yang tersimpan. Sulit di permainan pertama tidak lagi langsung membuka ketiga senjata. **[usulan]**, menafsirkan aturan j 28 Des 19.45 ("senjata yang telah di unlock").
+- Versi siswa tidak menampilkan kotak hitbox tubuh dan perisai; bayangan dan titik lemah tetap tampil. **[j]** aturan 28 Des 02.05 dan 02.06.
+- Versi pratinjau ada di `pratinjau/`, tanpa kata sandi. **[usulan]**
 
 ## Aturan dari game sebelumnya yang masih dipakai di purwarupa
 

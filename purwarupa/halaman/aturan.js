@@ -39,7 +39,7 @@ const ATURAN = {
   tebing: { tiap: 2, tinggi: [0, 1, 2, 3], lebar: [2, 3.75], pijak: 6, jurang: [1, 2.25], atas: 5.25, damage: 10, cukup: 2 },
   penutup: { bantu: 2 },   // soal penutup (letaknya di SERANGAN.penutup): setelah `bantu` kali meleset titik puncaknya diisikan dan siswa hanya mencari a
   /* Senjata didapat setelah menyelesaikan level sekian (aturan j); katana selalu ada. Saat main ulang dan di Sulit, senjata yang sudah terbuka bisa dipakai di semua level.
-     Kemajuan game belum disimpan: "Main ulang" di layar awal dan Sulit dianggap semua senjatanya sudah terbuka. */
+     tamat = banyak level yang sudah selesai (kemajuan.js, dari lobby). Tanpa lobby nilainya 4: "Main ulang" dan Sulit dianggap semua senjatanya sudah terbuka. */
   buka: { crossbow: 2, staff: 3, ultimate: 1 },   // ultimate: aturan j, combo ada sejak awal, ULTIMATE setelah Level 1 (Curve Crystal)
   /* Nilai yang dibuka di giliran-giliran pertama melawan tiap musuh Level 1; sesudahnya semua nilai bebas */
   panduan: { archer: ['x2', 'a'], petarung: ['a'], shaman: [] },
@@ -209,10 +209,10 @@ for (const f in GEMA) ATURAN.marah[f] = ATURAN.marah[GEMA[f]];
 const LEVEL4 = [...Object.keys(GEMA), 'ksatria', 'naga', 'berserk', 'skyfall'], PULAU = ['gshaman', 'gmurka', 'naga', 'berserk', 'skyfall'];   // PULAU = fase yang lantainya lava dengan pulau melayang
 const LEVEL1 = ['latihan', 'archer', 'petarung', 'shaman', 'murka'], LEVEL3 = ['hawk', 'griffin', 'wyvern', 'badai', 'penutup'];
 /* Senjata yang bisa dipakai, menurut ATURAN.buka. ulang = main ulang. Latihan Nenek selalu katana. */
-const levelFase = fase => LEVEL1.includes(fase) ? 1 : LEVEL3.includes(fase) ? 3 : LEVEL4.includes(fase) ? 4 : 2, senjataBoleh = (fase, tingkat, ulang = false) => Object.keys(ATURAN.senjata).filter(w => fase === 'penutup' ? w === 'staff' : fase === 'skyfall' ? w === 'katana' : w === 'katana' || fase !== 'latihan' && (ulang || tingkat === 'sulit' || levelFase(fase) > ATURAN.buka[w]));
+const levelFase = fase => LEVEL1.includes(fase) ? 1 : LEVEL3.includes(fase) ? 3 : LEVEL4.includes(fase) ? 4 : 2, senjataBoleh = (fase, tingkat, ulang = false, tamat = 4) => Object.keys(ATURAN.senjata).filter(w => fase === 'penutup' ? w === 'staff' : fase === 'skyfall' ? w === 'katana' : w === 'katana' || fase !== 'latihan' && ((ulang || tingkat === 'sulit') && tamat >= ATURAN.buka[w] || levelFase(fase) > ATURAN.buka[w]));
 /* bertingkat = pijakannya naik turun; asalPuncak = kaki pendekar bukan akar, jadi bentuk asalnya bentuk puncak (di wujud naga dan berserk titik asalnya yang tidak di lantai) */
 const bertingkat = f => LEVEL3.includes(f) || f === 'gwyvern' || f === 'gbadai', asalPuncak = f => bertingkat(f) || f === 'naga' || f === 'berserk';
-const ultimateBoleh = (fase, tingkat, ulang = false) => ulang || tingkat === 'sulit' || levelFase(fase) > ATURAN.buka.ultimate;
+const ultimateBoleh = (fase, tingkat, ulang = false, tamat = 4) => (ulang || tingkat === 'sulit') && tamat >= ATURAN.buka.ultimate || levelFase(fase) > ATURAN.buka.ultimate;
 
 /* Susun satu situasi. h = kaki pendekar, s = sisi raja (1 kanan, -1 kiri), v = varian letak titik lemah. null bila tidak muat di arena. */
 function situasi(id, h, s, v = 0, letak = null, k = 0, T = null) {   // letak = pengganti S.inti (dipakai latihan); k = ketinggian pijakan pendekar; T = daftar tebing [{ kiri, kanan, atas }], ketinggian pendekar dan musuh dibaca dari sana

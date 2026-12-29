@@ -1,5 +1,5 @@
-/* HANYA UNTUK VERSI COBA (permintaan j): tombol "Isi jawaban" mengetikkan jawaban yang benar, supaya pertarungan bisa ditinjau tanpa menghitung.
-   Berkas ini sengaja di luar halaman/ dan tidak dimuat index.html, jadi tidak pernah ikut terbit. Yang memasangnya hanya skrip/gabung.js.
+/* HANYA UNTUK VERSI COBA DAN PRATINJAU (permintaan j): tombol "Isi jawaban" mengetikkan jawaban yang benar, supaya pertarungan bisa ditinjau tanpa menghitung.
+   Dipasang di dua tempat: versi coba satu berkas (skrip/gabung.js) dan versi pratinjau (?pratinjau=1, dimuat halaman/sambung.js; permintaan j 29 Des). index.html tidak memuatnya, jadi versi siswa tidak punya tombol ini.
    Ketukan pertama = jawaban paling sederhana yang mengenai titik lemah, dan yang bentuknya belum ada di combo didahulukan. Ketukan berikutnya = jawaban lain; bila combo cukup, yang kedua memakai a > 0. */
 'use strict';
 {
@@ -38,6 +38,6 @@
     if (G.mode === 'hitung') return G.jawab(G.benar); if (G.mode !== 'susun' || !G.o && !G.khusus) return; const t = kini(); if (t !== tanda || !daftar) { tanda = t; daftar = cari(); ke = -1; }
     if (!daftar.length) { tombol.innerHTML = 'Tidak ada<small>ganti senjata</small>'; return; } ke = (ke + 1) % daftar.length; kunci().forEach((k, i) => { G.E[k] = dari(daftar[ke].V[i]); }); G.segar = true; tampilRumus(); tulisTombol();
   }
-  tombol.onclick = isi; tombol.title = 'Hanya di versi coba. Pintasan: J'; document.addEventListener('keydown', e => { if ((e.key === 'j' || e.key === 'J') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat) isi(); });
+  tombol.onclick = isi; tombol.title = 'Hanya di versi coba dan pratinjau. Pintasan: J'; document.addEventListener('keydown', e => { if ((e.key === 'j' || e.key === 'J') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat) isi(); });
   setInterval(() => { if (kini() !== tanda) { tanda = kini(); daftar = null; ke = -1; tulisTombol(); } }, 150); tulisTombol();
 }
