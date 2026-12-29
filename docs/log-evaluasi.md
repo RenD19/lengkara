@@ -717,3 +717,19 @@ Pratinjau meminta kata sandi. Google Apps Script membandingkannya dengan isi Goo
 | Risiko: siswa yang paham kode | Masih bisa menghitung jawaban | Benar; alat jawaban lama juga masih ada di riwayat cabang publik | ⚠️ |
 
 Server Google yang asli belum diuji: `Kode.gs` dijalankan di Node dengan layanan Google tiruan. Alat: `skrip/uji-lobby.js` (kasus "kata sandi" dan "server belum dipasang").
+
+## Tampilan tahap 1, tebasan beragam, dan hadiah combo, 2026-12-29 (permintaan j)
+
+Versi coba terpisah, belum terbit. Soal, waktu, dan damage tidak berubah.
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Musuh Level 1 lebih mudah dibedakan | Selisih warna dari 89-97 menjadi 120 | Laptop 101-105, tablet 98-102, ponsel 87-92 (dari 89-97). Sasaran tidak tercapai. Garis tepinya jelas di foto, tetapi angka rata-rata ini hampir tidak menangkapnya | ⚠️ sebagian |
+| Tebasan tidak monoton | Tiga jenis berbeda tiap QTE | Ya, penutup hanya bila tiga benar | ✅ uji |
+| Risiko: giliran melambat | Sedikit | Dari 330 ms menjadi 333-433 ms, penutup 500-533 ms; paling banyak sekitar 0,3 detik per QTE. Hadiah combo menambah 1,1 detik pesan | ✅ uji |
+| Letak pendekar dan musuh sesudah tebasan | Tetap | Tetap di 8 pertarungan | ✅ uji |
+| ULTIMATE lebih cepat penuh karena hadiah | Naik | Simulasi Level 2, katana saja, tiga lawan: siswa kuat 2,3 menjadi 3,0 kali, sedang 2,2 menjadi 2,9, lemah 1,8 menjadi 2,3. Lama pertarungan hampir sama (sedang 16,2 menjadi 15,6 giliran) | ⚠️ perlu dipantau |
+| Risiko: berhenti mencoba bentuk baru | Mungkin | Slot dari bentuk baru turun sedikit: kuat 8,5 menjadi 7,1, sedang 8,1 menjadi 7,4, lemah 6,6 menjadi 6,4 | ⚠️ siswa |
+| Motivasi dan ketelitian hitung cepat | Naik | Belum terukur | ⏳ siswa |
+
+Alat: `skrip/uji-tebas.js`, `skrip/combo.js` (HADIAH=0 sebagai pembanding). `uji-hijau.js` dibetulkan karena macet di dialog pembuka. Belum diuji: siswa, vivo Y21, Smartboard.

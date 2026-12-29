@@ -9,7 +9,7 @@ const ST = {
   baut: efek('efek-crossbow', 48, 40), cakar: efek('efek-cakar', 48, 45), tebas: efek('efek-cakar', 48, 45, 'putih'), debu: efek('efek-cakar', 48, 65), bautBiru: efek('efek-crossbow', 48, 40, 'biru'), bola: { f: 'bola-crimson', w: 96, h: 128, ax: 62, ay: 65 }, bolaPutih: { f: 'bola-crimson', w: 96, h: 128, ax: 62, ay: 65, tukar: 'putih' }, kristal: { f: 'kristal', w: 22, h: 20, ax: 10, ay: 18 },
   // Level 1. Musuhnya digambar menghadap kiri di lembarnya (balik)
   boneka: { f: 'halaman-boneka', w: 76, h: 62, ax: 34, ay: 60 }, archer: kiri('archer-siaga', 144, 88, 72, 87), archerTembak: kiri('archer-tembak', 144, 88, 72, 87), archerMasuk: kiri('archer-masuk', 144, 88, 72, 87), archerKena: kiri('archer-kena', 144, 88, 72, 87), archerTumbang: kiri('archer-tumbang', 144, 88, 72, 87),
-  goblin: kiri('goblin-siaga', 112, 88, 67, 87), goblinHindar: kiri('goblin-hindar', 112, 88, 67, 87), goblinTumbang: kiri('goblin-tumbang', 112, 88, 67, 87), goblinCharge: kiri('goblin-charge', 144, 88, 99, 87), goblinBacok: kiri('goblin-bacok', 144, 88, 99, 87),
+  goblin: kiri('goblin-siaga', 112, 88, 67, 87), goblinTumbang: kiri('goblin-tumbang', 112, 88, 67, 87), goblinCharge: kiri('goblin-charge', 144, 88, 99, 87), goblinBacok: kiri('goblin-bacok', 144, 88, 99, 87),
   shaman: kiri('shaman-siaga', 176, 128, 92, 123), shamanTebas: kiri('shaman-tebas', 176, 128, 92, 123), shamanRapal: kiri('shaman-rapal', 176, 128, 92, 123), ...Object.fromEntries(['Lepas', 'Kena', 'Mundur', 'Murka', 'Terbang', 'Jatuh'].map(n => ['shaman' + n, kiri('shaman-' + n.toLowerCase(), 208, 128, 108, 123)])), shamanTumbang: kiri('shaman-tumbang', 208, 140, 108, 123),
   santai: { f: 'pendekar-santai', w: 128, h: 96, ax: 64, ay: 90 }, item: { f: 'pendekar-item', w: 128, h: 96, ax: 64, ay: 90 }, arwah: { f: 'efek-bola-arwah', w: 96, h: 128, ax: 62, ay: 65 }, gelombangTanah: { f: 'shockwave', w: 96, h: 85, ax: 48, ay: 70 }, gelombangArwah: { f: 'shockwave', w: 96, h: 85, ax: 48, ay: 70, tukar: 'ungu' }, panahArcher: { f: 'archer-panah', w: 34, h: 7, ax: 17, ay: 3, balik: true },
   // Level 3. Pose terbang juga memakai titik di lantai sebagai acuan: ay = titik tubuhnya + jarak ke kaki
@@ -22,7 +22,7 @@ const ST = {
 };
 const IMG = {}, tunggu_ = []; const muat = f => IMG[f] || (IMG[f] = (() => { const i = new Image(); tunggu_.push(new Promise(r => { i.onload = i.onerror = r; })); i.src = 'sprite/' + f + '.png'; return i; })());
 for (const k in ST) ST[k].img = muat(ST[k].f);
-for (const n of ['gear', 'crystal', 'lair-langit', 'lair-jauh', 'lair-pilar', 'lair-panji', 'lair-takhta', 'lair-lantai', 'lair-bulan', 'lair-bulan-merah', 'lair-dinding-jendela', 'lair-pilar-patah', 'lair-pilar-rebah', 'lair-tembok-rendah', 'lair-awan-1', 'origin-stone', 'potret-nenek', 'halaman-nenek-duduk', 'halaman-rumah', 'halaman-pagar', 'halaman-rumput', 'halaman-sasaran', 'halaman-rak', 'halaman-level-1-mendatar', 'halaman-langit', 'efek-teleport',
+for (const n of ['gear', 'crystal', 'lair-langit', 'lair-jauh', 'lair-pilar', 'lair-panji', 'lair-takhta', 'lair-lantai', 'lair-bulan', 'lair-bulan-merah', 'lair-dinding-jendela', 'lair-pilar-patah', 'lair-tembok-rendah', 'lair-awan-1', 'origin-stone', 'potret-nenek', 'halaman-nenek-duduk', 'halaman-rumah', 'halaman-pagar', 'halaman-rumput', 'halaman-sasaran', 'halaman-rak', 'halaman-level-1-mendatar', 'halaman-langit', 'efek-teleport',
   ...['jauh', 'tanah', 'pangkal', 'batang', 'pos', 'totem', 'panji', 'gubuk', 'pagar', 'peti', 'batu-jamur', 'tunggul', 'tajuk', 'jebakan', 'jebakan-kena', 'jaring', 'tali', 'obor', 'trapper'].map(n => 'hutan-' + n),
   ...['langit', 'jauh', 'lantai', 'awan-1', 'awan-2', 'awan-3', 'apung-1', 'apung-2', 'apung-3', 'dinding-tebing', 'batu-salju', 'gapura-batu', 'pinus', 'menara-batu', 'tumpukan-batu', 'sarang', 'bukit-S', 'bukit-L', 'platform-M-a', 'platform-L-a', 'naik', 'runtuh', 'tongkat'].map(n => 'gunung-' + n), ...['S', 'M', 'besar', 'dalam', 'jauh', 'lava', 'dinding-kiri', 'dinding-kanan'].map(n => 'kawah-' + n)]) muat(n);
 /* Warna gema Ren: terang gelap gambarnya dipetakan ke bara (urutan: terang asal, merah, hijau, biru) */
@@ -63,7 +63,7 @@ function latar() {
   if (G.tempat === 'halaman') return latarHalaman(); if (G.tempat === 'hutan') return latarHutan(); if (G.tempat === 'gunung') return latarGunung(); if (G.tempat === 'kawah') return latarKawah();
   const z = S / U, L = n => IMG['lair-' + n]; g.imageSmoothingEnabled = z < 1; g.fillStyle = '#2e3557'; g.fillRect(0, 0, W, H);
   const s = L('langit'); if (s.naturalWidth) { const k = Math.max(W / s.naturalWidth, OY / s.naturalHeight); g.drawImage(s, 0, 0, s.naturalWidth * k, OY + 1); }
-  const b = L(G.merah ? 'bulan-merah' : 'bulan'); g.drawImage(b, W * 0.1, OY * 0.12, b.naturalWidth * z, b.naturalHeight * z);
+  const b = L(G.merah ? 'bulan-merah' : 'bulan'); g.drawImage(b, W * 0.36, Math.max(OY * 0.2, px(92)), b.naturalWidth * z, b.naturalHeight * z);
   const a = L('awan-1'); g.globalAlpha = 0.6; g.drawImage(a, W * 0.62, OY * 0.17, a.naturalWidth * z, a.naturalHeight * z); g.globalAlpha = 1;
   const ubin = (n, y, laju = 1) => { const i = L(n), w = i.naturalWidth * z, h = i.naturalHeight * z, o = W / 2 - G.kam * S * laju; if (w) for (let x = (o % w) - w; x < W; x += w) g.drawImage(i, x, y === null ? OY - h : y, w + 1, h); };
   ubin('jauh', null, 0.45); for (const [n, x0] of LATAR) for (const x of [x0 - 22, x0, x0 + 22]) { const i = L(n); if (SX(x) < -4 * S || SX(x) > W + 4 * S) continue; g.drawImage(i, SX(x) - i.naturalWidth * z / 2, OY - i.naturalHeight * z + 1, i.naturalWidth * z, i.naturalHeight * z); }
@@ -138,8 +138,11 @@ function gambarVertex() {
 function batuOrigin() { if (G.fase === 'berserk' && !G.telan) return; const i = IMG['origin-stone'], z = S / U, { x, y } = G.telan || sumbu(); if (!i.naturalWidth || SX(x) < -S || SX(x) > W + S) return; g.save(); g.imageSmoothingEnabled = z < 1; g.drawImage(i, G.gridA ? 64 * (1 + Math.floor(G.t / 900) % 2) : 0, 0, 64, 64, SX(x) - 32 * z, SY(y) - 24 * z, 64 * z, 64 * z); g.restore(); }
 function tepiArena() { for (const s of [-1, 1]) { const x = SX(s * (ATURAN.arena + 0.1)); if (s < 0 ? x < 0 : x > W) continue; g.fillStyle = '#0f0e1cb0'; g.fillRect(s < 0 ? 0 : x, 0, s < 0 ? x : W - x, H); g.fillStyle = '#8f7bb0'; g.fillRect(x - px(1.5), 0, px(3), H); } }
 function penunjukOrigin() { const h = G.hero; if (Math.abs(h.x) <= ATURAN.dekatOrigin || !G.gridA || G.judul || G.mode === 'buka' || L4()) return; const s = Math.sign(h.x), Y = px(112), X = s > 0 ? px(12) : W - px(12); g.fillStyle = '#96f0ff'; g.strokeStyle = '#150b1b'; g.lineWidth = px(3); g.beginPath(); g.moveTo(X, Y); g.lineTo(X + s * px(11), Y - px(8)); g.lineTo(X + s * px(11), Y + px(8)); g.closePath(); g.stroke(); g.fill(); teks('Origin Stone', X + s * px(18), Y, '#96f0ff', 13, s > 0 ? 'left' : 'right'); }
+const gambarUrut = r => r.urut.f[Math.min(r.urut.f.length - 1, Math.max(0, Math.floor((G.t - r.urut.t0) / r.urut.d)))];
+/* Garis tepi terang di sekeliling musuh, khusus hutan Level 1 yang warnanya mirip goblin */
+function tepiMusuh(r) { if (G.tempat !== 'hutan' || r.hilang) return; const e = ATURAN.tepiMusuh.tebal * S / U / S; for (const [a, b] of [[e, 0], [-e, 0], [0, e], [0, -e]]) tempel(r.s, r.f, r.x + a, r.y + b, { arah: r.arah, warna: '#fff4e8', alpha: ATURAN.tepiMusuh.alpha }); }
 function gambar() {
-  if (!W) return; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.save(); if (G.goyang > G.t) g.translate((Math.random() - 0.5) * px(7), (Math.random() - 0.5) * px(5));
+  if (!W) return; if (G.raja.urut && G.raja.urut.s === G.raja.s) G.raja.f = gambarUrut(G.raja); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.save(); if (G.goyang > G.t) g.translate((Math.random() - 0.5) * px(7), (Math.random() - 0.5) * px(5));
   if (G.ukurJurang !== G.tebing.length > 0) ukur(); aturBawah(); kamera(); latar(); gambarTanah(); gambarPulau(); if (G.tempat === 'hutan') { gambarJebakan(); gambarTajuk(); } gambarBatu(); tepiArena(); batuOrigin(); grid(); gridBawah(); gambarGelombang(); const o = G.o, r = G.raja, h = G.hero;
   if (o && G.lihat) bahaya(o); gear(); angkaSumbu(); angkaBawah();
   if (o && o.sapu && G.lihat && !G.main) {   // sapuan lantai: garis setinggi lompatan yang diperlukan
@@ -147,7 +150,7 @@ function gambar() {
   }
   gambarSasaran();
   if (o && G.main && G.jejakBayangan) { const P = POSE[o.bayangan.pose]; tempel(P.s, P.f, o.bayangan.x, o.bayangan.y, { arah: -o.s, warna: '#57b8f0', alpha: 0.45 }); }
-  if (!r.hilang) tempel(r.s, r.f, r.x, r.y, { arah: r.arah, alpha: G.lihat && o && o.gerak && !G.main ? 0.92 : 1 }); gambarAsap(); if (r.putih > G.t) tempel(r.s, r.f, r.x, r.y, { arah: r.arah, warna: '#fff4e8', alpha: 0.85 });
+  tepiMusuh(r); if (!r.hilang) tempel(r.s, r.f, r.x, r.y, { arah: r.arah, alpha: G.lihat && o && o.gerak && !G.main ? 0.92 : 1 }); gambarAsap(); if (r.putih > G.t) tempel(r.s, r.f, r.x, r.y, { arah: r.arah, warna: '#fff4e8', alpha: 0.85 });
   if (o && G.lihat && !G.main) rencana(o);
   gambarTempo();
   if (G.bidikAsal) garis(G.bidikAsal.f, G.bidikAsal.a, G.bidikAsal.b, '#8fdcff', true); if (G.bidik) garis(G.bidik.f, G.bidik.a, G.bidik.b, '#ffffff', true); if (G.kurva) garis(G.kurva.f, G.kurva.a, G.kurva.b, G.kurva.w);

@@ -51,11 +51,13 @@ const ATURAN = {
     staff:    { nama: 'Staff',    badan: 28, inti: 44, lintas: 12, jangkau: 0.5,  asal: 1, tinggi: 1, orbMeleset: 0.3, tempo: 1.1 },   // asal + tinggi = letak ORB terhadap kaki (aturan j): 1 kotak ke depan, 1 kotak ke atas; orbMeleset = pengali seluruh damage bila lintasannya tidak melewati ORB (aturan j: signifikan lebih kecil)
   },
   balasKatana: 30,                       // katana yang hanya mengenai tubuh langsung dibalas raja: nyawa pendekar berkurang sebesar ini (dikali damageRaja)
-  tebas: { soal: 3, damage: 10, daerah: 1.25, dekat: 2.25, tertimpa: 20 },   // mendarat dengan katana: kurang dari `daerah` kotak dari tempat raja mendarat = tertimpa (damage langsung); sampai `dekat` kotak = QTE tebas
+  tebas: { soal: 3, damage: 10, combo: 1, daerah: 1.25, dekat: 2.25, tertimpa: 20 },   // mendarat dengan katana: kurang dari `daerah` kotak dari tempat raja mendarat = tertimpa (damage langsung); sampai `dekat` kotak = QTE tebas
   pental: 3,                             // serangan raja yang mengenai tempat pendekar melemparnya sejauh ini (kotak), menjauhi raja; di tepi arena ia terlempar melewati raja
   sapu: { tinggi: 1 },                   // serangan yang menyapu lantai: lompatan (katana atau Charge) setinggi ini lolos; yang menembak dari lantai pasti terkena damage dan terpental (aturan j)
   penanda: 6,                            // damage panah penanda crossbow: lurus ke titik lemah di bayangan, ditembakkan sebelum raja bergerak, menembus tubuh dan medan
   ultimateBatal: true,                   // KEPUTUSAN j: ULTIMATE yang kena (titik lemah atau tubuh) membatalkan serangan musuh, tanpa balasan dan tanpa sapuan
+  tebasTempo: { maju: 60, tebas: 100, tahan: 70, mundur: 80, jejak: 55, tembus: 150, balik: 110 },   // ms; hanya animasi tebasan QTE (tebas.js)
+  tepiMusuh: { tebal: 1.5, alpha: 0.5 },   // garis tepi musuh di hutan Level 1; tebal dalam piksel sprite
   ultimateTempo: { charge: 460, terjang: 60, tebas: 90, tahan: 260, puncak: 100, kena: [90, 90, 110], isi: 400, naik: 420, turun: 200, kembar: 680 },   // ms; hanya animasi
   charge: 20, chargeMaks: 40, ultimate: 30, damageJatuh: 6, waktuHitung: 9,
   combo: 3,                              // banyak slot combo (aturan j): sebanyak ini bentuk lintasan berbeda yang mengenai titik lemah membuka ULTIMATE
@@ -276,6 +278,8 @@ function isiCombo(isi, r, ultimate) {
   if (ultimate) return pakaiCombo(isi, ATURAN.combo); if (r.jenis !== 'inti' || isi.size >= ATURAN.combo) return null;
   const k = kunciBentuk(r); if (isi.has(k)) return 'sama'; isi.set(k, { a: r.a, lebar: r.lebar }); return 'baru';
 }
+/* Hadiah QTE tebas (aturan j 2026-12-29): semua tebasan benar menambah ATURAN.tebas.combo slot, tidak melewati batas. kunci = pengenal unik QTE itu. Mengembalikan banyak slot yang bertambah. */
+function hadiahCombo(isi, kunci) { let n = 0; while (n < ATURAN.tebas.combo && isi.size < ATURAN.combo) isi.set(`tebas|${kunci}|${n++}`, { tebas: true }); return n; }
 /* Memakai n slot, yang paling lama terisi lebih dulu; null bila isinya kurang. ULTIMATE memakai semuanya. */
 function pakaiCombo(isi, n) { if (isi.size < n) return null; for (const k of [...isi.keys()].slice(0, n)) isi.delete(k); return 'pakai'; }
 const dalamBahaya = (o, x, w) => bahayaUntuk(o, w).some(([p, q]) => x > p - 0.05 && x < q + 0.05);
@@ -543,4 +547,4 @@ function pilihTebing(ids, x, dasar, sisi, lama, uji, nilaiKaki = () => 0, acak =
     const perlu = S.terbang ? [] : S.ke === undefined ? [[x + s * (ix + P.inti[0]), e]] : [[x + s * kt, S.sapu ? k : Math.abs(kt) < 1 ? k : e], ...(S.sapu ? [] : [[x + s * dr, e]])], T = buatTebing(x, k, perlu, acak, tetap); if (!T) continue; const hasil = coba(id, s, T); if (hasil) return { id, T, baru: true, hasil }; } }
   return null;
 }
-if (typeof module !== 'undefined') module.exports = { amanTebing, diTebing, buatTebing, pilihTebing, GEMA, LEVEL4, PULAU, faseAsli, bertingkat, asalPuncak, SKALA1, keKotak, keSatuan, jawaban, penyebut, jawabanBulat, muatSkala, pilihSkala, titikAsal4, diPulau, pilihBentuk, jejakBaru, samaBanyak, lintasanInti, pengaliLembah, nilaiLembah, letakLembah, jadwalLembah, kunciBentuk, isiCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, LEVEL3, levelFase, ultimateBoleh, kenaBatu, senjataBoleh, kenaJebakan, situasi, asal, nilai, keUmum, nilaiUmum, waktu, jadwal, letakRaja, waktuRaja, lamaGerak, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dorongMarah, masihKena, jejakAkar, bisaDiulang, pilihKaki, permukaan, pakaiPuncak, tinggiAsal, pilihanYp, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };
+if (typeof module !== 'undefined') module.exports = { amanTebing, diTebing, buatTebing, pilihTebing, GEMA, LEVEL4, PULAU, faseAsli, bertingkat, asalPuncak, SKALA1, keKotak, keSatuan, jawaban, penyebut, jawabanBulat, muatSkala, pilihSkala, titikAsal4, diPulau, pilihBentuk, jejakBaru, samaBanyak, lintasanInti, pengaliLembah, nilaiLembah, letakLembah, jadwalLembah, kunciBentuk, isiCombo, hadiahCombo, pakaiCombo, ATURAN, SERANGAN, URUTAN, LEVEL1, LEVEL3, levelFase, ultimateBoleh, kenaBatu, senjataBoleh, kenaJebakan, situasi, asal, nilai, keUmum, nilaiUmum, waktu, jadwal, letakRaja, waktuRaja, lamaGerak, dalamBahaya, bahayaUntuk, tertimpa, kenaSapu, BUNTU, tempatPental, dorongMarah, masihKena, jejakAkar, bisaDiulang, pilihKaki, permukaan, pakaiPuncak, tinggiAsal, pilihanYp, dekatRaja, penanda, LAMA, NILAI_A, NILAI_YP, aPuncak, pandu, adil, dlm, POSE: _P };

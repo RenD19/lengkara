@@ -154,6 +154,18 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 - "Siapkan kata sandi yang terhubung dengan server untuk pratinjau." **[j]** 29 Des 16.37, lalu "Hubungkan saja ke google sheet". **[j]** 29 Des 16.37.
 - Tafsiran: kata sandi ditulis di Google Sheet milik j dan diperiksa Google Apps Script yang menempel di Sheet itu; Sheet tidak dibagikan. Alat jawaban di repo dikunci (AES-GCM) dan kuncinya hanya dikirim server. Minimal 8 huruf, tebakan salah ditahan 1 detik, dan pratinjau tertutup lagi saat tab ditutup. **[usulan]**
 
+## Tampilan tahap 1, tebasan QTE, dan hadiah combo
+
+| Waktu (WITA) | Kata j |
+|---|---|
+| 29 Des 17.39 | "Kerjakan di versi coba terpisah. Tambahan gunakan animasi tebas beragam untuk QTE tebas katana. Butuh saran, apakah sebaiknya QTE dilakukan secara keseluruhan dulu terus animasi atau seperti sekarang saja" |
+| 29 Des 17.46 | "Sebagai reward, benar 3 tebasan menambah 1 combo" |
+
+- Urutan QTE tetap: satu hitung cepat, lalu satu tebasan. Mengerjakan semua soal dulu tidak disarankan karena umpan baliknya terlambat. **[usulan]**
+- Empat tebasan bergiliran (sapu, naik, belah, putar), dan tebasan ketiga menjadi "silang" bila ketiganya benar. Damage tetap 10. Tempo di `ATURAN.tebasTempo`, gerak di `tebas.js`. **[usulan]**
+- Tafsiran hadiah: +1 slot di luar slot dari serangannya, tetap paling banyak 3, termasuk sesudah ULTIMATE. Angkanya `ATURAN.tebas.combo`. **[usulan]**
+- Tampilan: latar hutan digelapkan, garis tepi terang di musuh Level 1 (`ATURAN.tepiMusuh`), satu Goblin Trapper yang redup, bulan Level 2 di luar kotak combo, kilat ganti senjata setinggi pendekar. **[usulan]**
+
 ## Aturan dari game sebelumnya yang masih dipakai di purwarupa
 
 - Angka pertarungan dibuat modular di satu berkas (23 Des).
