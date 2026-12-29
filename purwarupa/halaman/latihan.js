@@ -13,6 +13,8 @@ const rumusAkar = (a, p, q) => `${y_} = ${tulis(a, false)}(${x_} − ${par(p)})(
 /* ---------- Bantuan selama pertarungan Level 1 ---------- */
 /* Tiap hal baru dijelaskan sekali, saat pertama kali muncul. */
 const KENAL = [
+  ['tunda', o => tempoSerang(o) === 'tunda', () => `<b class="kuning">Jam pasir</b> berarti musuhmu menahan gerakannya. Saat kamu tiba, ia masih di dekat tempat berdirinya, jadi <b class="biru">bayangannya</b> juga di sana.`, 1],
+  ['cepat', o => tempoSerang(o) === 'cepat', () => `<b class="kuning">Dua panah</b> berarti musuhmu melaju kencang. Saat kamu tiba, ia sudah hampir sampai, jadi <b class="biru">bayangannya</b> dekat sekali denganmu.`, 1],
   ['jebakan', o => o.jebakan, () => 'Goblin menggantung jebakan berduri. Lintasanmu harus lewat <b class="merah">di bawah garis putus-putus</b>, jadi a tidak boleh terlalu curam.', 4],
   ['terbang', o => o.terbang, () => 'Ia terbang, jadi tidak ada daerah hijau di bawahnya. Incar <b class="kuning">permata mahkotanya</b>.', 4],
   ['sapu', o => o.sapu, () => 'Serangan ini menyusuri lantai. Lompatan <b>setinggi 1 kotak atau lebih</b> akan melewatinya.', 1],
@@ -22,7 +24,7 @@ const KENAL = [
 async function kenalkan(o) { const k = KENAL.find(([n, ada]) => ada(o) && !G.kenal.has(n)); if (!k || boleh().length > 1) return; G.kenal.add(k[0]); await dialog(k[2](o), { potret: k[3], tombol: ['Mengerti'] }); }
 /* Tombol "Tanya Nenek": langkah berikutnya untuk mengenai titik lemah, dari nilai yang sudah diisi. Tidak pernah menyebut jawabannya. */
 function tanyaNenek() {
-  if (G.mode !== 'susun' || !G.o) return; const o = G.o, [ix, iy] = o.inti, h = o.h, [a, p, q] = isian(), k = Number.isFinite, S_ = `(${tulis(ix)}, ${tulis(iy)})`, kali = v => `(${tulis(ix)} − ${v === null ? NAMA.x2 : par(v)})`; G.REKAP.tanya = (G.REKAP.tanya || 0) + 1;
+  if (G.mode !== 'susun' || !G.o) return; if (G.fase === 'penutup') return tanyaPuncak(); if (G.fase === 'skyfall') return tanyaSkyfall(); if (tanyaUmum()) return; const o = G.o, [ix, iy] = o.inti, h = o.h, [a, p, q] = isian(), k = Number.isFinite, S_ = `(${tulis(ix)}, ${tulis(iy)})`, kali = v => `(${tulis(ix)} − ${v === null ? NAMA.x2 : par(v)})`; G.REKAP.tanya = (G.REKAP.tanya || 0) + 1;
   if (k(p) && k(q) && Math.abs(p - h) > 0.05 && Math.abs(q - h) > 0.05 || k(p) && !k(q) && Math.abs(p - h) > 0.05) return kataNenek(`Salah satu akar harus tempatmu berdiri, ${x_} = ${tulis(h)}.`, 2);
   if (!k(p) && !k(q)) return kataNenek(`Mulai dari akar. ${NAMA.x1} adalah tempatmu berdiri, dan ${NAMA.x2} tempatmu mendarat.`, 1);
   const lain = k(p) && Math.abs(p - h) <= 0.05 ? q : p;
@@ -39,6 +41,7 @@ function pasangJebakan(J) {   // Goblin Trapper mengangkat, menggeser, lalu menu
 }
 async function asap(keluar) { const r = G.raja; G.asap = { x: r.x, y: r.y, t0: G.t, ms: 520, keluar }; await jeda(260); r.hilang = keluar; await jeda(260); }
 async function faseMurka() {
+  G.jejak = jejakBaru();
   const r = G.raja; Object.assign(G, { naikFase: false, fase: 'murka', urut: 0, giliranLawan: 0, o: null }); pasangJebakan(null); r.y = 0; mode('gerak'); kata('<b class="kuning">Shaman murka!</b> Ia menancapkan goloknya dan terbang.');
   for (const [f, d] of [[0, 350], [1, 450], [2, 350], [3, 900]]) { r.s = 'shamanMurka'; r.f = f; if (f >= 2) G.goyang = G.t + (f === 3 ? 600 : 200); await jeda(d); } const y0 = r.y; await gerak(600, u => { pasang('shaman-terbang'); r.y = y0 + 1.5 * u; }); await jeda(300);
 }
@@ -55,7 +58,7 @@ async function lompatLatihan(a, p, q, sasaran) {   // mendarat di akar yang lain
   h.x = x1; h.y = 0; h.f = 0; G.fx.push({ s: 'debu', f: [8, 9, 10, 11], d: 85, x: x1, y: 0, t0: G.t }); if (Math.abs(x1 - G.raja.x) < 0.05) { pasang('boneka-kena'); G.goyang = G.t + 80; } await jeda(320); h.s = 'diam';
 }
 async function tanyaAngka(pre, benar, teks, salah) {   // satu jawaban yang diketik; salah(v, n) = petunjuk
-  G.khusus = { pre }; G.E = isianKosong(); G.buka = ['n']; G.pilih = 'n'; G.segar = true; kataNenek(teks, 1); let n = 0;
+  G.khusus = { pre, benar }; G.E = isianKosong(); G.buka = ['n']; G.pilih = 'n'; G.segar = true; kataNenek(teks, 1); let n = 0;
   for (;;) { const [v] = await kirim('Jawab'); if (Math.abs(v - benar) < 1e-6) break; kataNenek(salah(v, ++n), 2); G.segar = true; } G.khusus = null; return n;
 }
 const ucap = async (teks, ms = 1500) => { kataNenek(teks, 3); await jeda(ms); };
@@ -119,10 +122,10 @@ async function lat4() {
 }
 /* ---------- Mulai dan selesai ---------- */
 async function mulaiLatihan() {
-  gerakan = []; jam = null; Object.assign(G, { fase: 'latihan', tempat: 'halaman', senjata: 'katana', nyawa: A.pendekar.nyawa, nyawaRaja: A.latihan.nyawa, giliran: 0, giliranLawan: 0, urut: 0, sisi: 1, kosong: 0, simpan: 0, isi: new Set(), naikFase: false, merah: 0, REKAP: rekapBaru(), fx: [], angka: [], judul: null, cek: null, diperingatkan: false, main: false, tangan: true, bisaTanya: false, sasaran: null, rak: null, jebak: null, asap: null, gelap: 0, gridA: 0, vertex: null, crystal: null, peluru: null, khusus: null, kirim: null, menu: false }); Object.assign(G.hero, { x: -2, y: 0, arah: 1, s: 'diam' }); siapkanBoneka(-2, 3);
+  gerakan = []; jam = null; Object.assign(G, { hadiahBusur: false, benda: null, hadiah: 0, murni: false }); Object.assign(G, { fase: 'latihan', tempat: 'halaman', senjata: 'katana', nyawa: A.pendekar.nyawa, nyawaRaja: A.latihan.nyawa, giliran: 0, giliranLawan: 0, urut: 0, sisi: 1, kosong: 0, simpan: 0, isi: new Map(), naikFase: false, merah: 0, REKAP: rekapBaru(), fx: [], angka: [], judul: null, cek: null, diperingatkan: false, main: false, tangan: true, bisaTanya: false, sasaran: null, rak: null, jebak: null, asap: null, gelap: 0, gridA: 0, vertex: null, crystal: null, peluru: null, khusus: null, kirim: null, menu: false }); Object.assign(G.hero, { x: -2, y: 0, arah: 1, s: 'diam' }); siapkanBoneka(-2, 3);
   await dialog('Sebelum berangkat, berlatihlah sebentar dengan boneka jerami di halamanku.', { potret: 0, tombol: ['Mulai latihan'] });
-  for (;;) { await lat1(); await lat2(); await lat3(); await lat4(); G.judul = 'Latihan selesai'; if (await dialog('Kamu siap. Ada yang mengintai dari balik pagar, dan sepertinya ia pemanah!', { potret: 5, tombol: ['Lawan Goblin Archer', 'Ulangi latihan'] })) break; G.tangan = true; }
+  for (;;) { await lat1(); await lat2(); await lat3(); await lat4(); G.judul = 'Latihan selesai'; if (await dialog('Kamu siap mencoba lawan sungguhan. Menurutku Goblin Archer di balik pagar cocok untukmu.', { potret: 5, tombol: ['Lawan Goblin Archer', 'Ulangi latihan'] })) break; G.tangan = true; }
   selesaiLatihan();
 }
-function selesaiLatihan() { Object.assign(G, { gridA: 1, tangan: false, sasaran: null, rak: null, khusus: null, kirim: null, bisaTanya: false, usaiSerang: null, jawabDialog: null, lihat: false, main: false, kurva: null, titik: [], bidik: null, judul: null }); G.hero.y = 0; G.hero.s = 'diam'; G.REKAP = rekapBaru(); musuhBaru('archer').catch(e => { console.error(e); usai(false, true); }); }
+function selesaiLatihan() { Object.assign(G, { gridA: 1, tangan: false, sasaran: null, rak: null, khusus: null, kirim: null, bisaTanya: false, usaiSerang: null, jawabDialog: null, lihat: false, main: false, kurva: null, titik: [], bidik: null, judul: null }); G.hero.y = 0; G.hero.s = 'diam'; G.REKAP = rekapBaru(); if (adaCerita()) G.hadiahBusur = true; cerita('busur', 'sesudah').then(() => musuhBaru('archer')).catch(e => { console.error(e); usai(false, true); }); }
 function lewatiLatihan() { gerakan = []; jam = null; G.hero.x = Math.max(-3, Math.min(3, Math.round(G.hero.x))); selesaiLatihan(); }

@@ -30,7 +30,9 @@ Dokumen ini menjelaskan rancangan seperti yang berjalan di purwarupa per 2026-12
 - Lintasan staff harus melewati kristal (ORB), 1 kotak di depan dan 1 kotak di atas pendekar. Bila tidak, ORB terbentuk di akar persamaannya dan damagenya jauh lebih kecil. **[j]**
 - Charge memakai persamaan staff untuk melompat dan menyimpan tenaga. ORB terlihat selama ada tenaga. **[j]**
 - Isian pecahan ditulis bersusun, pembilang di atas penyebut. **[j]**
-- ULTIMATE terbuka setelah ketiga senjata pernah kena. **[usulan]**
+- Combo punya 3 slot. **[j]** Slot terisi bila serangan mengenai titik lemah dengan bentuk lintasan yang belum ada di sana. Bentuk = nilai a dan jarak kedua akar, jadi lintasan yang digeser tetap sama. Kena tubuh dan meleset tidak mengubah slot. Tiga tebasan yang semuanya benar menambah 1 slot sebagai hadiah, di luar slot dari serangannya, tetap paling banyak 3. **[j]** 29 Des (versi coba)
+- a > 0 membuka serangan lewat bawah tanah untuk ketiga senjata, memakai 1 slot combo. **[j]** Rinciannya di `ATURAN.lembah`. **[usulan]**
+- Slot penuh membuka ULTIMATE di semua level. Isinya terbawa ke lawan berikutnya. **[j]**
 
 ### Damage sekarang
 
@@ -42,7 +44,7 @@ Semua angka ini **[usulan]**, kecuali sentuhan staff di luar puncak (12), yang d
 | Crossbow | 14 | 30 | Panah penanda 6 |
 | Staff | 28 bila puncaknya di tubuh, 12 bila hanya tersentuh | 44 bila puncaknya di sana | Tanpa melewati ORB tinggal 30%; Charge +20, paling banyak 40 |
 
-ULTIMATE menambah 40.
+ULTIMATE menambah 30.
 
 ## Musuh
 
@@ -55,6 +57,7 @@ ULTIMATE menambah 40.
 - Musuh selalu mengincar tempat pendekar dan bisa membuatnya terpental. **[j]**
 - Sapuan lantai harus dilompati: Wild Dash, Half-Moon Wave, Hunter's Mark, Crescent Claw. Crossbow dan staff tetap boleh menembak, tetapi pasti kena damage. **[j]**
 - Titik lemah menghentikan serangan musuh, kecuali sapuan yang sudah dilepas. **[usulan]**
+- Boss marah tiap titik lemahnya kena dan menggeser pendekar dengan bilangan bulat, tanpa damage, supaya akar yang sama tidak bisa dipakai berulang kali. Tiap boss punya caranya sendiri: Soul Pull, Spirit Gale, Royal Roar. **[j]** Nama, arah Goblin Shaman, dan tempat jatuhnya **[usulan]**.
 - Setiap pose punya hitbox sendiri. **[j]**
 - Kotak hitbox hanya tampil di versi uji coba. Bayangan musuh dan tanda titik lemah tetap terlihat di semua versi. **[j]**
 
@@ -71,9 +74,25 @@ Terpasang 28 Des, angka dan serangannya [usulan] kecuali latihan Nenek dan uruta
 
 Low Shot, Charge Sweep, dan Soul Wave harus dilompati. Di hutan, jebakan gantung membatasi tinggi lompatan pada beberapa serangan. Tombol Tanya Nenek memberi langkah berikutnya tanpa menyebut jawabannya.
 
+### Level 3: Vertex Mount
+
+Terpasang 28 Des di versi coba terpisah. Urutan lawan dan desain gambarnya dari j di game sebelumnya. Serangan, angka, dan letaknya [usulan].
+
+| Lawan | HP | Balasan | Serangan |
+|---|---|---|---|
+| Mountain Hawk | 100 | 15 | Feather Volley, Diving Strike, Cliff Shelter |
+| Griffin | 130 | 20 | Sky Dive, Wing Gust (mendorong, tanpa damage), Talon Rush |
+| Mountain Wyvern | 260, badai mulai HP 130 | 25 | Boulder Drop, Peak Raise, Tail Tremor; lalu Summit Dive, Stone Barrier, Rockstorm |
+
+- Permainan pertama memakai katana dan crossbow. Staff didapat di serangan terakhir Mountain Wyvern. **[j]**
+- Batu melayang dan bukit adalah penghalang lintasan: harus dilewati di atas atau di bawahnya. **[usulan]**
+- Pendekar berdiri di pijakan bertingkat, jadi kakinya bukan akar. **[j]** Semua senjata memakai bentuk puncak: pilih titik puncak, lalu cari a dari letak kaki. Tingginya 0 sampai 2 dan berganti paling lama tiap dua giliran. **[usulan]**
+- Mountain Wyvern marah dengan Twin Gust: dua dorongan bilangan bulat berturut-turut, siswa menjumlahkannya. **[usulan]**
+- Penutup: pada sisa HP 12 Mountain Wyvern hanya bisa dijatuhkan dengan titik puncak staff tepat di titik lemahnya. Tanpa batas waktu; setelah dua kali keliru titik puncaknya diisikan, dan a tetap dicari siswa. **[usulan]**
+
 ## Arena
 
-- Datar, tanpa penghalang tambahan kecuali sesuai tema. **[j]**
+- Level 1 dan 2 datar, tanpa penghalang tambahan kecuali sesuai tema. Mulai Level 3 pijakannya bertingkat. **[j]**
 - Bisa bergeser jauh; siswa diberi peringatan bahwa persamaan lebih mudah di sekitar Origin Stone (0, 0). **[j]** Batasnya x = −12 sampai 12, dan peringatan muncul lewat 5 kotak. **[usulan]**
 - Pemain mengatur posisinya sendiri dengan lompatan katana. **[j]**
 
@@ -86,8 +105,8 @@ Low Shot, Charge Sweep, dan Soul Wave harus dilompati. Di hutan, jebakan gantung
 
 - Giliran pertama hanya mengisi satu nilai, lalu bertahap bebas. Bantuan kembali setelah dua giliran tanpa kena. **[usulan]**
 - Mudah: lintasan terlihat saat mengisi. Normal: hanya tanda x₁ dan x₂. Sulit: tanpa tanda, kotak tubuh tersembunyi. **[usulan]** Di versi selain uji coba, hitbox tersembunyi di semua tingkat. **[j]**
-- Di Sulit, ketiga senjata harus bisa dipakai di level mana pun. **[j]**
+- Permainan pertama: Level 1 dan 2 hanya katana, crossbow didapat setelah Level 2, staff setelah Level 3. Saat main ulang atau di Sulit, senjata yang sudah terbuka bisa dipakai di level mana pun. Satu senjata boleh lebih sulit di level tertentu. **[j]**
 
 ## Belum dirancang
 
-Level 3 dan 4 dengan aturan ini, urutan mendapat senjata, cerita, lobby, dan suara. Bahan dari game sebelumnya bisa dipakai lagi bila j menginginkannya.
+Lobby dan suara. (Level 4 sudah ada di versi coba, lihat `docs/keputusan.md`.) Bahan dari game sebelumnya bisa dipakai lagi bila j menginginkannya.

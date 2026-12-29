@@ -1,64 +1,101 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><title>Lengkara: versi uji coba Level 1 dan 2</title>
-<meta name="claude:search" content="Purwarupa pertarungan bebas untuk belajar fungsi kuadrat: latihan bersama Nenek Parabela, Goblin Archer, Goblin Petarung, dan Goblin Shaman di Level 1, lalu Dire Wolf, Moon Guard, dan Werewolf King di Level 2. Pemain memilih katana, crossbow, atau staff, menyusun persamaan bentuk akar atau bentuk puncak, lalu mengenai bayangan musuh di titik kontak. Arena piksel halaman rumah, hutan goblin, dan kastil malam, dengan daftar hitbox tiap pose dan aturan rancangannya.">
+<html lang="id"><head><meta charset="utf-8"><title>Lengkara: versi coba Level 4</title>
+<meta name="claude:search" content="Purwarupa pertarungan bebas untuk belajar fungsi kuadrat: latihan bersama Nenek Parabela, Goblin Archer, Goblin Petarung, dan Goblin Shaman di Level 1, lalu Dire Wolf, Moon Guard, dan Werewolf King di Level 2, serta Mountain Hawk, Griffin, dan Mountain Wyvern di Level 3, dan tiga gema serta Ren di kawah gunung berapi Level 4 dengan skala sumbu yang berubah. Pemain memilih katana, crossbow, atau staff, menyusun persamaan bentuk akar atau bentuk puncak, lalu mengenai bayangan musuh di titik kontak. Arena piksel halaman rumah, hutan goblin, kastil malam, dan gunung bersalju dengan bukit batu dan batu melayang. Nilai a positif membuka serangan lewat bawah tanah. Boss yang kena titik lemahnya marah dan menggeser pendekar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="gaya.css"></head><body>
 <section id="duel" data-mode="buka" aria-label="Pertarungan">
   <div id="arena"><canvas id="cv" role="img" aria-label="Arena dengan grid, pendekar, musuh, bayangan sasaran, dan daerah bahaya"></canvas>
+    <div id="combo" role="group" aria-label="Combo" hidden></div>
+    <div id="judul"><img src="sprite/nameplate.png" alt="Lengkara: Duel Parabola" width="347" height="182"><button type="button" id="keMenu" class="utama">Main</button></div>
     <div id="layar">
       <h1>Lengkara</h1>
       <p id="layarTeks">Kenai <b class="biru">bayangan</b> musuh: di situlah ia berada saat seranganmu tiba. <b class="kuning">Titik lemah</b> menghentikan serangannya. Dengan katana, kamu juga bisa menebas dari <b class="hijau">daerah hijau</b>. Jangan berakhir di <b class="merah">daerah merah</b>.</p>
       <div id="awal" role="group" aria-label="Mulai melawan"></div>
+      <div class="baris" id="permainan" role="group" aria-label="Permainan"></div><p id="ketMain"></p>
       <div class="baris" id="tingkat" role="group" aria-label="Tingkat"></div>
+      <div class="baris" id="bentukSoal" role="group" aria-label="Bentuk soal"></div><p id="ketBentuk"></p>
       <div class="baris"><button type="button" id="mulai" class="utama">Mulai</button><button type="button" id="mulai2" hidden>Mulai dari awal</button></div>
     </div>
   </div>
+  <div id="cerita" role="group" aria-label="Percakapan"><span id="tempat"></span><button type="button" id="lewatiCerita">Lewati</button><button type="button" id="lanjut"><span id="potret"></span><span id="tulisan"><b id="namaTokoh"></b><span id="ucapan" aria-live="polite"></span></span><i id="panahLanjut"></i></button></div>
   <div id="panel">
-    <div id="kiri"><p id="kata" role="status"></p><div id="rumus"></div><p id="sederhana"></p></div>
+    <div id="kiri"><p id="kata" role="status"></p><div id="rumus"></div><div id="hasil"><p id="sederhana"></p><button type="button" id="lihat" hidden></button></div></div>
     <div id="kanan"><div id="tombol"></div><div id="aksi"></div></div>
   </div>
 </section>
 <main>
-  <h2>Level 1: belajar, lalu tiga lawan</h2>
+  <h2>Level 1: halaman Nenek dan Hutan Perbatasan</h2>
   <ol>
     <li><b>Latihan Nenek Parabela</b> dengan boneka jerami: membaca lantai angka, mengisi dua akar, menghitung <i class="v">a</i> dari satu titik, lalu satu serangan utuh dengan katana. Tanpa damage dan tanpa batas waktu, dan bisa dilewati.</li>
     <li><b>Goblin Archer</b> di halaman Nenek. Damagenya kecil dan pendekar tidak bisa tumbang.</li>
     <li><b>Goblin Petarung</b> di hutan. Jebakan kayu gantung membatasi tinggi lompatan: lintasan harus lewat di bawah garis putus-putus.</li>
     <li><b>Goblin Shaman</b> dengan dua fase. Pada HP <span id="nMurka"></span> ia terbang, jadi tidak ada daerah hijau di bawahnya.</li>
   </ol>
-  <p>Di Mudah dan Normal, Level 1 hanya memakai katana. Di Sulit ketiga senjata tersedia. Tombol "Tanya Nenek" menunjukkan langkah berikutnya tanpa menyebut jawabannya.</p>
-  <h2>Level 2: tiga lawan berurutan</h2>
+  <p>Di permainan pertama, Level 1 dan 2 hanya memakai katana. Crossbow didapat setelah Level 2 dan staff setelah Level 3. Saat main ulang atau di Sulit, senjata yang sudah terbuka bisa dipakai di semua level. Tombol "Tanya Nenek" menunjukkan langkah berikutnya tanpa menyebut jawabannya.</p>
+  <h2>Level 2: Reruntuhan di Tebing</h2>
   <ol>
     <li><b>Dire Wolf</b> gesit dan rendah. Titik lemahnya kalung di dadanya.</li>
     <li><b>Moon Guard</b> membawa perisai. Serangan yang menyentuh kotak biru perisai lebih dulu tertahan tanpa damage. Titik lemahnya pelindung bahu di belakang perisai, jadi lintasannya perlu lewat di atas perisai.</li>
     <li><b>Werewolf King</b> dengan dua fase.</li>
   </ol>
-  <p>HP pendekar kembali penuh setiap lawan baru datang. Crystal ULTIMATE dan tenaga Charge tetap terbawa. Bila tumbang, pertarungan diulang dari lawan itu. Di layar awal kamu bisa langsung memilih lawannya.</p>
+  <h2>Level 3: Vertex Mount</h2>
+  <ol>
+    <li><b>Mountain Hawk</b> selalu terbang. Sambarannya parabola yang terbuka ke atas, dan ia suka berlindung di balik batu melayang.</li>
+    <li><b>Griffin</b> bertarung di lantai. Angin sayapnya tidak melukai, tetapi menghempaskan pendekar.</li>
+    <li><b>Mountain Wyvern</b> dengan dua fase. Ia menumbuhkan bukit yang harus dilewati di atasnya, lalu mengudara pada HP <span id="nBadai"></span>.</li>
+  </ol>
+  <p>Level 3 dan Gema Wyvern adalah <b>tebing tinggi yang dipisahkan jurang</b>. Tinggi tebingnya 0 sampai 3, dan letaknya berubah tiap dua giliran. Dengan katana, lintasan yang berakhir di jurang mengurangi HP, lalu pendekar kembali ke tebing berangkatnya. Kaki pendekar tidak lagi di <i class="v">y</i> = 0, jadi bukan akar. Karena itu katana dan crossbow juga memakai bentuk puncak: siswa memilih titik puncak, lalu memasukkan letak kakinya untuk mencari <i class="v">a</i>. Nilai <i class="v">a</i> yang keliru membuat lintasannya tidak melewati kaki, sehingga serangan belum berangkat dan giliran tidak hilang. Dengan katana, pendekar juga boleh mendarat di atas batu.</p>
+  <p>Batu dan bukit menghalangi semua senjata, jadi lintasan perlu diperiksa di dua tempat: di batunya dan di titik lemahnya. Serangan lewat bawah tanah lolos di bawah bukit. Di permainan pertama, Level 3 memakai katana dan crossbow. Staff of Vertex baru dipegang untuk serangan terakhir: satu soal tentang titik puncak, tanpa bahaya dan tanpa batas waktu.</p>
+  <h2>Level 4: Kawah Mahkota</h2>
+  <ol>
+    <li><b>Gema Goblin Shaman</b>, <b>Gema Werewolf King</b>, dan <b>Gema Mountain Wyvern</b>: ingatan ketiga boss di dalam crystal. Serangan dan reaksi marahnya sama, jadi yang baru hanya cara membaca dan menulis persamaannya.</li>
+    <li><b>Ren</b> dengan tiga wujud. Sebagai ksatria ia bertarung di platform utuh. Sebagai naga ia memecah platform dan mengangkat titik asal (Axis Lift), jadi kaki pendekar berada di <i class="v">y</i> negatif. Sebagai naga berserk ia menelan Origin Stone: ia sendiri menjadi titik (0, 0), badannya kebal, dan titik lemahnya retakan di sayap.</li>
+    <li><b>Skyfall</b>: Ren jatuh ke arah lava. Siswa menyusun satu lompatan yang melewatinya lalu mendarat di pulau seberang. Tanpa damage dan tanpa batas waktu.</li>
+  </ol>
+  <p>Semua persamaan di Level 4 ditulis dalam <b>bentuk umum</b> <i class="v">y</i> = <i class="v">a</i><i class="v">x</i><sup>2</sup> + <i class="v">b</i><i class="v">x</i> + <i class="v">c</i>. Di Mudah siswa menulis bentuk akar atau bentuk puncaknya dulu, lalu menjabarkannya. <b>Skala sumbu diacak setiap giliran</b>: satu kotak bernilai 1, 2, 3, 4, atau 5 satuan, terpisah untuk arah mendatar dan tegak, jadi siswa membaca angka di sumbu, bukan menghitung kotak. Senjata yang sedang dipegang dan paling sedikit satu senjata lain selalu punya jawaban yang wajar ditulis; <i class="v">a</i> boleh berupa pecahan.</p>
+  <p>Melawan Gema Shaman dan dua wujud naga Ren, lantainya lava dengan pulau yang bergeser tiap giliran. Dengan katana, akar kedua harus jatuh di pulau. Bila tidak, pendekar kehilangan HP lalu kembali ke pulau berangkatnya. Melawan Gema Werewolf dan Ren ksatria, platformnya utuh. Ketiga senjata bisa dipakai sejak awal Level 4.</p>
+  <p>Setiap lawan punya percakapan pendek sebelum dan sesudah bertarung. Percakapan hanya tampil sekali, tidak diulang setelah tumbang, tidak tampil di main ulang, dan bisa dilewati (tombol Lewati atau Esc). Di akhir Level 2 crossbow raja dimurnikan dengan membaca dua akar.</p>
+  <p>HP pendekar kembali penuh setiap lawan baru datang. Isi combo dan tenaga Charge tetap terbawa. Bila tumbang, pertarungan diulang dari lawan itu. Di layar awal kamu bisa langsung memilih lawannya.</p>
   <h2>Satu giliran</h2>
   <ol id="alur">
     <li><b>Musuh menunjukkan rencananya.</b> Bayangan biru, titik lemah kuning, dan daerah bahaya merah tampil sebelum siswa menjawab.</li>
-    <li><b>Siswa memilih senjata</b> dari ikon gear. Di Level 2, giliran pertama memakai katana, dan giliran berikutnya memakai senjata terakhir.</li>
-    <li><b>Siswa mengisi persamaannya:</b> a, x₁, dan x₂ untuk katana dan crossbow, atau a, xₚ, dan yₚ untuk staff, lalu menekan Serang, ULTIMATE, atau Charge. Semua lintasan yang kena diterima.</li>
+    <li><b>Siswa memilih senjata</b> dari ikon gear. Giliran pertama memakai katana, dan giliran berikutnya memakai senjata terakhir.</li>
+    <li><b>Siswa mengisi persamaannya:</b> a, x₁, dan x₂ untuk katana dan crossbow, atau a, xₚ, dan yₚ untuk staff dan semua senjata di Level 3, lalu menekan Serang, ULTIMATE, atau Charge. Semua lintasan yang kena diterima.</li>
     <li><b>Keduanya bergerak bersamaan.</b> Waktu berangkatnya diatur supaya musuh dan serangan tiba di bayangan pada saat yang sama.</li>
     <li><b>Musuh selalu mengincar tempat pendekar berdiri.</b> Bila giliran berakhir di daerah merah, dua soal menghindar muncul. Jawaban yang salah membuat pendekar kena damage dan terpental.</li>
-    <li><b>Sapuan lantai harus dilompati.</b> Low Shot, Charge Sweep, Soul Wave, Wild Dash, Half-Moon Wave, Hunter's Mark, dan Crescent Claw hanya lolos dengan lompatan katana atau Charge setinggi 1 kotak. Crossbow dan staff tetap bisa menembak, tetapi pasti kena dan terpental.</li>
+    <li><b>Sapuan lantai harus dilompati.</b> Low Shot, Charge Sweep, Soul Wave, Wild Dash, Half-Moon Wave, Hunter's Mark, Crescent Claw, Talon Rush, Wing Gust, dan Summit Tremor hanya lolos dengan lompatan katana atau Charge setinggi 1 kotak. Crossbow dan staff tetap bisa menembak, tetapi pasti kena dan terpental.</li>
     <li><b>Tebas.</b> Setiap kali katana mendarat di daerah hijau, tiga soal hitung cepat muncul, satu tebasan tiap jawaban benar. Ini berlaku juga setelah serangannya mengenai musuh di udara.</li>
   </ol>
   <h2>Cek poin</h2>
   <p id="cek"></p>
   <h2>Tiga senjata, dua bentuk persamaan</h2>
   <div id="senjataTabel"></div>
-  <p>Katana dan crossbow memakai <i class="v">y</i> = <i class="v">a</i>(<i class="v">x</i> − <i class="v">x</i><sub>1</sub>)(<i class="v">x</i> − <i class="v">x</i><sub>2</sub>). Staff memakai <i class="v">y</i> = <i class="v">a</i>(<i class="v">x</i> − <i class="v">x</i><sub>p</sub>)<sup>2</sup> + <i class="v">y</i><sub>p</sub>, dan lintasannya perlu melewati ORB, tempat kristalnya melayang: 1 kotak di depan dan 1 kotak di atas kaki pendekar. Setelah titik puncaknya dipilih, hanya ada satu nilai <i class="v">a</i> yang melewati ORB. Bila tidak lewat, ORB terbentuk di akar persamaannya, di sisi pendekar, dan damagenya tinggal <span id="nOrb"></span>, termasuk tambahan Charge dan ULTIMATE. Garis merah menunjukkan selisihnya. Persamaan yang tidak punya dua akar belum bisa ditembakkan, dan giliran tidak hilang. ORB menyala dan mengikuti pendekar selama ada tenaga Charge.</p>
-  <p>Setelah ketiga senjata pernah kena, ULTIMATE terbuka (+<span id="nUlt"></span> damage).</p>
+  <p>Di Level 1 dan 2, katana dan crossbow memakai <i class="v">y</i> = <i class="v">a</i>(<i class="v">x</i> − <i class="v">x</i><sub>1</sub>)(<i class="v">x</i> − <i class="v">x</i><sub>2</sub>). Staff, dan semua senjata di Level 3, memakai <i class="v">y</i> = <i class="v">a</i>(<i class="v">x</i> − <i class="v">x</i><sub>p</sub>)<sup>2</sup> + <i class="v">y</i><sub>p</sub>. Lintasan staff perlu melewati ORB, tempat kristalnya melayang: 1 kotak di depan dan 1 kotak di atas kaki pendekar. Setelah titik puncaknya dipilih, hanya ada satu nilai <i class="v">a</i> yang melewati ORB. Bila tidak lewat, ORB terbentuk di akar persamaannya, di sisi pendekar, dan damagenya tinggal <span id="nOrb"></span>, termasuk tambahan Charge dan ULTIMATE. Garis merah menunjukkan selisihnya. Persamaan yang tidak punya dua akar belum bisa ditembakkan, dan giliran tidak hilang. ORB menyala dan mengikuti pendekar selama ada tenaga Charge.</p>
+  <h2>Grafik di tingkat Mudah</h2>
+  <p>Lintasan tergambar langsung saat diisi di <span class="nLangsung"></span> giliran pertama melawan tiap musuh. Sesudahnya siswa menghitung dulu, lalu memeriksa dengan tombol "Lihat lintasan", <span class="nLihat"></span> kali tiap giliran. Mengganti angka menyembunyikan grafiknya lagi. Setelah dua giliran beruntun tanpa kena, grafik langsung kembali.</p>
+  <h2>Mode bentuk umum</h2>
+  <p>Di layar awal, "Bentuk umum" membuat ketiga senjata memakai <i class="v">y</i> = <i class="v">ax</i><sup>2</sup> + <i class="v">bx</i> + <i class="v">c</i>. Di Mudah siswa menulis bentuk akar atau bentuk puncaknya dulu, lalu menjabarkannya. Penjabaran yang keliru tidak menghabiskan giliran, dan jenis kekeliruannya disebut. Normal dan Sulit langsung mengisi <i class="v">a</i>, <i class="v">b</i>, dan <i class="v">c</i>. Damage, combo, dan serangan lewat bawah tanah tidak berubah. Latihan Nenek tetap memakai bentuk akar.</p>
+  <h2>Combo</h2>
+  <p><span class="nCombo"></span> slot di kiri atas arena terisi bila siswa mengenai <b class="kuning">titik lemah</b> dengan bentuk lintasan yang belum ada di sana. Bentuk ditentukan nilai <i class="v">a</i> dan jarak kedua akarnya (di Level 3: jarak titik puncak dari tempat berangkat), jadi lintasan yang hanya digeser atau dibalik arahnya tetap dianggap sama. Tiga tebasan yang semuanya benar menambah 1 slot sebagai hadiah (tanda silang). Kena tubuh dan meleset tidak mengisi dan tidak mengurangi combo.</p>
+  <p>Combo yang penuh membuka ULTIMATE (+<span id="nUlt"></span> damage) mulai Level 2, setelah Curve Crystal didapat. Di Level 1 combo dipakai untuk serangan bawah tanah. ULTIMATE yang mengenai titik lemah atau tubuh juga membatalkan serangan musuh. ULTIMATE bisa memakai <i class="v">a</i> negatif maupun positif. Slot kosong lagi setelah ULTIMATE kena, dan tetap terisi bila ULTIMATE meleset.</p>
+  <h2>Serangan lewat bawah tanah: <i class="v">a</i> positif</h2>
+  <p>Bila <i class="v">a</i> &gt; 0 dan combo berisi <span class="nLembah"></span> slot atau lebih, serangannya masuk ke tanah. Slot tertua terpakai (<span class="nLembah"></span> slot) saat serangan itu kena, dan tetap tersimpan bila meleset. Serangan ini tidak mengisi combo. Pendekar tetap di tempatnya, jadi serangan musuh masih harus dihindari. Titik terendahnya boleh sedalam apa pun. Damagenya penuh bila 0 &lt; <i class="v">a</i> ≤ <span id="nPenuh"></span> untuk katana dan crossbow, atau 0 &lt; <i class="v">a</i> ≤ <span id="nPenuhS"></span> untuk staff. Di atas itu damagenya mengecil sebanding: <i class="v">a</i> dua kali batasnya memberi setengah, paling kecil <span id="nSisa"></span>%.</p>
+  <div id="lembahTabel"></div>
   <h2>Serangan tiap musuh</h2>
-  <p>Tiap serangan hanya berisi tempat musuh, titik lemah, dan daerah bahaya. Arenanya datar, dan hanya hutan goblin yang punya jebakan gantung, dari <i class="v">x</i> = −12 sampai 12, dan tampilannya bergeser mengikuti pertarungan. Origin Stone menandai (0, 0). Siswa bebas bertarung jauh darinya, tetapi angkanya membesar, jadi satu peringatan muncul saat ia pertama kali lebih dari 5 kotak dari sana. Serangan musuh tidak melemparnya lebih jauh dari batas itu; hanya lompatannya sendiri yang bisa. Tidak ada soal atau pengecoh yang ditulis.</p>
+  <p>Tiap serangan hanya berisi tempat musuh, titik lemah, dan daerah bahaya. Lantai Level 1 dan 2 datar, sedangkan Level 3 bertingkat. Hutan goblin punya jebakan gantung, dan Vertex Mount punya bukit serta batu melayang. Arena terbentang dari <i class="v">x</i> = −12 sampai 12, dan tampilannya bergeser mengikuti pertarungan. Origin Stone menandai (0, 0). Siswa bebas bertarung jauh darinya, tetapi angkanya membesar, jadi satu peringatan muncul saat ia pertama kali lebih dari 5 kotak dari sana. Serangan musuh tidak melemparnya lebih jauh dari batas itu; hanya lompatannya sendiri yang bisa. Tidak ada soal atau pengecoh yang ditulis.</p>
   <div id="seranganTabel"></div>
+  <h2>Boss marah</h2>
+  <p>Setiap kali <b class="kuning">titik lemah</b> boss kena, ia marah dan menggeser pendekar. Gesernya selalu bilangan bulat, tidak memberi damage, dan selesai sebelum siswa menulis persamaan berikutnya. Tujuannya supaya persamaan dengan akar yang sama tidak dipakai berulang kali: tempat barunya dipilih supaya akar yang tadi tidak bisa dipakai lagi dari sana. Seperti terpental, pendekar tidak dibawa menjauh lebih dari 5 kotak dari Origin Stone; bila tidak ada tempat, boss berpindah sisi dulu. Musuh kecil tidak marah, dan boss tidak marah saat berganti fase atau tumbang.</p>
+  <div id="marahTabel"></div>
+  <h2>Bentuk tiap serangan</h2>
+  <p>Setiap serangan punya tiga sampai lima bentuk. Bentuk berikutnya acak, tetapi yang bisa dikenai lintasan yang sama lebih jarang muncul. Pilihannya tidak bergantung pada jawaban siswa, dan bayangannya selalu terlihat sebelum siswa menulis persamaan. Saat raja berpura-pura menerjang, bayangan baru muncul sesudah gerak pura-puranya selesai.</p>
+  <div id="bentukTabel"></div>
   <h2>Hitbox tiap pose</h2>
-  <p><b class="hijau">Hijau</b> adalah tubuh. <b class="kuning">Kuning</b> adalah titik lemah: kepala Goblin Archer, wajah Goblin Petarung, permata mahkota Goblin Shaman, kalung Dire Wolf, bahu belakang Moon Guard, lalu wajah Werewolf King selama memegang crossbow dan permata di cakarnya. <b class="biru">Biru</b> adalah perisai yang menahan serangan. Jubah, rambut, dan crossbow tidak dihitung.</p>
+  <p><b class="hijau">Hijau</b> adalah tubuh. <b class="kuning">Kuning</b> adalah titik lemah: kepala Goblin Archer, wajah Goblin Petarung, permata mahkota Goblin Shaman, kalung Dire Wolf, bahu belakang Moon Guard, wajah Werewolf King selama memegang crossbow dan permata di cakarnya, dada Mountain Hawk dan Griffin, lalu retakan di bahu Mountain Wyvern. <b class="biru">Biru</b> adalah perisai yang menahan serangan. Jubah, rambut, dan crossbow tidak dihitung.</p>
   <div id="pose"></div>
   <h2>Hasil uji komputer</h2>
   <div id="uji"></div>
 </main>
-<script src="hitbox-raja.js"></script><script src="hitbox-level1.js"></script><script src="aturan.js"></script><script src="gambar.js"></script><script src="arena-level1.js"></script><script src="proyektil-vertex.js"></script><script src="latihan.js"></script><script src="duel.js"></script><script src="penjelasan.js"></script>
+<script src="layar-penuh.js"></script><script src="kemajuan.js"></script><script src="hitbox-raja.js"></script><script src="hitbox-level1.js"></script><script src="hitbox-level3.js"></script><script src="hitbox-level4.js"></script><script src="aturan.js"></script><script src="gambar.js"></script><script src="arena-level1.js"></script><script src="proyektil-vertex.js"></script><script src="lembah.js"></script><script src="latihan.js"></script><script src="cerita.js"></script><script src="umum.js"></script><script src="marah.js"></script><script src="gunung.js"></script><script src="kawah.js"></script><script src="tempo.js"></script><script src="tebas.js"></script><script src="duel.js"></script><script src="ultimate.js"></script><script src="penjelasan.js"></script><script src="sambung.js"></script>
 </body></html>

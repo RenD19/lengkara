@@ -224,3 +224,512 @@ Permintaan j: "Masukkan level 1 ke versi uji coba. Termasuk tutorial nenek". Has
 | Perangkat | Layar awal perlu dicek di 360×670 | Muat tanpa gulir di 360×670, 820×1080, 1366×700; di 360×560 teks pembuka disembunyikan supaya tombol Mulai terlihat | ⏳ vivo Y21, Smartboard |
 
 HP Archer mula-mula 60: siswa kuat menang dalam 1,2 giliran sehingga soal terpandu kedua tidak pernah muncul. Dinaikkan ke 100, dan Petarung dari 90 ke 120.
+
+## Versi coba 2026-12-28: variasi bentuk serangan (belum terbit)
+
+Permintaan j: "Bagaimana jika bentuk serangan dari musuh yang diberi variasi?", lalu "Rancang dan uji". Damage tidak diubah. Tiap serangan Level 1 dan 2 punya 3 atau 4 bentuk. Angka di bawah dari simulasi tingkat Normal, bukan dari siswa.
+
+Siswa pengulang = selalu memakai satu lintasan terbaik melawan lawan itu, ditulis tanpa salah (500 pertarungan, katana). "Kena lagi" = setelah kena titik lemah, lintasan yang sama kena titik lemah lagi di giliran berikutnya.
+
+| Lawan | Giliran, dulu | Giliran, variasi | Kena lagi, dulu | Kena lagi, variasi |
+|---|---|---|---|---|
+| Goblin Archer | 2,2 | 4,0 | 84% | 24% |
+| Goblin Petarung | 4,6 | 6,0 | 50% | 0% |
+| Goblin Shaman | 9,2 | 13,7 | 25% | 14% |
+| Dire Wolf | 3,5 | 3,9 | 100% | 66% |
+| Moon Guard | 3,0 | 5,9 | 100% | 2% |
+| Werewolf King | 16,6 | 21,8 | 43% | 35% |
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Lintasan lama meleset, jadi persamaan perlu dihitung ulang | Berlaku di lima lawan; di Dire Wolf hanya sedikit, karena dua dari tiga serangannya rendah (y = 0,75) | ⚠️ simulasi |
+| Siswa lemah 1 sampai 3 giliran lebih lama | Paling banyak 1,2 giliran lebih lama (katana saja melawan raja, 21,1 menjadi 22,3; 600 pertarungan). Melawan raja dengan berganti senjata, tumbang rata-rata 0,19 menjadi 0,36 kali; katana saja 1,42 menjadi 1,99 | ❌ giliran meleset (lebih ringan), ⚠️ tumbang naik |
+| Siswa kuat hampir sama | Selisih paling banyak 0,3 giliran untuk katana dan berganti senjata | ✅ simulasi |
+| Ada senjata yang jadi terlalu lemah | Siswa lemah yang hanya memakai crossbow melawan Moon Guard: 11,2 menjadi 12,8 giliran. Senjata lain hampir sama | ⚠️ |
+| Bayangan jauh atau tinggi keluar layar | 78 bentuk muat di 1366×700, 820×1080, dan 360×670 saat pendekar di x = −2 | ✅ |
+| Serangan dan musuh tetap bertemu di bayangan | 3.068 situasi, 0 tidak selaras; soal terpandu selalu ada | ✅ |
+| Beban kognitif naik sedikit, motivasi naik | Perlu siswa | ⏳ |
+
+Pelajaran: mengacak bentuk saja sudah menolong. Memilih bentuk dengan urutan tetap membuat pola yang bisa dimanfaatkan, jadi pilihannya tetap acak dan hanya diberatkan. Siswa dengan dua lintasan yang dipilih tepat masih cepat, dan itu wajar karena ia membaca letak titik lemahnya.
+
+## Combo 4 slot dari bentuk lintasan berbeda (2026-12-28, versi coba terpisah)
+
+j memilih memasangnya, termasuk di Level 1, lalu menyetujui 4 slot supaya serangan a > 0 bisa memakai setengahnya. Kajian awal memakai 3 slot dan ULTIMATE 30. Dengan 4 slot, ULTIMATE kembali 40 supaya lama Level 2 tidak berubah.
+
+Giliran untuk tiga lawan, kuat / sedang / lemah (simulasi, 400 permainan; pengulang 100 sampai 200):
+
+| Aturan | Level 1 | Level 2 |
+|---|---|---|
+| Tanpa combo | 12,0 / 17,5 / 26,6 | 13,0 / 17,1 / 25,4 |
+| Syarat lama: 3 senjata, ULTIMATE 40 | 11,9 / 17,4 / 26,2 | 11,5 / 14,9 / 22,6 |
+| 4 slot, ULTIMATE 40 (sempat terpasang, lihat 3 slot di bawah) | 10,9 / 15,5 / 23,6 | 11,8 / 15,1 / 22,6 |
+| 4 slot, ULTIMATE 30 | 10,9 / 16,1 / 24,0 | 12,0 / 15,3 / 23,2 |
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Pengulang satu lintasan tidak mendapat hadiah | 0 ULTIMATE di kedua level; tetap menang dalam 23 dan 28 giliran | sesuai simulasi |
+| Siswa lemah terbantu di Level 1 | 26,6 menjadi 23,6 giliran, 1,1 ULTIMATE per level | sesuai simulasi |
+| Slot sempit di ponsel | Muat di 360x670, juga di 820x1080 dan 1366x700; menutupi angka 8 dan 9 di sumbu y ponsel | sesuai, vivo Y21 belum |
+| Siswa mengerti kenapa slot tidak terisi | Pesan dan slot merah muncul; pemahaman belum terukur | menunggu siswa |
+| Pemahaman konsep dan motivasi naik | Belum terukur | menunggu siswa |
+
+Layar akhir kini menulis banyak bentuk berbeda dan ULTIMATE yang dipakai; giliran ULTIMATE pertama tersimpan di REKAP. Skrip: `skrip/combo.js`, `skrip/uji-combo.js`.
+
+### Kembali ke 3 slot (2026-12-28)
+
+j: "Ganti cost nya menjadi 1 charge combo saja. Combo tetap max 3". ULTIMATE menjadi 30, seperti di kartu yang dipilih j. Ini menggantikan 4 slot di atas; tampilan dan aturan pengisiannya sama. Simulasi (400 permainan): Level 1 10,1 / 15,2 / 23,0 giliran, Level 2 11,4 / 14,9 / 22,4 untuk siswa kuat / sedang / lemah. Pengulang satu lintasan tetap 0 ULTIMATE. Biaya 1 slot untuk serangan a > 0 belum ikut disimulasikan.
+
+## Serangan lewat bawah tanah, a > 0 (2026-12-28, versi coba terpisah)
+
+Giliran untuk tiga lawan, kuat / sedang / lemah (simulasi, 120 permainan, combo 3, ULTIMATE 30, +10, biaya 1 slot):
+
+| Siswa memakai a > 0 | Level 1 | Level 2 |
+|---|---|---|
+| Tidak pernah | 10,1 / 14,9 / 22,4 | 11,4 / 15,1 / 22,3 |
+| Bila lebih baik daripada menabung | 10,1 / 14,2 / 19,9 | 10,8 / 14,8 / 21,3 |
+| Setiap kali lebih baik daripada serangan biasa | 10,5 / 13,9 / 20,6 | 11,1 / 15,1 / 21,7 |
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| a besar selalu menang | Tidak: satu bentuk mengenai titik lemah di 26 sampai 56% situasi per kelompok lawan (dengan batas −6; lihat bagian berikut) | sesuai saat itu |
+| Terlalu menguntungkan dibanding ULTIMATE | Selisihnya paling banyak 1 giliran untuk siswa kuat dan sedang, 2,5 untuk siswa lemah di Level 1 | sesuai simulasi |
+| Siswa kuat lebih diuntungkan | Terbalik: siswa lemah Level 1 paling terbantu, karena 1 slot lebih mudah dicapai daripada 3 | meleset |
+| Siswa lemah di Level 2 | Tumbang 0,31 menjadi 0,47 per permainan; kemungkinan karena pendekar tidak berpindah | pantau |
+| Tiap situasi punya jawaban | Katana dan crossbow 1.590 dari 1.590; staff 1.352, dengan titik puncak di x bulat saja | batasan |
+| Musuh dan serangan bertemu di bayangan | 0 kontak tidak selaras | sesuai |
+| Ruang untuk y negatif | Muat di 1366x700, 360x670, 820x1080; sekitar 30 ms per frame dengan CPU 6x lebih lambat saat arena mengecil | vivo Y21 belum |
+| a positif ditulis tanpa sengaja | Tombol berganti nama dan slot berwarna biru sebelum menyerang; belum terukur | menunggu siswa |
+| Pemahaman konsep dan motivasi naik | Belum terukur | menunggu siswa |
+
+### Batas titik terendah dihapus (2026-12-28)
+
+j: "Titik terendah paling dalam tidak perlu diatur." Akibatnya a besar hampir tegak lurus: bila akar kedua tepat di bawah titik lemah (dibulatkan ke setengah), siswa tidak perlu menghitung a.
+
+| Akar kedua di bawah titik lemah | Katana kena | Crossbow kena |
+|---|---|---|
+| a terbesar yang boleh dengan batas −6 | 56% | 81% |
+| a = 4, tanpa batas | 92% | 73% |
+| a = 10, tanpa batas | 100% | 98% |
+| a = 99, tanpa batas | 100% | 100% |
+
+Jadi prediksi "a besar tidak selalu menang" tidak berlaku lagi. Yang membatasi sekarang adalah biaya 1 slot, dan slot hanya terisi oleh bentuk lintasan a < 0 yang berbeda. Simulasi siswa yang selalu menulis a = 10 (120 permainan): Level 1 10,0 / 14,0 / 20,6 giliran dan Level 2 11,2 / 15,1 / 21,4, dibanding 10,1 / 13,9 / 20,3 dan 11,0 / 14,7 / 21,9 dengan a biasa. Lama pertarungan praktis sama, tetapi latihan menghitung a pada giliran itu hilang. Pantau pada siswa: berapa sering a yang ditulis 4 atau lebih.
+
+1.912 situasi: 0 kontak tidak selaras. Halaman lolos di 1366x700, 360x670, dan 820x1080.
+
+### Interval damage penuh (2026-12-28)
+
+j: "Damagenya mengecil saat a makin besar.. Berikan interval untuk damage penuh". Terpasang: penuh bila 0 < a ≤ 1, di atasnya dikali 1/a, paling kecil 30% (`ATURAN.lembah.penuh`, `sisa`).
+
+Persen dari 1.912 situasi yang punya jawaban titik lemah di dalam interval (akar kelipatan setengah; staff puncak x bulat), dan persen yang kena bila a = batas dan akar kedua hanya ditaruh di bawah titik lemah:
+
+| Batas interval | Katana | Crossbow | Staff | Asal: katana | Asal: crossbow |
+|---|---|---|---|---|---|
+| 0,5 | 92% | 73% | 43% | 4% | 4% |
+| 1 (dipilih) | 100% | 92% | 49% | 35% | 20% |
+| 2 | 100% | 92% | 58% | 56% | 43% |
+| 4 | 100% | 98% | 72% | 92% | 73% |
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Menghitung a kembali perlu | Siswa yang selalu menulis a = 10: Level 1 10,1 / 15,0 / 23,5 dan Level 2 11,5 / 15,2 / 22,1 giliran; dengan a yang dihitung 10,1 / 14,2 / 21,0 dan 11,5 / 14,9 / 21,5 (120 permainan) | sesuai simulasi |
+| a besar di bawah serangan biasa | Katana a = 10 memberi 13 di titik lemah, serangan biasa 32 | sesuai |
+| Ada situasi tanpa jawaban di dalam interval | Katana 0%, crossbow 8%, staff 51%, karena a staff ditentukan oleh puncak dan kristal | staff perlu dipantau |
+| Tulisan terlalu penuh di ponsel | Muat di 360x670, 820x1080, dan 1366x700 | sesuai, vivo Y21 belum |
+
+Interval staff lalu dilebarkan sampai a ≤ 4 (j: "Setuju"), jadi 72% situasi punya jawaban damage penuh. Level 2 (120 permainan, kuat / sedang / lemah): 10,8 / 15,0 / 21,7 giliran, tanpa a > 0 11,4 / 14,9 / 22,3. Siswa lemah tumbang 0,44, tanpa a > 0 0,41.
+
+Skrip: `CURAM=10` di `skrip/combo.js`, `skrip/uji-lembah.js [id]`, `skrip/uji-lembah-halaman.js`, `skrip/combo.js` dengan `LEMBAH=1` atau `2`.
+
+## Versi coba gabungan: variasi, combo, dan a > 0 (2026-12-28)
+
+j: "Gabungkan". Simulasi giliran, siswa kuat / sedang / lemah, combo 3, a > 0 dipakai bila lebih baik daripada menabung (Level 1 200 permainan, raja 300):
+
+| Lawan | Tanpa variasi | Dengan variasi |
+|---|---|---|
+| Level 1, tiga lawan | 10,2 / 14,2 / 20,6 | 10,5 / 14,3 / 21,5 |
+| Werewolf King saja | 6,4 / 8,6 / 12,3 | 6,9 / 8,9 / 12,8 |
+| Tumbang melawan Werewolf King | 0,00 / 0,02 / 0,29 | 0,00 / 0,07 / 0,36 |
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Siswa lemah lebih sering tumbang melawan raja | 0,29 menjadi 0,36 per permainan | sesuai simulasi, pantau |
+| Lebih sering membaca titik lemah dan mengisi combo dengan bentuk baru | ULTIMATE melawan raja, siswa kuat 0,82 menjadi 1,13; siswa sedang dan lemah hampir sama | sebagian, menunggu siswa |
+
+3.068 situasi: 0 kontak tidak selaras. Jawaban titik lemah di dalam interval damage penuh: katana 100%, crossbow 87% (tanpa variasi 92%), staff 69% (tanpa variasi 72%).
+
+## Perubahan 2026-12-28: grafik terbatas di Mudah dan mode bentuk umum (versi coba terpisah)
+
+Permintaan j ada di [keputusan.md](keputusan.md). Pilihan ganda dibatalkan sebelum dipasang.
+
+| Prediksi (briefing) | Hasil (simulasi atau uji halaman) | Status |
+|---|---|---|
+| Menggeser angka tanpa menghitung tidak lagi menguntungkan | Siswa penggeser kena titik lemah 78% dalam 10 kali coba dengan grafik langsung, 31% dalam 2 kali lihat. Melawan Goblin Shaman (giliran sampai menang): grafik langsung 9,6, dibatasi 13,0, siswa yang menghitung (benar 60%) 10,5. Simulasi membatasi sejak giliran pertama | ✅ simulasi |
+| Siswa lemah lebih sering meleset saat grafik dibatasi | Belum diukur. Simulasi hanya menunjukkan penggeser butuh lebih banyak giliran (baris di atas) | ⏳ siswa |
+| Panel lebih tinggi di ponsel | Arena 360x670 turun dari 341 ke 308 px saat penjelasan tombol muncul; semua muat tanpa gulir | ✅ |
+| Bentuk umum: angka staff bisa rumit | a, b, c bulat tersedia di 67% (katana, Level 1) dan 88% (katana, Level 2) situasi, tetapi hanya 21% untuk staff. Pada 24% situasi staff, penyebut terkecilnya lebih dari 9 | ⚠️ |
+| Tiga pecahan sebaris di ponsel | Muat di 360x670 untuk ketiga senjata pada situasi yang diuji | ✅ |
+| Penilaian tidak berubah | 36.200 persamaan dinilai sama lewat a, b, c dan lewat bentuk senjatanya | ✅ |
+| Menjabarkan menguatkan pemahaman | Belum terukur | ⏳ siswa |
+
+Belum diuji: siswa, vivo Y21, Smartboard.
+
+## Perubahan 2026-12-28: boss marah setelah titik lemahnya kena (versi coba terpisah)
+
+Permintaan dan tujuan j ada di [keputusan.md](keputusan.md): mencegah persamaan dengan akar yang sama dipakai berulang kali. Angkanya di `ATURAN.marah`, aturannya di `dorongMarah()`.
+
+Persen serangan yang mengenai titik lemah dan akarnya masih bisa mengenai musuh lagi di giliran berikutnya, nilai a boleh diganti (`skrip/ulang-akar.js`, 1.740 giliran per sel):
+
+| Boss, senjata | Tanpa dorongan | Dorongan acak murni | Dorongan yang menghindari akar lama (dipasang) |
+|---|---|---|---|
+| Goblin Shaman, katana | 88 | 0 | 0 |
+| Goblin Shaman terbang, katana | 86 | 0,1 | 0 |
+| Werewolf King fase crossbow, katana / crossbow / staff | 81 / 29 / 16 | 16 / 0,9 / 0,3 | 2,3 / 0 / 0 |
+| Werewolf King fase cakar, katana / crossbow / staff | 91 / 67 / 53 | 26 / 6 / 2,5 | 1,8 / 0,5 / 0 |
+
+Tanpa dorongan, katana selalu berdiri di akar kedua, jadi persamaan yang sama bisa dipakai untuk melompat balik. Dorongan acak murni kadang mengembalikan pendekar ke salah satu akarnya, atau ke 1 kotak dari sana sehingga crossbow bisa memakainya. Sisa sekitar 2% terjadi bila semua tempat yang muat bermasalah.
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Membantu crossbow dan staff; katana sudah berpindah tiap lompatan | Meleset untuk katana: justru katana yang paling mudah mengulang akar (81 sampai 91%) | ❌ meleset, manfaatnya lebih besar |
+| Lama pertarungan dan tumbang hampir sama | Raja, siswa kuat / sedang / lemah yang berganti senjata: 7,4 / 9,7 / 14,7 menjadi 7,4 / 9,6 / 14,7 giliran. Hanya katana: 7,7 / 11,0 / 22,0 menjadi 7,7 / 11,0 / 21,7. Shaman berbeda paling banyak 0,2 giliran | ✅ simulasi |
+| Pendekar makin jauh dari Origin Stone | Hanya katana, siswa kuat: giliran di luar 5 kotak 22% menjadi 39% (raja) dan 19% menjadi 30% (shaman). Siswa sedang dan lemah tetap | ⚠️ sebagian |
+| Jeda animasi terasa lambat | 2,3 detik tiap boss marah | ⏳ siswa |
+| Terasa seperti hukuman | Belum terukur | ⏳ siswa |
+| Halaman berjalan | 145 kali marah di tiga ukuran layar: semua gesernya bilangan bulat sesuai aturan, HP pendekar tidak berubah, 0 galat | ✅ |
+
+Celah yang tersisa:
+
+- Persamaan yang lebih lama. Dengan katana melawan raja, salah satu dari 4 persamaan sebelumnya masih mengenai musuh persis sama di 44 sampai 46% giliran (tanpa dorongan 32 sampai 40%). Siswa perlu mengingat dan memilih yang cocok. Mengingat 5 persamaan, atau lebih sering memindahkan raja, tidak memperbaikinya.
+- Bentuk yang sama (a dan jarak akar) tetap bisa digeser ke akar baru. Itu tugas variasi serangan dan combo.
+- Jarak ke boss di giliran berikutnya ditentukan serangan berikutnya, bukan dorongan, jadi katana tidak dirugikan.
+
+Pelajaran: periksa juga akar kedua. Tempat mendarat adalah tempat berangkat yang sah untuk persamaan yang sama.
+
+Skrip: `skrip/ulang-akar.js`, `skrip/uji-marah.js`; `MARAH=0` pada `seimbang.js`, `combo.js`, dan `ulang-bentuk.js` mematikan dorongan. Belum diuji: siswa, vivo Y21, Smartboard.
+
+## Perubahan 2026-12-28: serangan tertunda dan serangan cepat (versi coba terpisah)
+
+Permintaan j ada di [keputusan.md](keputusan.md). Bentuknya di `SERANGAN.inti` (`tempo: 'tunda' | 'cepat'`), angkanya di `ATURAN.tempo`, tandanya di `halaman/tempo.js`.
+
+- Tertunda, 8 bentuk: Back Step, Ambush Leap, Grave Leap, Shield Bash, Moonfall, Moonlit Leap, Crimson Volley, Gem Crusher. Bayangan paling jauh 0,75 kotak dari tempat awal musuh.
+- Cepat, 8 bentuk: Cleaver Rush (2), Spirit Swoop (2), Moonlit Pounce (2), Wild Dash, Savage Lunge. Titik lemah 1 atau 2 kotak dari kaki pendekar. Jarak 1 hanya saat katana satu-satunya senjata, karena crossbow berangkat tepat di bawahnya dan staff tidak bisa berpuncak di sana.
+- Kedua bentuk cepat Cleaver Rush tanpa jebakan, karena tulisan batasnya menutupi titik lemah.
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Bayangan sangat dekat berisiko untuk siswa lemah | Terbalik. Bila a bergeser satu langkah atau akar kedua meleset 1 kotak, katana masih kena titik lemah 48% pada bentuk cepat, 24% pada tertunda, 23% pada bentuk biasa. Crossbow 65%, 23%, 44% | ❌ meleset: yang lebih sulit adalah tertunda dengan crossbow |
+| Selalu ada jawaban wajar | Bentuk senjata: paling sedikit 6 jawaban titik lemah untuk katana dan 5 untuk crossbow. Staff paling sedikit 4, termasuk puncak di tubuh, karena perisai Moon Guard menghalangi titik lemahnya | ✅ |
+| Bentuk umum tetap bisa dikerjakan | Penyebut sampai 4: katana paling sedikit 5, crossbow 4. Staff 0 di sebagian situasi, untuk semua serangan tertunda Level 2 | ⚠️ staff di bentuk umum |
+| Mengulang satu lintasan lebih sulit | Hanya katana, 300 pertarungan, lintasan terbaik (sebelum, sesudah): raja 22,6 dan 28,0 giliran, dua lintasan 11,8 dan 19,7. Moon Guard 5,8 dan 6,3. Dire Wolf tetap 3,9; Archer, Petarung, dan Shaman hampir sama | ✅ raja, sebagian kecil Moon Guard; ❌ lainnya |
+| Lama pertarungan hampir sama | Siswa kuat, sedang, lemah yang berganti senjata melawan raja: 7,4 / 9,7 / 14,9 menjadi 7,4 / 9,5 / 14,9 giliran. Tumbang siswa lemah 0,34 menjadi 0,33; hanya katana 1,92 menjadi 1,72; Shaman hanya katana 0,18 menjadi 0,24 | ✅ simulasi (500 pertarungan) |
+| Tanda terbaca di ponsel | 91 bentuk di 1366x700, 360x670, 820x1080: tidak ada yang keluar layar; permainan otomatis selesai 6 kali tanpa galat | ✅ halaman, ⏳ siswa |
+
+3.522 situasi: 0 kontak tidak selaras pada serangan yang berubah. Belum diuji: siswa, vivo Y21, Smartboard. Pantau: apakah siswa membaca tanda Tertunda dan Cepat, atau hanya melihat titik kuning.
+
+Skrip: `skrip/uji-tempo.js`.
+
+## Perubahan 2026-12-28: senjata terbuka bertahap (versi coba terpisah)
+
+Aturan j ada di [keputusan.md](keputusan.md). Datanya `ATURAN.buka`, aturannya `senjataBoleh()`. Briefing awal hanya membahas staff yang hilang dari Level 2; aturan crossbow datang saat perubahan sedang dikerjakan.
+
+Simulasi 500 pertarungan, siswa kuat / sedang / lemah:
+
+| Lawan | Permainan pertama, katana saja (giliran) | Main ulang, berganti senjata (giliran) | Tumbang siswa lemah |
+|---|---|---|---|
+| Dire Wolf | 2,2 / 3,1 / 4,6 | 2,3 / 3,1 / 4,3 | 0 dan 0 |
+| Moon Guard | 3,2 / 4,3 / 6,9 | 3,2 / 4,2 / 6,3 | 0 dan 0 |
+| Werewolf King | 7,7 / 10,9 / 20,9 | 7,4 / 9,6 / 14,6 | 1,65 dan 0,26 |
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Siswa lemah lebih sering tumbang melawan Werewolf King | 0,26 menjadi 1,65 kali per permainan, dan 43% lebih lama | ✅ simulasi, lebih berat dari dugaan |
+| Beban kognitif turun: satu rumus | Isian Level 2 hanya bentuk akar; menu senjata hilang | ⏳ siswa |
+| Layar ponsel lebih ringkas | Panel lebih ringkas, tetapi layar awal bertambah satu baris. Dua keterangan disembunyikan di layar selebar 400 px ke bawah supaya tombol Mulai terlihat di 360x670 | ✅ |
+
+Pembanding, BELUM dipasang: balasan raja 30 menjadi 20 atau 15 saat katana hanya mengenai tubuh. Siswa lemah 20,9 menjadi 18,5 atau 17,0 giliran, tumbang 1,65 menjadi 1,43 atau 1,35. Jadi balasan bukan penyebab utamanya.
+
+Simulasi tidak menghitung bantuan Tanya Nenek, yang sekarang ikut muncul di Level 2 selama hanya katana yang terbuka. Permainan otomatis Level 2 selesai 6 kali (permainan pertama dan main ulang, 3 ukuran layar) tanpa galat. Belum diuji: siswa, vivo Y21, Smartboard.
+
+## Perubahan 2026-12-28: Level 3 (versi coba terpisah)
+
+Permintaan j ada di [keputusan.md](keputusan.md), pilihan rancangannya di [usulan.md](usulan.md). Datanya di `aturan.js`, tampilannya di `halaman/gunung.js` dan `halaman/hitbox-level3.js`.
+
+Simulasi permainan pertama, katana dan crossbow bergantian, 400 pertarungan, siswa kuat / sedang / lemah:
+
+| Lawan | Giliran | Tumbang |
+|---|---|---|
+| Mountain Hawk | 3,3 / 4,2 / 5,8 | 0 / 0 / 0 |
+| Griffin | 4,1 / 4,8 / 6,4 | 0 / 0 / 0 |
+| Mountain Wyvern | 7,3 / 9,1 / 14,2 | 0 / 0,03 / 1,15 |
+
+Pembanding: Werewolf King di permainan pertama, siswa lemah 20,9 giliran dan tumbang 1,65. Main ulang dengan tiga senjata melawan Mountain Wyvern (300 pertarungan): 7,3 / 9,1 / 13,5 giliran, siswa lemah tumbang 0,12.
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Konsep menguat: sasaran tinggi, batu memaksa memeriksa y di x kedua | Batu menahan paling banyak 5% serangan di simulasi (Hawk dan Wyvern; Griffin 0%). Apakah siswa sungguh menghitung y di sana belum diketahui | ⏳ siswa |
+| Beban kognitif naik: crossbow baru dan batu datang bersamaan | Nenek mengenalkan crossbow, tukikan, platform, bukit, dan angin satu per satu saat pertama muncul | ⏳ siswa |
+| Hitung cepat berkurang | Siswa sedang mendapat 1,3 soal cepat per giliran melawan Griffin dan 0,3 melawan Hawk (tiga senjata) | ⚠️ benar untuk Hawk, tidak untuk Griffin |
+| Siswa lemah paling lama melawan Mountain Wyvern | 14,2 giliran dan tumbang 1,15, lebih ringan daripada Werewolf King karena sudah ada dua senjata. Dengan satu senjata saja: katana 29,3 giliran dan 2,9 tumbang; crossbow 19,7 dan 4,1 | ✅ simulasi |
+| Batu bisa menutup semua jawaban wajar | Setiap bentuk serangan, untuk kaki pendekar x = −5 sampai 5, punya jawaban titik lemah untuk katana dan crossbow. 1.864 situasi, 0 kontak tidak selaras | ✅ |
+| Satu lintasan bisa selalu kena | Katana a = −1/3 dengan jarak akar 6½ mengenai 85% situasi Mountain Wyvern. Mengulangnya kalah lama: Wyvern 26 giliran dan 3,9 tumbang, Griffin 6,3, Hawk 8,2 giliran | ⚠️ sering kena, tetapi tidak menguntungkan |
+| Akar yang sama tidak bisa diulang | Mountain Wyvern katana 41% menjadi 1,3% dan crossbow 27% menjadi 0,1%; saat badai 44% menjadi 0% dan 32% menjadi 0,1% | ✅ simulasi |
+| Mountain Wyvern memenuhi arena ponsel | 51 bentuk serangan dilihat di layar 360x670, 820x1080, dan 1366x700; permainan otomatis tidak keluar layar dan tanpa galat | ✅ halaman, ⏳ ponsel asli |
+| Motivasi naik | Tidak bisa dinilai simulasi | ⏳ siswa |
+
+Level 1 dan 2 tidak berubah: aturan lama dan baru memberi hasil sama pada 476.928 persamaan. Uji bentuk umum, tempo, kemarahan, dan bawah tanah lolos.
+
+Pantau saat dicoba siswa: apakah batu dibaca sebagai penghalang, berapa kali serangan tertahan batu, dan apakah titik puncak di penutup dibaca dari titik kuning atau ditebak. Belum diuji: siswa, vivo Y21, Smartboard.
+
+## Perubahan 2026-12-29: Level 3 dengan pijakan bertingkat (cabang dan versi coba tersendiri)
+
+Pilihan j ada di [keputusan.md](keputusan.md). Kaki pendekar bukan lagi akar, jadi ketiga senjata memakai bentuk puncak di Level 3.
+
+Simulasi permainan pertama, katana dan crossbow bergantian, 400 pertarungan, siswa kuat / sedang / lemah. Nilai a yang keliru ditolak tanpa memakai giliran, seperti di halaman, jadi separuh kekeliruan siswa tidak berakibat damage:
+
+| Lawan | Giliran | Tumbang | Lantai datar, siswa lemah |
+|---|---|---|---|
+| Mountain Hawk | 3,1 / 3,5 / 4,5 | 0 / 0 / 0 | 5,8 |
+| Griffin | 4,1 / 4,7 / 5,7 | 0 / 0 / 0 | 6,4 |
+| Mountain Wyvern | 7,8 / 9,2 / 12,5 | 0 / 0 / 0,28 | 14,2, tumbang 1,15 |
+
+Main ulang dengan tiga senjata melawan Mountain Wyvern (300 pertarungan): 7,6 / 9,7 / 12,4 giliran, tanpa tumbang.
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Konsep menguat: siswa memakai titik puncak dan satu titik lain untuk mencari a | Setiap giliran Level 3 sekarang membutuhkannya. Apakah siswa paham atau hanya mengikuti langkah belum diketahui | ⏳ siswa |
+| Beban naik terutama di dua giliran pertama | Nenek menjelaskan pijakan di giliran pertama. Simulasi tidak mengukur beban | ⏳ siswa |
+| Hitung cepat berkurang | Siswa sedang mendapat 0,6 soal cepat per giliran melawan Griffin (lantai datar 1,3 dengan tiga senjata) dan 0,1 melawan Hawk | ✅ simulasi |
+| Siswa lemah selalu menaruh titik puncak di titik kuning | Bisa dilakukan di 80% giliran melawan Hawk, 85% melawan Wyvern, dan 39% melawan Griffin. Melawan Wyvern cara itu lebih lambat daripada memilih lintasan dengan cermat: 14,7 giliran dan tumbang 1,05 | ⚠️ sering bisa, tetapi bukan cara terbaik |
+| Siswa lemah lebih sering tumbang | Tidak terjadi: 0,28 kali, lebih ringan daripada lantai datar. Simulasinya menganggap siswa mau menghitung ulang a yang ditolak | ❌ simulasi, ⏳ siswa |
+| Nilai a menjadi pecahan yang rumit | Setiap serangan punya jawaban katana dan crossbow di titik lemah dengan a yang muat di isian dua angka. 1.408 situasi, 0 kontak tidak selaras | ✅ |
+| Arena ponsel lebih penuh | 93 bentuk serangan dilihat di layar 360x670. Batu pijakan awalnya sulit terlihat, jadi warnanya diubah dan garis bahayanya ditipiskan | ✅ halaman, ⏳ ponsel asli |
+| Persamaan lama tidak bisa diulang | Setelah boss marah, persamaan yang sama kena lagi di 0% sampai 0,2% giliran berikutnya | ✅ simulasi |
+| Motivasi naik | Tidak bisa dinilai simulasi | ⏳ siswa |
+
+Ditemukan dan diperbaiki saat menguji: di main ulang, Wing Gust dan Summit Tremor tidak pernah muncul karena titik puncak staff dari pijakan tinggi tidak bisa mengenai musuh yang rendah. Keduanya sekarang juga muncul saat pendekar di lantai.
+
+Level 1 dan 2 tidak berubah: 635.904 persamaan memberi hasil sama. Permainan otomatis dari Archer, Dire Wolf, Hawk, Griffin (main ulang), dan Wyvern selesai di tiga ukuran layar tanpa galat dan tanpa teks yang meluap.
+
+Pantau saat dicoba siswa: berapa kali a ditolak sebelum benar, apakah siswa memasukkan letak kaki atau menebak, dan apa yang mereka lakukan saat titik lemah lebih rendah dari kaki. Belum diuji: siswa, vivo Y21, Smartboard.
+
+## Perubahan 2026-12-29: Level 1 sampai 3 mengikuti lore
+
+Permintaan j: "Coba sesuaikan levelnya dengan Lore." / "Semua level". Angka HP, damage, dan bentuk serangan tidak berubah.
+
+| Prediksi (briefing) | Hasil (uji otomatis, bukan siswa) | Status |
+|---|---|---|
+| Beban saat menghitung tetap | Percakapan hanya di luar giliran; panel soal dan arena tidak berubah ukuran | ⏳ siswa |
+| Bacaan bertambah | Level 1: 26 kalimat, 220 kata; Level 2: 22 kalimat, 166 kata; Level 3: 21 kalimat, 152 kata; kalimat terpanjang 15 kata | ⚠️ perlu dilihat di kelas |
+| Cerita tidak mengganggu setelah tumbang | Ulang dari cek poin dan "Main ulang" langsung ke soal; Lewati dan Esc bekerja | ✅ |
+| Kotak teks bisa menutupi tokoh di layar kecil | Tidak terjadi: kotak menutupi panel soal, bukan arena (360×670, 820×1080, 1366×700, tanpa luapan) | ✅ |
+| Konsep hampir netral | Sedikit menguat: pemurnian crossbow menambah dua soal akar tentang tanda, misalnya x + 2 = 0 jadi x = −2 | ⏳ siswa |
+| Motivasi naik | Belum terukur | ⏳ siswa |
+
+Cara mengukur di kelas: berapa siswa menekan Lewati, dan apakah mereka bisa menceritakan kembali siapa Ren.
+
+## Perubahan 2026-12-29 (2): ULTIMATE setelah Level 1
+
+Permintaan j: "Sistem combo sudah ada sejak awal. Ultimate setelah level 1". Simulasi Level 1 (`combo.js`, 300 sampai 400 permainan, katana, siswa kuat / sedang / lemah):
+
+| Aturan | Giliran | Tumbang siswa lemah |
+|---|---|---|
+| Sebelumnya, dengan ULTIMATE | 10,5 / 15,1 / 23,4 | 0,13 |
+| Tanpa ULTIMATE, combo tidak dipakai | 12,0 / 17,0 / 26,5 | 0,28 |
+| Tanpa ULTIMATE, combo dipakai untuk serangan bawah tanah | 10,9 / 14,8 / 22,2 | 0,12 |
+
+Goblin Shaman saja (600 permainan), siswa lemah: 14,2 menjadi 15,8 giliran, tumbang 0,17 menjadi 0,18.
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Siswa lemah lebih lama di Level 1 | 3 giliran lebih lama bila combo tidak dipakai; hilang bila serangan bawah tanah dipakai | sesuai simulasi |
+| Siswa mencoba a positif di Level 1 | Belum terukur | ⏳ siswa |
+| Bingung saat combo penuh tanpa tombol | Pesannya menunjuk serangan bawah tanah | ⏳ siswa |
+
+## Perubahan 2026-12-29: Level 4, Kawah Mahkota
+
+Permintaan j: "Tambahkan level 4 dan ingat kembali ciri khas tiap level. Kaji untuk sistem sekarang". Hanya di versi coba.
+
+Ciri khas: Level 1 akar dan satu titik; Level 2 akar negatif dan dua fase; Level 3 titik puncak dan pijakan bertingkat; Level 4 bentuk umum, skala yang berubah, dan titik asal yang berpindah.
+
+| Dimensi | Prediksi (briefing) | Hasil (simulasi dan main otomatis, bukan siswa) | Status |
+|---|---|---|---|
+| Konsep | Menguat: tiga bentuk bertemu di bentuk umum | Bentuk akar dan puncak sama-sama dipakai lalu dijabarkan; tiap pertarungan memakai yang sesuai boss aslinya | ⏳ siswa |
+| Beban kognitif | Paling tinggi dari semua level | Nilai \|c\| sering 60 sampai 240, terbesar sekitar 330. Giliran pertama hanya c | ⚠️ ⏳ siswa |
+| Hitung cepat | Mengecil | Main otomatis: 2 sampai 21 soal hitung per 15 sampai 27 giliran | ✅ |
+| Pertarungan terlalu panjang | Mungkin | Lemah sampai kuat: tiap gema 4 sampai 6 giliran, Ren 9 sampai 12 giliran. Siswa lemah tumbang 0,5 kali melawan Ren | ✅ simulasi |
+| Salah menjabarkan | Sering untuk siswa lemah | Simulasi mengandaikan siswa lemah ditolak 0,6 sampai 0,7 kali per giliran; giliran tidak hilang dan jenis kekeliruan disebut di Mudah | ⏳ siswa |
+| Siswa membaca kotak, bukan angka sumbu | Risiko | Titik lemah dan kaki diberi label angka yang sudah memakai skala, jadi sumbu hanya perlu dibaca untuk memilih tempat mendarat. Risikonya kecil, tetapi latihan membaca skalanya juga berkurang | ⚠️ |
+| Skala mendatar | Tidak diprediksi | Semula 1 kotak = 1 satuan di 75 sampai 98% pergantian. Pemilihannya diubah: kini 50 sampai 60% di Gema Shaman dan Ren ksatria, 65 sampai 90% di pertarungan lain | ⚠️ |
+| Ponsel | Angka sumbu panjang, Ren berserk memenuhi layar | 360×670: tidak ada tulisan yang meluap; tubuh Ren berserk terpotong di tepi, titik lemahnya tetap terlihat | ✅ |
+| Level 1 sampai 3 | Tidak berubah | 241.350 serangan acak dinilai aturan lama dan baru: 0 beda | ✅ |
+
+Celah yang ikut dari Level 3: di Gema Wyvern dan dua wujud naga, menaruh titik puncak tepat di titik lemah hampir selalu kena. Kesulitannya pindah ke menjabarkan.
+
+Diukur di kelas: berapa kali salah menjabarkan (dicatat di layar akhir), berapa kali mendarat di lava, dan apakah siswa memakai angka sumbu saat memilih tempat mendarat.
+
+Alat: `skrip/uji-level4.js`, `skrip/seimbang-level4.js`, `skrip/foto-level4.js`, `skrip/bot.js`.
+
+## Skala 1 sampai 5 tiap giliran, 2026-12-29 (permintaan j)
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Selalu ada soal | Senjata yang dipegang punya jawaban wajar | 0 galat di 9 fase. Senjata lain bisa sulit: staff tanpa jawaban wajar di 18 sampai 72% situasi | ✅ |
+| Ukuran *c* | Mengecil | Nilai tengah |*c*| 6 sampai 16, 90% di bawah 28 sampai 90 (sebelumnya sering 60 sampai 240) | ✅ |
+| *a* pecahan | Lebih sering | 70 sampai 81% jawaban yang disarankan memakai *a* pecahan | ✅ terbukti, beban hitung naik |
+| Sebaran skala | Merata | 1 sampai 4 sering muncul, mendatar 5 jarang karena jawabannya sering tidak rapi | ⚠️ |
+| Tempo | Gelombang tiap giliran terasa lambat | Animasi dipersingkat setelah dua kali pertama: 650 + 250 ms | ⏳ siswa |
+
+## Tebing dan jurang di Level 3 dan Gema Wyvern, 2026-12-29 (permintaan j)
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Tempat mendarat ikut dihitung | Jawaban kena bisa tetap jatuh | 33 sampai 50% lintasan katana yang mengenai titik lemah berakhir di jurang | ✅ simulasi |
+| Selalu ada jawaban aman | Harus dijamin | 1.500 giliran acak di 6 fase: senjata yang dipegang selalu punya jawaban aman | ✅ |
+| Tata letak bertahan 2 giliran | Satu kesempatan memperbaiki | 94 sampai 100% bertahan 2 giliran; sisanya 1 giliran karena tidak ada serangan yang muat | ✅ |
+| Siswa menghindari katana | Crossbow dan staff tidak terkena jurang | Belum terukur | ⏳ siswa |
+| Ponsel | Tepi tebing harus jelas | 360×670: tidak ada tulisan meluap. Memilih tata letak 0,1 sampai 1 detik di peramban yang diperlambat 6 kali | ⚠️ |
+| Level 1 dan 2 | Tidak berubah | Pembanding aturan lama dan baru: 0 beda | ✅ |
+
+Diukur di kelas: senjata yang dipilih, dan berapa kali jatuh ke jurang per pertarungan. Alat: `skrip/uji-tebing.js`, `skrip/foto-tebing.js`. Simulasi seimbang di Level 3 masih memakai medan lama, jadi lama pertarungan di tebing belum disimulasikan.
+
+## Tanda serangan cepat dan tertunda disederhanakan, 2026-12-29 (permintaan j)
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Giliran mulai lebih cepat | Sekitar 0,7 detik | Gerakan pembuka dihapus: 700 ms (tertunda) dan 780 ms (cepat) | ✅ |
+| Arena lebih lega di ponsel | Ya | 360×670: hanya simbol di atas musuh, tidak ada tulisan meluap | ✅ |
+| Persamaan yang dicari sama | Tidak berubah | Letak bayangan dan kecepatan tidak diubah; `uji-tempo.js` 0 galat | ✅ |
+| Siswa lemah paham simbolnya | Risiko | Dijelaskan sekali di Level 1, dan akibatnya tetap ditulis di panel | ⏳ siswa |
+
+## Efek serangan staff dan crossbow, 2026-12-29 (permintaan j)
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Staff mengarah ke puncak | Perhatian ke titik puncak | Ledakan hanya cincin di puncak; tiang cahaya, lengkung, serpihan, dan ledakan di sumbu x dihapus. Debris tetap sampai akar | ✅ foto, ⏳ siswa |
+| Akar kedua staff kurang menonjol | Risiko | Debris dan garis putus-putus masih menunjuk ke akarnya | ⏳ siswa |
+| Panah penanda terlihat | Ya | Panah berbatang sekitar 1 kotak, terbang 160 + 80 ms per kotak (sebelumnya 90 + 55), menancap sampai kristal kena | ✅ |
+| Panah menutupi titik lemah di ponsel | Risiko | Label titik lemah memang disembunyikan saat menyerang, jadi tidak ada yang tertutup | ✅ |
+
+Alat: `skrip/foto-efek.js`.
+
+## Perubahan 2026-12-29: ULTIMATE tiap senjata, membatalkan serangan musuh
+
+Katana Meteor Parabola, crossbow Comet Bolt, staff Twin Meteor. Damage tidak berubah. Uji: `skrip/uji-ultimate.js`, 24 pertarungan × 3 senjata, titik lemah, tubuh, dan meleset (`AKSI=serang` = pembanding).
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Ide kunci menguat: serangan menempuh persamaan siswa | Titik kena, puncak, dan akar tetap dari `nilai()`; belum terukur pada siswa | ⏳ siswa |
+| Beban kognitif sama | Tidak ada nilai baru yang dihitung | ⏳ siswa |
+| Siswa lemah terbantu saat hanya mengenai tubuh | Balasan 0 dari semua ULTIMATE yang mengenai tubuh; sebelumnya katana selalu dibalas | ✅ uji |
+| Motivasi naik | Tidak bisa diukur tanpa siswa | ⏳ siswa |
+| Risiko: dipakai sebagai jalan aman, bukan mengincar titik lemah | Belum terukur; bandingkan `REKAP.inti` dan `REKAP.badan` | ⏳ siswa |
+| Risiko: animasi terasa lama | Titik kena 2,1 sampai 3,7 detik sejak ditekan; serangan biasa 0,4 sampai 2,6 detik | ⏳ siswa |
+| Risiko: tidak pas di tebing atau ke kiri | Lolos di semua pertarungan, ke kiri dan ke kanan, juga saat kena sebelum puncak | ✅ uji |
+| Perangkat: paling berat di ponsel | CPU 6× lebih lambat, 360×670: katana 41 fps (biasa 45), crossbow 39 (48), staff 30 (37). vivo Y21 belum | ⚠️ |
+
+Dua masalah lama ikut ditemukan dan diperbaiki: lawan boss Level 1 dan 2, mendarat di angka pecahan (mis. 1,5) membuat permainan berhenti karena tidak ada serangan yang adil dari sana, sehingga pendekar kini melangkah ke angka bulat; staff dengan ORB yang muncul tepat di dinding tebing membuat giliran macet.
+
+## Perubahan 2026-12-29 (2): ULTIMATE untuk *a* > 0
+
+Katana Abyss Crescent, crossbow Abyss Comet, staff Twin Descent. Memakai ketiga slot combo dengan +30. Uji: `BAWAH=1 node skrip/uji-ultimate.js`.
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Ide kunci menguat: titik terendah, kedua akar, dan arah buka terlihat | Seluruh lintasan digambar dari akar pertama sampai titik kena; belum terukur pada siswa | ⏳ siswa |
+| Beban kognitif sedikit naik | Belum terukur | ⏳ siswa |
+| Risiko: *a* negatif lebih mudah, jadi jarang dipakai | Belum terukur; bandingkan `REKAP.bawah` dan `REKAP.ultimate` | ⏳ siswa |
+| Risiko: damage mengecil bila *a* besar | Terjadi: titik lemah 62 bisa turun sampai 19 (katana), aturan pengali lama | ⚠️ |
+| Tidak perlu menghindar setelah kena | Tidak ada balasan atau sapuan di semua pertarungan | ✅ uji |
+| Perangkat setara ULTIMATE biasa | CPU 6× lebih lambat: 37 sampai 39 fps, serangan bawah tanah biasa 40 sampai 41. Satu bingkai sekitar 0,7 detik saat arena mengecil sudah ada pada serangan biasa | ✅ simulasi, vivo Y21 belum |
+
+## Wyvern melempar pendekar ke tebing lain, 2026-12-29 (dipilih j)
+
+Penyebab: letak x pendekar tetap berubah, tetapi tata letak baru dibangun mengelilinginya, jadi ia tampak kembali ke tengah tebing.
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Pendekar benar-benar berpindah | Ya | Simulasi: berakhir di tebing lain 90 sampai 94% (sebelumnya 32 sampai 46%). Di browser 78 dari 86 dorongan | ✅ uji |
+| Tetap di tempatnya saat medan berubah | Ya | Pijakan bergeser 0 kali dari 49 pergantian di browser; jarak ke tengah tebing tidak berubah (sebelumnya 0,7 menjadi 0,2 kotak) | ✅ uji |
+| Ide kunci menguat: persamaan dihitung ulang | Ya | Versi awal justru membuat persamaan terakhir masih kena titik lemah sampai 5% giliran, karena medan di sekitar kaki tetap. Setelah serangan seperti itu disaring: 0 | ⚠️ diperbaiki, ⏳ siswa |
+| Risiko: jatuh dekat boss | Mungkin | Kurang dari 2 kotak dari boss 18 sampai 31% (sebelumnya 36 sampai 51%) | ✅ uji |
+| Risiko: tidak ada tebing lain yang terjangkau | Sesekali | 6 sampai 10% dorongan tetap di tebing yang sama | ⚠️ |
+| Risiko: tidak ada tata letak yang adil | Mungkin | 0 giliran tanpa tata letak | ✅ uji |
+| Beban kognitif, motivasi | Sedikit naik, naik | Belum terukur | ⏳ siswa |
+
+Alat: `skrip/uji-lempar.js`, `skrip/foto-lempar.js`.
+
+## Tombol "Isi jawaban" di versi coba, 2026-12-29 (permintaan j)
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Jawaban yang diisikan mengenai sasaran | Ya | 15 permainan otomatis hanya dengan tombol itu (4 lewat laptop Normal, 4 laptop Sulit, 4 ponsel Mudah, 3 ponsel bentuk umum), dari latihan sampai Skyfall: semua selesai, tidak ada jawaban yang ditolak atau meleset | ✅ uji |
+| Tidak ada di versi terbit | Ya | `halaman/index.html` tidak memuatnya | ✅ uji |
+| Muat di ponsel | Perlu dicek | 360×670 dan 1366×700, tidak menutupi combo | ✅ foto |
+| Risiko: tidak ada jawaban yang wajar diketik untuk senjata yang dipegang | Sesekali | Tombol menulis "Tidak ada, ganti senjata"; terjadi 5 kali dari 221 soal | ⚠️ |
+| Risiko: dipakai siswa | Mungkin | Hasil permainan di versi coba tidak bisa dipakai menilai siswa | ⏳ |
+
+## Layar judul dengan nameplate, 2026-12-29
+
+Nameplate pilihan j (ChatGPT, dipotong ke 347×182 piksel asli) di layar judul terpisah dengan satu tombol. Grid mati dan Origin Stone tidur sampai tombolnya ditekan. `?menu` di alamat melewati layar judul.
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Ide kunci: parabola, puncak, akar | Hampir tidak berubah | Belum terukur | ⏳ siswa |
+| Beban kognitif | Sedikit turun: satu tombol dulu | Tombol di layar pertama 1; menu lama tetap penuh di layar kedua. Kesan siswa belum terukur | ⏳ siswa |
+| Motivasi | Sedikit naik | Belum terukur | ⏳ siswa |
+| Terbaca di ponsel dan Smartboard | Ya, anak judul paling berisiko | Anak judul terbaca di foto 360 piksel; skala bulat 1×, 2×, 3× | ✅ foto, perangkat asli belum |
+| Risiko: terpotong di layar kecil | Mungkin | Terjadi di ponsel mendatar (tombol di luar layar), sudah diperbaiki. Lolos di 7 ukuran | ✅ uji |
+| Risiko: satu ketukan tambahan | Ya | Tepat satu; `?menu` melewatinya | ✅ uji |
+
+Alat: `skrip/uji-judul.js`.
+
+## Lobby peta dan versi pratinjau, 2026-12-29 (permintaan j)
+
+Lobby peta dari game sebelumnya menjadi halaman pertama. Pertarungan dibuka lewat `?lawan=`, kemajuan disimpan per lawan, dan versi pratinjau memuat tombol "Isi jawaban".
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Ide kunci | Hampir netral; kartu level menyebut satu ide | Belum terukur | ⏳ siswa |
+| Beban kognitif | Turun: pilihan awal lebih sedikit | Layar awal dari 18 tombol lawan menjadi 4 level, satu terbuka. Kesan siswa belum terukur | ⏳ siswa |
+| Hitung cepat | Tidak berubah | Kodenya tidak disentuh | ✅ |
+| Motivasi | Naik | Belum terukur | ⏳ siswa |
+| Siswa lemah melanjutkan dari lawan terakhir | Ya | Kemajuan tercatat per lawan; kartu menulis "Lanjutkan" | ✅ uji |
+| Versi siswa tidak memuat jawaban | Ya | Berkasnya tidak diminta browser, tombolnya tidak ada | ✅ uji |
+| Pratinjau tidak mengubah kemajuan | Ya | Tidak menulis apa pun dan tidak tertinggal setelah alamat biasa dibuka | ✅ uji |
+| Muat di semua layar | Ya | Peta tanpa gulir di 6 ukuran, 320×568 sampai 1920×1080. Jendela Main ulang bisa digulir di ponsel mendatar | ✅ foto, perangkat asli belum |
+| Risiko: siswa menemukan alamat pratinjau | Mungkin | Alamatnya terbuka, tanpa kata sandi | ⚠️ |
+| Risiko: kemajuan hilang bila berganti perangkat | Ya | Kemajuan hanya di browser itu; ditulis di menu Pengaturan | ⚠️ |
+
+Alat: `skrip/uji-lobby.js`.
+
+## Kata sandi pratinjau lewat Google Sheet, 2026-12-29 (permintaan j)
+
+Pratinjau meminta kata sandi. Google Apps Script membandingkannya dengan isi Google Sheet milik j, lalu mengirim kunci pembuka alat jawaban.
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Konsep, beban kognitif, hitung cepat | Tidak berubah | Versi siswa lolos semua uji yang sama | ✅ uji |
+| Motivasi | Usaha siswa lebih terjaga | Belum terukur | ⏳ siswa |
+| Alamat pratinjau langsung | Ditolak | Lobby dan pertarungan sama-sama dialihkan ke halaman kata sandi; berkas jawaban tidak diminta | ✅ uji |
+| Kata sandi benar, salah, kosong, server mati | Masing-masing punya pesan | Sesuai, dan sesudah server hidup kembali bisa masuk | ✅ uji, server tiruan |
+| Ponsel dan Smartboard | Satu layar tambahan | Muat di 360×670 dan 1366×768; isian disamarkan | ✅ foto, perangkat asli belum |
+| Risiko: internet atau server bermasalah | Pratinjau tidak bisa dibuka | Benar; versi siswa tidak terpengaruh | ⚠️ |
+| Risiko: siswa yang paham kode | Masih bisa menghitung jawaban | Benar; alat jawaban lama juga masih ada di riwayat cabang publik | ⚠️ |
+
+Server Google yang asli belum diuji: `Kode.gs` dijalankan di Node dengan layanan Google tiruan. Alat: `skrip/uji-lobby.js` (kasus "kata sandi" dan "server belum dipasang").
+
+## Tampilan tahap 1, tebasan beragam, dan hadiah combo, 2026-12-29 (permintaan j)
+
+Versi coba terpisah, belum terbit. Soal, waktu, dan damage tidak berubah.
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Musuh Level 1 lebih mudah dibedakan | Selisih warna dari 89-97 menjadi 120 | Laptop 101-105, tablet 98-102, ponsel 87-92 (dari 89-97). Sasaran tidak tercapai. Garis tepinya jelas di foto, tetapi angka rata-rata ini hampir tidak menangkapnya | ⚠️ sebagian |
+| Tebasan tidak monoton | Tiga jenis berbeda tiap QTE | Ya, penutup hanya bila tiga benar | ✅ uji |
+| Risiko: giliran melambat | Sedikit | Dari 330 ms menjadi 333-433 ms, penutup 500-533 ms; paling banyak sekitar 0,3 detik per QTE. Hadiah combo menambah 1,1 detik pesan | ✅ uji |
+| Letak pendekar dan musuh sesudah tebasan | Tetap | Tetap di 8 pertarungan | ✅ uji |
+| ULTIMATE lebih cepat penuh karena hadiah | Naik | Simulasi Level 2, katana saja, tiga lawan: siswa kuat 2,3 menjadi 3,0 kali, sedang 2,2 menjadi 2,9, lemah 1,8 menjadi 2,3. Lama pertarungan hampir sama (sedang 16,2 menjadi 15,6 giliran) | ⚠️ perlu dipantau |
+| Risiko: berhenti mencoba bentuk baru | Mungkin | Slot dari bentuk baru turun sedikit: kuat 8,5 menjadi 7,1, sedang 8,1 menjadi 7,4, lemah 6,6 menjadi 6,4 | ⚠️ siswa |
+| Motivasi dan ketelitian hitung cepat | Naik | Belum terukur | ⏳ siswa |
+
+Alat: `skrip/uji-tebas.js`, `skrip/combo.js` (HADIAH=0 sebagai pembanding). `uji-hijau.js` dibetulkan karena macet di dialog pembuka. Belum diuji: siswa, vivo Y21, Smartboard.

@@ -1,5 +1,51 @@
-<!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><title>Lengkara: Duel Parabola</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="0; url=purwarupa/halaman/index.html"></head>
-<body><p><a href="purwarupa/halaman/index.html">Mainkan purwarupa Lengkara</a></p></body></html>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lengkara: Duel Parabola</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Game belajar fungsi kuadrat. Pilih level di peta, tulis persamaanmu sendiri, dan kenai titik lemah musuh.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="lobby/lobby.css">
+<link rel="stylesheet" href="lobby/setelan.css">
+</head>
+<body>
+<!-- LOBBY: rumah Nenek Parabela di depan, empat level bersambung di belakangnya.
+     Peta: lobby/peta.js · isi level dan lawan: lobby/daftar-level.js · Main ulang: lobby/main-ulang.js
+     Mode pratinjau untuk guru: pratinjau/ (kata sandi, lalu ?pratinjau=1). ?dari=game melewati layar judul. -->
+<main class="app">
+  <section class="scene" id="scene" aria-label="Peta level">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <h1 class="judul">Lengkara <span>Duel Parabola</span></h1>
+    <div id="papanLevel"></div>
+    <p class="gelembung" id="gelembung" hidden></p>
+  </section>
+  <aside class="samping">
+    <section class="kartu-level" id="kartu" aria-live="polite"></section>
+    <nav class="menu" aria-label="Menu">
+      <button class="tb utama" id="bUlang" type="button">Main ulang</button>
+      <button class="tb" id="bKoleksi" type="button">Koleksi</button>
+      <button class="tb tb-setelan" type="button" data-setelan><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 1h4v3l2 1 2-2 3 3-2 2 1 2h3v4h-3l-1 2 2 2-3 3-2-2-2 1v3h-4v-3l-2-1-2 2-3-3 2-2-1-2H1v-4h3l1-2-2-2 3-3 2 2 2-1zm2 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><span>Pengaturan</span></button>
+    </nav>
+  </aside>
+</main>
+
+<div class="judul-awal" id="judulAwal"><img src="purwarupa/halaman/sprite/nameplate.png" alt="Lengkara: Duel Parabola" width="347" height="182"><button class="play" id="bMain" type="button">Main</button></div>
+
+<div class="jendela" id="dKoleksi" role="dialog" aria-modal="true" aria-label="Koleksi" hidden><div class="jendela-box lain-box"><div class="isi">
+  <div class="bagian"><b class="nm">Busur Parabola</b><div class="koleksi" id="koleksi"></div></div>
+  <button class="play tutup" type="button">Tutup</button></div></div></div>
+
+<!-- Dipindahkan ke menu Pengaturan oleh lobby.js -->
+<div hidden><button class="linkbtn" id="reset" type="button">Hapus kemajuan</button></div>
+
+<script src="purwarupa/halaman/layar-penuh.js"></script>
+<script src="purwarupa/halaman/kemajuan.js"></script>
+<script src="lobby/setelan.js"></script>
+<script src="lobby/daftar-level.js"></script>
+<script src="lobby/peta.js"></script>
+<script src="lobby/main-ulang.js"></script>
+<script src="lobby/lobby.js"></script>
+</body>
+</html>

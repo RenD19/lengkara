@@ -80,3 +80,5 @@ Cara mengukur: <uji otomatis/tangkapan layar yang dibuat sekarang> + <yang perlu
 - Simulasi tidak bisa menilai motivasi atau kebingungan. Jangan tulis ✅ untuk hal itu tanpa siswa.
 - Periksa selalu satu lintasan yang sama di semua situasi. Pola pemenang tunggal sudah beberapa kali muncul.
 - Mengubah satu angka damage bisa memindahkan senjata terbaik. Jalankan `seimbang.js` untuk ketiga senjata.
+- Penghalang di tengah lintasan memaksa siswa memeriksa y di x kedua. Periksa bahwa setiap senjata masih punya jawaban dengan pecahan sederhana setelah penghalang dipasang.
+- Tempat mendarat juga akar. Setelah katana mendarat, persamaan yang sama bisa dipakai untuk melompat balik. Uji pengulangan akar dengan `ulang-akar.js`.

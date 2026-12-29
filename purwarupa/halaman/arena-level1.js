@@ -21,21 +21,22 @@ function latarHalaman() {
 function gambarSasaran() { const s = G.sasaran; if (!s) return; const z = S / U, a = s.kena ? Math.sin((G.t - s.kena) / 70) * 0.35 * Math.max(0, 1 - (G.t - s.kena) / 900) : 0; g.save(); g.translate(SX(s.x), 0); g.strokeStyle = '#8a5a34'; g.lineWidth = Math.max(2, 2 * z); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, SY(s.y)); g.stroke(); g.translate(0, SY(s.y)); g.rotate(a); g.imageSmoothingEnabled = z < 1; g.drawImage(IMG['halaman-sasaran'], 0, 0, 39, 39, -19.5 * z, -19.5 * z, 39 * z, 39 * z); g.restore(); teks(`(${bilangan(s.x)}, ${bilangan(s.y)})`, SX(s.x), SY(s.y) + 19.5 * z + px(14), '#ffd23c', 15); }
 
 /* ---------- Hutan goblin ---------- */
-const PROP_H = [['tunggul', -0.75], ['gubuk', 1.55], ['batu-jamur', 2.75], ['pagar', 4.1], ['totem', 5.55], ['peti', 6.5], ['panji', 7.45]], POHON = 9.15, POSJAGA = { x: 7.32, y: 3.75, skala: 0.7 }, OBOR = [3.2, 10.45], TAJUK = 6.4;
+const PROP_H = [['tunggul', -0.75], ['gubuk', 1.55], ['batu-jamur', 2.75], ['pagar', 4.1], ['totem', 5.55], ['peti', 6.5], ['panji', 7.45]], POHON = 9.15, POSJAGA = { x: -4.68, y: 3.75, skala: 0.7 }, OBOR = [3.2, 10.45], TAJUK = 6.4;
 const tiap12 = f => { for (const n of [-24, -12, 0, 12]) f(n); };
+const redup_ = {}, redup = n => redup_[n] || (redup_[n] = (() => { const i = IMG['hutan-' + n], c = document.createElement('canvas'); c.width = i.naturalWidth || 1; c.height = i.naturalHeight || 1; const b = c.getContext('2d'); b.drawImage(i, 0, 0); b.globalCompositeOperation = 'source-atop'; b.fillStyle = '#1c2c3a96'; b.fillRect(0, 0, c.width, c.height); return c; })());
 function latarHutan() {
   const z = S / U, I = n => IMG['hutan-' + n]; g.imageSmoothingEnabled = z < 1; const J = I('jauh'), zj = z * 1.5;
   const c = lapisan('jauh', J.naturalWidth * zj, OY + 2, (b, w, h) => {   // bagian atas hutan jauh (hanya batang) dicerminkan ke atas sampai tepi layar
-    const t = J.naturalHeight * zj, p = 40 * zj; b.drawImage(J, 0, h - t, w, t); for (let i = 0, y = h - t; y > 0; i++, y -= p) { b.save(); if (i % 2) b.translate(0, y - p); else { b.translate(0, y); b.scale(1, -1); } b.drawImage(J, 0, 0, J.naturalWidth, 40, 0, 0, w, p + 1); b.restore(); } b.fillStyle = '#18283448'; b.fillRect(0, 0, w, h); }); ubinkan(c, 0, 0.3);
+    const t = J.naturalHeight * zj, p = 40 * zj; b.drawImage(J, 0, h - t, w, t); for (let i = 0, y = h - t; y > 0; i++, y -= p) { b.save(); if (i % 2) b.translate(0, y - p); else { b.translate(0, y); b.scale(1, -1); } b.drawImage(J, 0, 0, J.naturalWidth, 40, 0, 0, w, p + 1); b.restore(); } b.fillStyle = '#0f1b268c'; b.fillRect(0, 0, w, h); }); ubinkan(c, 0, 0.3);
   const k = lapisan('kampung', 12 * S, OY + 2, (b, w, h) => {   // prop dan pohon besar, berulang tiap 12 kotak
     const taruh = (n, x, y = h - 1, gelap) => { const i = I(n), a = i.naturalWidth * z, t = i.naturalHeight * z; for (const d of [-w, 0, w]) b.drawImage(i, x * S - a / 2 + d, y - t, a, t); };
     for (const [n, x] of PROP_H) taruh(n, (x + 12) % 12); const B = I('batang'), tb = B.naturalHeight * z - 1; for (let y = h - 1 - I('pangkal').naturalHeight * z + tb; y > 0; y -= tb) taruh('batang', POHON, y); taruh('pangkal', POHON);
-    const P = I('pos'), xb = POHON * S - B.naturalWidth * z / 2; b.drawImage(P, xb + 2 - P.naturalWidth * z, h - POSJAGA.y * S - 87 * z, P.naturalWidth * z, P.naturalHeight * z);
-    b.globalCompositeOperation = 'source-atop'; b.fillStyle = '#344e5c50'; b.fillRect(0, 0, w, h); });
+    b.globalCompositeOperation = 'source-atop'; b.fillStyle = '#1c2c3a96'; b.fillRect(0, 0, w, h); });
   { const o = SX(0), w = k.width; for (let x = ((o % w) + w) % w - w; x < W; x += w) g.drawImage(k, Math.round(x), 0); }
   g.fillStyle = '#423134'; g.fillRect(0, OY, W, H - OY); strip1('hutan-tanah', OY - 6 * z, 1);
   const ob = I('obor'), wo = ob.naturalWidth / 5, zo = z * 0.85; tiap12(n => OBOR.forEach((x, i) => { const X = SX(x + n); if (X < -S || X > W + S) return; g.globalAlpha = 0.85; g.drawImage(ob, (1 + Math.floor(G.t / 160 + i * 2) % 4) * wo, 0, wo, ob.naturalHeight, X - wo * zo / 2, OY - ob.naturalHeight * zo, wo * zo, ob.naturalHeight * zo); g.globalAlpha = 1; }));
-  const T = I('trapper'), j = G.jebak, f = j && j.naik ? 2 + Math.floor(G.t / 90) % 4 : j && G.t - (j.kena ?? -9e9) < 900 ? 6 : Math.floor(G.t / 700) % 2, zt = z * POSJAGA.skala; tiap12(n => { const X = SX(POSJAGA.x + n); if (X > -S * 2 && X < W + S * 2) g.drawImage(T, f * 110, 0, 110, 92, X - 28 * zt, SY(POSJAGA.y) + 1 - 91 * zt, 110 * zt, 92 * zt); });
+  const T = I('trapper'), j = G.jebak, f = j && j.naik ? 2 + Math.floor(G.t / 90) % 4 : j && G.t - (j.kena ?? -9e9) < 900 ? 6 : Math.floor(G.t / 700) % 2, zt = z * POSJAGA.skala; const X = SX(POSJAGA.x);   // satu pos jaga saja, diredupkan supaya tidak disangka lawan; terang saat jebakannya bekerja
+  if (X > -S * 3 && X < W + S * 3) { const P = redup('pos'), xb = SX(POHON - 12) - I('batang').naturalWidth * z / 2; g.drawImage(P, xb + 2 - P.width * z, OY + 1 - POSJAGA.y * S - 87 * z, P.width * z, P.height * z); g.drawImage(f > 1 ? T : redup('trapper'), f * 110, 0, 110, 92, X - 28 * zt, SY(POSJAGA.y) + 1 - 91 * zt, 110 * zt, 92 * zt); }
 }
 /* Tajuk di depan tali jebakan, supaya jebakan tampak digantung dari dalam daun. */
 function gambarTajuk() {
