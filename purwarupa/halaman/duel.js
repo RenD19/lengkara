@@ -241,7 +241,7 @@ async function qteTebas(o, aksi, pertama) {
 }
 const tambahan = aksi => (aksi === 'ultimate' ? A.ultimate : 0) + G.simpan;
 function catat(aksi, w, r) {
-  const R = G.REKAP; G.simpan = 0; G.kosong = 0; R.senjata[w] = (R.senjata[w] || 0) + 1; if (tanpaBahaya()) return null; if (aksi === 'lembah') { R.bawah++; const n = pakaiCombo(G.isi, A.lembah.slot); tampilCombo(); return n; }
+  const R = G.REKAP; G.simpan = 0; G.kosong = 0; R.senjata[w] = (R.senjata[w] || 0) + 1; if (tanpaBahaya()) return null; if (r.lembah) { const u = aksi === 'ultimate', n = pakaiCombo(G.isi, u ? A.combo : A.lembah.slot); R.bawah++; if (u) { R.ultimate++; R.ultimatePertama ??= R.giliran; } tampilCombo(); return n; }
   const k = kunciBentuk(r), hasil = isiCombo(G.isi, r, aksi === 'ultimate'); if (r.jenis === 'inti' && !R.bentuk.includes(k)) R.bentuk.push(k); if (hasil === 'pakai') { R.ultimate++; R.ultimatePertama ??= R.giliran; } if (hasil === 'sama') G.comboSama = k; tampilCombo(); return hasil;
 }
 /* Panah penanda: lurus dari crossbow ke titik lemah di bayangan sebelum raja bergerak, menembus tubuh dan medan, lalu menancap di sana sampai kristalnya kena atau serangan selesai (G.penanda, digambar gambarPenanda). */
