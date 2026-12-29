@@ -114,6 +114,12 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | 29 Des 03.36 | Memilih "Pijakan bertingkat" untuk lantai Level 3 (kartu pilihan: datar atau bertingkat), sesuai keputusan 23 Des |
 | 29 Des 03.57 | "Coba buat untuk pijakan bertingkat di cabang baru kemudian deploy" (cabang `claude/level3-pijakan-bertingkat`, halaman coba tersendiri; versi lantai datar tetap ada) |
 
+## ULTIMATE tiap senjata
+
+- Katana Meteor Parabola, crossbow Comet Bolt, staff Twin Meteor. **[j]** (29 Des 10.12 "Saya setuju menggunakan ultimate meteor parabola. Namun saya butuh ultimate untuk 2 weapon lain."; kartu 11.52 untuk crossbow dan staff)
+- Musuh bergerak ke bayangannya, dibekukan di sana dalam satu impact frame (juga di udara), lalu serangan utama menempuh persamaan siswa. Yang kena titik lemah atau tubuh membatalkan serangan musuh, tanpa balasan. Yang meleset tidak membekukan musuh dan combo tidak hilang. **[j]** 29 Des 08.55 "Setuju" atas usulan gabungan
+- Sapuan ikut batal; ULTIMATE yang hanya menyerempet, atau staff yang puncaknya tidak mengenai musuh, tampil seperti serangan biasa tetapi tetap membatalkan. Tempo di `ATURAN.ultimateTempo`, sakelar di `ATURAN.ultimateBatal`. **[usulan]**
+
 ## Level 4
 
 - Lawan: Gema Goblin Shaman, Gema Werewolf King, Gema Mountain Wyvern, lalu Ren (ksatria, naga, berserk) dan penutup Skyfall "selamatkan ren". **[j]** (24 sampai 26 Desember)

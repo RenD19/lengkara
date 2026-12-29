@@ -611,3 +611,20 @@ Diukur di kelas: senjata yang dipilih, dan berapa kali jatuh ke jurang per perta
 | Panah menutupi titik lemah di ponsel | Risiko | Label titik lemah memang disembunyikan saat menyerang, jadi tidak ada yang tertutup | ✅ |
 
 Alat: `skrip/foto-efek.js`.
+
+## Perubahan 2026-12-29: ULTIMATE tiap senjata, membatalkan serangan musuh
+
+Katana Meteor Parabola, crossbow Comet Bolt, staff Twin Meteor. Damage tidak berubah. Uji: `skrip/uji-ultimate.js`, 24 pertarungan × 3 senjata, titik lemah, tubuh, dan meleset (`AKSI=serang` = pembanding).
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Ide kunci menguat: serangan menempuh persamaan siswa | Titik kena, puncak, dan akar tetap dari `nilai()`; belum terukur pada siswa | ⏳ siswa |
+| Beban kognitif sama | Tidak ada nilai baru yang dihitung | ⏳ siswa |
+| Siswa lemah terbantu saat hanya mengenai tubuh | Balasan 0 dari semua ULTIMATE yang mengenai tubuh; sebelumnya katana selalu dibalas | ✅ uji |
+| Motivasi naik | Tidak bisa diukur tanpa siswa | ⏳ siswa |
+| Risiko: dipakai sebagai jalan aman, bukan mengincar titik lemah | Belum terukur; bandingkan `REKAP.inti` dan `REKAP.badan` | ⏳ siswa |
+| Risiko: animasi terasa lama | Titik kena 2,1 sampai 3,7 detik sejak ditekan; serangan biasa 0,4 sampai 2,6 detik | ⏳ siswa |
+| Risiko: tidak pas di tebing atau ke kiri | Lolos di semua pertarungan, ke kiri dan ke kanan, juga saat kena sebelum puncak | ✅ uji |
+| Perangkat: paling berat di ponsel | CPU 6× lebih lambat, 360×670: katana 41 fps (biasa 45), crossbow 39 (48), staff 30 (37). vivo Y21 belum | ⚠️ |
+
+Dua masalah lama ikut ditemukan dan diperbaiki: lawan boss Level 1 dan 2, mendarat di angka pecahan (mis. 1,5) membuat permainan berhenti karena tidak ada serangan yang adil dari sana, sehingga pendekar kini melangkah ke angka bulat; staff dengan ORB yang muncul tepat di dinding tebing membuat giliran macet.

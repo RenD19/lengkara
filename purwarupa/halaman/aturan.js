@@ -55,6 +55,8 @@ const ATURAN = {
   pental: 3,                             // serangan raja yang mengenai tempat pendekar melemparnya sejauh ini (kotak), menjauhi raja; di tepi arena ia terlempar melewati raja
   sapu: { tinggi: 1 },                   // serangan yang menyapu lantai: lompatan (katana atau Charge) setinggi ini lolos; yang menembak dari lantai pasti terkena damage dan terpental (aturan j)
   penanda: 6,                            // damage panah penanda crossbow: lurus ke titik lemah di bayangan, ditembakkan sebelum raja bergerak, menembus tubuh dan medan
+  ultimateBatal: true,                   // KEPUTUSAN j: ULTIMATE yang kena (titik lemah atau tubuh) membatalkan serangan musuh, tanpa balasan dan tanpa sapuan
+  ultimateTempo: { charge: 460, terjang: 60, tebas: 90, tahan: 260, puncak: 100, kena: [90, 90, 110], isi: 400, naik: 420, turun: 200, kembar: 680 },   // ms; hanya animasi
   charge: 20, chargeMaks: 40, ultimate: 30, damageJatuh: 6, waktuHitung: 9,
   combo: 3,                              // banyak slot combo (aturan j): sebanyak ini bentuk lintasan berbeda yang mengenai titik lemah membuka ULTIMATE
   /* Serangan lewat bawah tanah, dipakai bila a > 0 (permintaan j). slot = isi combo yang dipakai (aturan j); tambah = damage di atas nilai titik lemah / tubuh senjatanya, untuk semua senjata (sepertiga ULTIMATE, jadi satu slot sama nilainya di keduanya);
@@ -359,7 +361,7 @@ function nilaiUmum([a, b, c], w, o, aksi = 'serang') {
 }
 /* Lama serangan (ms) mengikuti tinggi puncak seperti benda jatuh; mendatar bergerak dengan laju tetap. waktuKontak = saat menyentuh bayangan. */
 function waktu(r, w) {
-  const L = Math.abs(r.x2 - r.x0), D = (420 + 480 * Math.sqrt(Math.min(9, r.puncak[1]))) * ATURAN.senjata[w].tempo;
+  const L = Math.abs(r.x2 - r.x0) || 1e-6, D = (420 + 480 * Math.sqrt(Math.min(9, r.puncak[1]))) * ATURAN.senjata[w].tempo;
   return { total: D, di: x => D * Math.abs(x - r.x0) / L };
 }
 /* Letak raja t ms setelah ia mulai bergerak. Di waktu kontaknya ia tepat berada di bayangan. */

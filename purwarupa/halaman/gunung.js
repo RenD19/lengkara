@@ -53,8 +53,8 @@ async function pasangTebing(T, baru) {
 /* Tebing merapat menjadi lantai utuh: soal penutup, dan lawan yang tidak memakai tebing */
 async function ratakanTebing() { if (!G.tebing.length) return; const h = G.hero, r = G.raja, y0 = h.y, r0 = r.y; for (const t of G.tebing) G.runtuhan.push({ ...t, tebing: true, runtuh: G.t }); runtuhkan(G.pijak); G.pijak = null; G.tebing = []; G.goyang = G.t + 500; await gerak(480, u => { h.y = y0 * (1 - u); r.y = r0 * (1 - u); }); h.y = h.dasar = 0; r.y = 0; }
 /* Pendekar melangkah ke angka bulat terdekat di pijakan yang sama: bentuk puncak jarang mendarat tepat di angka bulat */
-async function rapikanKaki() {
-  const h = G.hero, x0 = h.x; if (Math.abs(x0 - Math.round(x0)) < 1e-6) { h.x = Math.round(x0); return; } if (!LEVEL3.includes(G.fase) && !L4()) return;
+async function rapikanKaki(wajib = false) {
+  const h = G.hero, x0 = h.x; if (Math.abs(x0 - Math.round(x0)) < 1e-6) { h.x = Math.round(x0); return; } if (!wajib && !LEVEL3.includes(G.fase) && !L4()) return;
   const B = medanG(), kini = B.find(b => x0 > b.kiri - 0.01 && x0 < b.kanan + 0.01 && Math.abs(b.atas - h.dasar) < 0.01), ok = x => Math.abs(x) < A.arena && (kini ? x >= kini.kiri && x <= kini.kanan : !B.some(b => b.bawah === 0 && x > b.kiri && x < b.kanan));
   const L = [Math.round(x0), Math.floor(x0), Math.ceil(x0), Math.floor(x0) - 1, Math.ceil(x0) + 1].filter(ok), x1 = L.sort((a, b) => Math.abs(a - x0) - Math.abs(b - x0))[0] ?? Math.round(x0);
   h.arah = Math.sign(x1 - x0) || h.arah; await gerak(150 + 120 * Math.abs(x1 - x0), u => { h.s = 'lompat'; h.f = 6; h.x = x0 + (x1 - x0) * u; h.y = h.dasar + 0.25 * Math.sin(Math.PI * u); }); Object.assign(h, { x: x1, y: h.dasar, s: 'diam' });
