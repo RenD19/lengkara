@@ -38,6 +38,7 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | 27 Des 08.24 | Charge, dengan bonus damage bila titik puncak mengenai boss. Hitung cepat hanya untuk menghindar. |
 | 27 Des 15.44 | "Proyektil meledak di puncak dan meledak lebih dasyat jika kena target di puncak." |
 | 27 Des 15.46 | "Debris setelah meledak tetap melanjutkan perjalanan sesuai trajektori dan tetap berakhir di akar persamaan." |
+| 29 Des 08.58 | "Sedikit revisi untuk staff, ledakan di puncak cukup efek sirkular saja, tidak usah ada efek ledakan di tanah (sumbu x). Kemudian untuk panah penanda dari crossbow, buat panahnya terlihat setelah ditembakkan." Berlaku untuk ULTIMATE dan "Termasuk serangan biasa". |
 | 27 Des 16.02 | Damage sentuhan di luar puncak: "Tetap 12" |
 | 27 Des 16.36 | Memakai bentuk puncak y = a(x − xₚ)² + yₚ. "proyektil harus melalui 1 unit ke depan dan 1 unit ke atas (disitu adalah tempat ORB serangan staff). ORB terus mengikuti pemain disitu, visual akan terlihat jika sudah ada charge." |
 | 27 Des 16.42 | "Kristal melayang di tempat ORB". Bila lintasan tidak melaluinya, damagenya "signifikan lebih kecil". |

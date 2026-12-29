@@ -113,6 +113,13 @@ function gear() {   // Busur Parabola melayang di belakang pendekar
   ['katana', 'crossbow', 'staff'].slice(0, n).forEach((w, k) => { g.globalAlpha = k < G.isi.size ? 1 : 0.45; const [x, y] = [[10, 36], [38, 36], [24, 9]][k]; g.drawImage(c, k * 16, 0, 16, 24, x - 8, y - 23, 16, 24); }); g.globalAlpha = 1; g.drawImage(i, 288 + padam, 0, 48, 48, 0, 0, 48, 48); g.restore();
 }
 function bar(x, y, w, h, u, warna) { g.fillStyle = '#150b1b'; g.fillRect(x - px(2), y - px(2), w + px(4), h + px(4)); g.fillStyle = '#4a2a3a'; g.fillRect(x, y, w, h); g.fillStyle = warna; g.fillRect(x, y, w * Math.max(0, u), h); }
+/* Panah penanda crossbow: batang, mata panah, bulu, dan jejaknya; setelah tiba ia bergetar sebentar lalu tetap menancap */
+function gambarPenanda() {
+  const p = G.penanda; if (!p || !G.main || p.o !== G.o) return; const u = p.tiba ? G.t - p.tiba : -1, n = Math.max(S * 0.95, px(26)), jejak = u < 0 ? 0.8 : Math.max(0.3, 0.8 - u / 500); g.save(); g.lineCap = 'round'; g.globalAlpha = jejak; g.strokeStyle = '#bfe6ff'; g.lineWidth = px(1.5); g.setLineDash([px(5), px(5)]); g.beginPath(); g.moveTo(SX(p.x0), SY(p.y0)); g.lineTo(SX(p.x), SY(p.y)); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+  g.translate(SX(p.x), SY(p.y)); g.rotate(p.putar + (u >= 0 && u < 260 ? 0.12 * Math.sin(u / 14) * (1 - u / 260) : 0)); const m = px(8);
+  for (const [l, b, k, h] of [[px(6.5), '#150b1b', '#150b1b', px(4)], [px(2.5), '#f3e3c0', '#8fdcff', 0]]) { g.lineWidth = l; g.strokeStyle = b; g.beginPath(); g.moveTo(-n, 0); g.lineTo(-m, 0); g.stroke(); g.strokeStyle = k; g.lineWidth = l * 0.9; g.beginPath(); for (const d of [0, px(5)]) for (const s of [-1, 1]) { g.moveTo(-n + d + px(4), 0); g.lineTo(-n + d - px(2), s * px(5)); } g.stroke(); g.fillStyle = k; g.lineWidth = h; g.beginPath(); g.moveTo(0, 0); g.lineTo(-m * 1.3, -m * 0.75); g.lineTo(-m * 1.3, m * 0.75); g.closePath(); g.fill(); if (h) g.stroke(); }
+  g.restore();
+}
 /* Proyektil Staff of Vertex (proyektil-vertex.js). G.vertex diisi duel.js:
    { L, f, x0, y0, h, k, x2, laju, tSiap, x (letak meteor, null bila tidak terbang), tLedak, jenis } */
 /* ORB (aturan j): selalu 1 kotak di depan dan 1 kotak di atas kaki pendekar, kristal staff melayang di sana dan cahayanya terlihat bila ada tenaga Charge tersimpan. Ia menyusul pendekar dengan halus. */
@@ -151,7 +158,7 @@ function gambar() {
   const m = G.sapuan; if (m && Math.abs(m.x) < 16) tempel(m.s, m.f[Math.floor(G.t / 70) % 4], m.x, m.y, { arah: m.arah, skala: m.skala });
   gambarLembah(); gambarVertex();
   gambarMarah(); gambarLepas(); gambarBenda();
-  const p = G.peluru; if (p) tempel(p.s, Math.floor(G.t / 80) % 4, p.x, p.y, { putar: p.putar, skala: p.skala || 1 });
+  gambarPenanda(); const p = G.peluru; if (p) tempel(p.s, Math.floor(G.t / 80) % 4, p.x, p.y, { putar: p.putar, skala: p.skala || 1 });
   for (const e of G.fx) { const i = Math.floor((G.t - e.t0) / e.d); if (i < 0) continue; if (e.ke !== undefined) { const u = Math.min(1, (G.t - e.t0) / e.ms); tempel(e.s, e.f[i % e.f.length], e.x + (e.ke - e.x) * u, e.y + ((e.yk ?? e.y) - e.y) * u, { arah: e.arah, putar: e.putar, skala: e.skala }); } else if (i < e.f.length) tempel(e.s, e.f[i], e.x, e.y, { arah: e.arah, skala: e.skala }); }
   G.fx = G.fx.filter(e => G.t - e.t0 < (e.ms || e.d * e.f.length));
   if (G.fase !== 'latihan') { const w = S * 1.25, X = SX(h.x) - w / 2, Y = SY(h.y + 1.62); bar(X, Y, w, px(7), G.nyawa / ATURAN.pendekar.nyawa, '#62f08c'); teks(String(Math.max(0, G.nyawa)), X + w / 2, Y - px(9), '#f7eee0', 14); if (G.simpan) teks('+' + G.simpan, X + w + px(6), Y + px(3), '#cfd8ff', 14, 'left'); }

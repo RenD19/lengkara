@@ -600,3 +600,14 @@ Diukur di kelas: senjata yang dipilih, dan berapa kali jatuh ke jurang per perta
 | Arena lebih lega di ponsel | Ya | 360×670: hanya simbol di atas musuh, tidak ada tulisan meluap | ✅ |
 | Persamaan yang dicari sama | Tidak berubah | Letak bayangan dan kecepatan tidak diubah; `uji-tempo.js` 0 galat | ✅ |
 | Siswa lemah paham simbolnya | Risiko | Dijelaskan sekali di Level 1, dan akibatnya tetap ditulis di panel | ⏳ siswa |
+
+## Efek serangan staff dan crossbow, 2026-12-29 (permintaan j)
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Staff mengarah ke puncak | Perhatian ke titik puncak | Ledakan hanya cincin di puncak; tiang cahaya, lengkung, serpihan, dan ledakan di sumbu x dihapus. Debris tetap sampai akar | ✅ foto, ⏳ siswa |
+| Akar kedua staff kurang menonjol | Risiko | Debris dan garis putus-putus masih menunjuk ke akarnya | ⏳ siswa |
+| Panah penanda terlihat | Ya | Panah berbatang sekitar 1 kotak, terbang 160 + 80 ms per kotak (sebelumnya 90 + 55), menancap sampai kristal kena | ✅ |
+| Panah menutupi titik lemah di ponsel | Risiko | Label titik lemah memang disembunyikan saat menyerang, jadi tidak ada yang tertutup | ✅ |
+
+Alat: `skrip/foto-efek.js`.

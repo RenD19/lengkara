@@ -1,9 +1,9 @@
 /* PROYEKTIL STAFF OF VERTEX: Meteor Rune (gaya pilihan j) untuk pendekar dan Staff of Vertex.
    Meteor lahir dari lingkaran rune di kaki pendekar (titik akar x0), mengikuti persamaan, lalu SELALU meledak di titik puncak.
-     'biasa'   = tidak ada target di puncak: letupan kecil, cincinnya sebesar jarak kena (0,5 kotak)
-     'dahsyat' = target ada di puncak: hentakan, dua lengkung parabola, tiang cahaya di sumbu simetri, cincin rune
+     'biasa'   = tidak ada target di puncak: letupan kecil melingkar, cincinnya sebesar jarak kena (0,5 kotak)
+     'dahsyat' = target ada di puncak: cincin-cincin besar yang melebar dan cincin rune
      'inti'    = seperti 'dahsyat', berwarna emas, untuk titik lemah
-   Setelah meledak, debrisnya melanjutkan lintasan yang sama dan berakhir tepat di akar kedua (x2, 0).
+   Setelah meledak, debrisnya melanjutkan lintasan yang sama dan berakhir tepat di akar kedua (x2, 0), tanpa ledakan di sana (aturan j).
    Semua digambar dengan kode di lapisan piksel yang sama besar dengan sprite (52 piksel = 1 kotak).
    Tidak menyimpan keadaan: tiap gambar hanya bergantung pada waktu yang diberikan. */
 'use strict';
@@ -65,29 +65,17 @@ const ProyektilVertex = (() => {
   }
 
   /* ---------- Ledakan di titik puncak ---------- */
-  function bintang(x, y, r, tebal, C) { for (const [q, c] of [[1, C[2]], [0.62, C[1]], [0.4, C[0]]]) { const R = Math.round(r * q); g.fillStyle = c; for (let i = -R; i <= R; i++) { const w = Math.max(1, Math.round(tebal * q * (1 - Math.abs(i) / R) ** 2)); g.fillRect(x + i, y - (w >> 1), 1, w); g.fillRect(x - (w >> 1), y + i, w, 1); } } }
-  /* serpihan jatuh berpasangan, sama jauh dari sumbu simetri: tiap serpihan juga menempuh parabola */
-  function serpihan(x, y, n, laju, s, C, lantai) { for (let i = 0; i < n; i++) { const vx = (0.25 + acak(i + 3)) * laju, vy = (0.2 + acak(i + 17)) * laju * 1.15, hidup = 0.55 + acak(i + 31) * 0.45, u = s / hidup; if (u >= 1) continue; const yy = y - vy * s + 210 * s * s; if (yy > lantai) continue; const b = u < 0.45 ? 3 : u < 0.75 ? 2 : 1; for (const d of [-1, 1]) kotak(x + d * vx * s, yy, b, b, C[u < 0.3 ? 0 : u < 0.6 ? 2 : 3]); } }
-  function biasa(x, y, L, t, C, lantai) {
-    const u = jepit(t / LAMA.biasa), R = LEDAK.biasa * U; if (u < 0.22) { cahaya(x, y, R * 1.3, C[3], 0.6); bintang(x, y, R * 0.95, 5, C); cakram(x, y, 6 + L * 0.6, C[0]); return; }
-    const v = (u - 0.22) / 0.78, r = R * (0.55 + 0.45 * keluar(v)); g.globalAlpha = jepit((1 - v) * 1.8); cahaya(x, y, R, C[3], 0.35 * (1 - v)); if (v < 0.5) cakram(x, y, (1 - v * 2) * (7 + L), C[1]); cincin(x, y, r, v < 0.5 ? 2 : 1, C[2]); g.globalAlpha = 1; serpihan(x, y, 3 + L, 46, v * 0.5, C, lantai);
+  /* Hanya lingkaran yang melebar dari titik puncak (aturan j): tanpa tiang cahaya, lengkung, serpihan jatuh, maupun ledakan di tanah */
+  function biasa(x, y, L, t, C) {
+    const u = jepit(t / LAMA.biasa), R = LEDAK.biasa * U; if (u < 0.22) { cahaya(x, y, R * 1.3, C[3], 0.6); cakram(x, y, 6 + L * 0.6, C[0]); return; }
+    const v = (u - 0.22) / 0.78; g.globalAlpha = jepit((1 - v) * 1.8); cahaya(x, y, R, C[3], 0.35 * (1 - v)); if (v < 0.5) cakram(x, y, (1 - v * 2) * (7 + L), C[1]); cincin(x, y, R * (0.55 + 0.45 * keluar(v)), v < 0.5 ? 2 : 1, C[2]); g.globalAlpha = 1;
   }
-  function dahsyat(x, y, L, t, C, jenis, lantai) {
-    const k = 0.86 + L * 0.045, R = LEDAK[jenis] * U * k;
-    if (t < HENTI) { cahaya(x, y, R * 1.2, C[2], 0.8); bintang(x, y, Math.round(R * 1.25), 13, C); cakram(x, y, 15 + L, C[1]); cakram(x, y, 11 + L, C[0]); return; }
-    const s = (t - HENTI) / 1000, u = jepit((t - HENTI) / (LAMA[jenis] - HENTI)), m = keluar(jepit(u * 2.1));
-    /* tiang cahaya di sumbu simetri x = h, dari puncak sampai lantai */
-    if (u < 0.75) { const a = jepit((0.75 - u) * 3), w = Math.round((13 + L) * (1 - u) * jepit(u * 14)), H = lantai - y; g.save(); g.globalCompositeOperation = 'lighter'; for (const [q, c, b] of [[1.9, C[3], 0.28], [1, C[2], 0.5], [0.4, C[0], 0.85]]) { const ww = Math.max(1, Math.round(w * q)); g.globalAlpha = a * b; g.fillStyle = c; g.fillRect(x - (ww >> 1), y - Math.round(R * 1.15 * m), ww, H + Math.round(R * 1.15 * m)); } g.restore();
-      g.globalAlpha = a; cincin(x, lantai - 2, 34 * k * m + 4, 2, C[2], 0.28); cincin(x, lantai - 2, 22 * k * m + 3, 1, C[1], 0.28); g.globalAlpha = 1; }
-    cahaya(x, y, R * 1.25, C[3], 0.75 * (1 - u) ** 1.5);
-    /* gumpalan api */
-    if (u < 0.5) { const v = u / 0.5; for (const [q, c] of [[1, 4], [0.86, 3], [0.66, 2], [0.42, 0]]) for (let i = 0; i < 16; i++) { const a = i * 2.4 + acak(i) * 0.5, d = R * 0.56 * keluar(v) * Math.sqrt((i + 1) / 16), r = R * (0.31 - 0.009 * i) * q * (1 - v ** 1.7) * (0.7 + acak(i + 5) * 0.6) * (1 - (1 - q) * v * 1.1); if (r > 1) cakram(x + Math.cos(a) * d, y + Math.sin(a) * d, r, C[c]); } if (v < 0.45) cakram(x, y, R * 0.34 * (1 - v * 2), C[0]); }
-    /* dua lengkung kejut berbentuk parabola, puncaknya di titik ledakan */
-    for (const [tunda, tb, c] of [[0, 5, 1], [0.13, 3, 2]]) { const v = jepit((u - tunda) / 0.5); if (v <= 0 || v >= 1) continue; const lebar = R * 1.35 * keluar(v), yy = y - R * 0.55 * keluar(v); g.globalAlpha = jepit((1 - v) * 2.2); for (let i = -lebar; i <= lebar; i++) { const q = i / (R * 1.35), e = Math.max(1, Math.round(tb * (1 - (i / lebar) ** 2) + 0.4)); kotak(x + i, yy + q * q * R * 1.5, 1, e, C[c]); } g.globalAlpha = 1; }
-    /* cincin kejut + cincin rune */
-    if (u < 0.55) { g.globalAlpha = jepit((0.55 - u) * 4); cincin(x, y, R * m, u < 0.18 ? 4 : u < 0.35 ? 3 : 2, C[u < 0.18 ? 0 : 2]); g.globalAlpha = 1; }
-    const a = jepit((1 - u) * 2.2) * jepit(u * 9); g.globalAlpha = a; const rr = R * 0.72 * m; cincin(x, y, rr, 1, C[2], 1, [12, t / 900]); const n = 6 + Math.round(L * 0.7); for (let j = 0; j < n; j++) { const b = j * TAU / n - t / 900; glif(x + Math.cos(b) * rr, y + Math.sin(b) * rr, j, C[u < 0.5 ? 0 : 1], 2, C[5]); } g.globalAlpha = 1;
-    serpihan(x, y, 10 + L * 2, 150 * k, s, C, lantai);
+  function dahsyat(x, y, L, t, C, jenis) {
+    const k = 0.86 + L * 0.045, R = LEDAK[jenis] * U * k; if (t < HENTI) { cahaya(x, y, R * 1.2, C[2], 0.8); cakram(x, y, 17 + L, C[2]); cakram(x, y, 12 + L, C[0]); return; }
+    const u = jepit((t - HENTI) / (LAMA[jenis] - HENTI)), m = keluar(jepit(u * 2.1)); cahaya(x, y, R * 1.25, C[3], 0.75 * (1 - u) ** 1.5);
+    if (u < 0.4) { const v = u / 0.4; for (const [q, c] of [[0.5, 4], [0.42, 3], [0.32, 2], [0.2, 0]]) { g.globalAlpha = jepit((1 - v) * 2); cakram(x, y, R * q * (0.5 + 0.5 * keluar(v)) * (1 - v ** 2), C[c]); } g.globalAlpha = 1; }
+    for (const [tunda, tb, c] of [[0, 4, 0], [0.12, 3, 2], [0.24, 2, 3]]) { const v = jepit((u - tunda) / 0.55); if (v <= 0 || v >= 1) continue; g.globalAlpha = jepit((1 - v) * 2.4); cincin(x, y, R * keluar(v), Math.max(1, Math.round(tb * (1 - v * 0.6))), C[c]); g.globalAlpha = 1; }
+    g.globalAlpha = jepit((1 - u) * 2.2) * jepit(u * 9); const rr = R * 0.72 * m; cincin(x, y, rr, 1, C[2], 1, [12, t / 900]); const n = 6 + Math.round(L * 0.7); for (let j = 0; j < n; j++) { const b = j * TAU / n - t / 900; glif(x + Math.cos(b) * rr, y + Math.sin(b) * rr, j, C[u < 0.5 ? 0 : 1], 2, C[5]); } g.globalAlpha = 1;
   }
 
   /* ---------- Debris: pecahan meteor yang meneruskan persamaannya sampai akar kedua ----------
@@ -95,7 +83,7 @@ const ProyektilVertex = (() => {
      Pecahan pertama tepat di lintasan; yang lain menyebar di tengah jalan lalu merapat lagi, jadi semuanya jatuh di x2. */
   const susul = L => 150 + L * 28;   // ms antara pecahan pertama dan terakhir
   /* a > 0 (lembah.js): letak(u) = titik di lintasan, tiba = lama perjalanan, y2 = tinggi ujungnya */
-  const lamaDebris = p => (p.tiba ?? Math.abs(p.x2 - p.h) / p.laju) + susul(p.L) + 620;
+  const lamaDebris = p => (p.tiba ?? Math.abs(p.x2 - p.h) / p.laju) + susul(p.L);
   function debris(p, t) {
     const C = p.jenis === 'inti' ? EMAS : warna(p.L), d = Math.sign(p.x2 - p.h), J = Math.abs(p.x2 - p.h), tiba = p.tiba ?? J / p.laju, besar = p.jenis === 'biasa' ? 0 : 1, n = 9 + p.L * 2 + besar * 5, sebar = (8 + p.L + besar * 7) * Math.min(1, J / 2);
     const di = (i, um) => { const u = um / tiba, x = p.letak ? p.letak(jepit(u))[0] : p.h + d * J * u, m = (p.f(x + 0.01) - p.f(x - 0.01)) / 0.02, q = Math.hypot(1, m), o = i ? (acak(i + 60) - 0.5) * 2 * sebar * Math.sin(Math.PI * Math.sqrt(jepit(u))) : 0; return [X(x) + o * m / q, Y(p.f(x)) + o / q]; };
@@ -103,10 +91,6 @@ const ProyektilVertex = (() => {
       const um = p.umur - i / n * susul(p.L); if (um < 0 || um >= tiba) continue; const b = i === 0 ? 4 + besar : acak(i + 80) > 0.55 ? 3 + besar : 2 + besar * 0.6;
       for (let k = 7; k >= 1; k--) { const v = um - k * 13; if (v < 0) continue; const [x, y] = di(i, v), w = Math.max(1, b * (1 - k / 8)); cakram(x, y, w - 1, C[k > 4 ? 4 : k > 2 ? 3 : 2]); }
       const [x, y] = di(i, um); if (i && i % 3 === 0) glif(x, y, i + Math.floor(t / 90), C[0], b > 3 ? 2 : 1, C[5]); else { cakram(x, y, b, C[4]); cakram(x, y, b - 1, C[2]); cakram(x, y, b - 2, C[0]); }
-    }
-    const z = p.umur - tiba; if (z >= 0) {   // berakhir di akar: percikan dan lingkaran rune kecil di (x2, 0)
-      const u = jepit(z / (susul(p.L) + 620)), x = X(p.x2), y = Y(p.y2 ?? 0) - 2, a = jepit((1 - u) * 2.2), r = (12 + p.L + besar * 5) * keluar(jepit(u * 3)); g.globalAlpha = a; cahaya(x, y, r * 1.7, C[3], 0.6 * a); if (!p.y2) { cincin(x, y, r, 2, C[2], 0.3); cincin(x, y, r * 0.55, 1, C[1], 0.3); } g.globalAlpha = 1;
-      if (z < 160) bintang(x, y, Math.round((12 + besar * 6) * (1 - z / 220)), 4, C); serpihan(x, y - 2, 5 + besar * 3, 62, z / 1000, C, Y(0));
     }
   }
 
@@ -121,7 +105,7 @@ const ProyektilVertex = (() => {
       if (s.segel) segel(s.segel.x0, s.segel.L, s.segel.u); if (s.simpanan) simpanan(s.simpanan.x, s.simpanan.y, s.simpanan.L, t); if (s.kumpul) kumpul(s.kumpul.x, s.kumpul.y, s.kumpul.L, s.kumpul.u, t);
       if (s.terbang) { const p = s.terbang; trail(p.f, p.x0, p.x, p.d, p.L, t); bola(X(p.x), Y(p.f(p.x)), p.L, t); }
       if (b) debris(b, t);   // di bawah ledakan, jadi keluar dari dalam apinya
-      if (e) { const C = e.jenis === 'inti' ? EMAS : warna(e.L), x = X(e.x), y = Y(e.y), lantai = Y(e.y < 0 ? e.y - 1.2 : 0); if (e.jenis === 'biasa') biasa(x, y, e.L, e.umur, C, lantai); else dahsyat(x, y, e.L, e.umur, C, e.jenis, lantai); }
+      if (e) { const C = e.jenis === 'inti' ? EMAS : warna(e.L), x = X(e.x), y = Y(e.y); if (e.jenis === 'biasa') biasa(x, y, e.L, e.umur, C); else dahsyat(x, y, e.L, e.umur, C, e.jenis); }
       tempel(k);
     },
   };
