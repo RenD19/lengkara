@@ -1,10 +1,10 @@
-/* ULTIMATE tiap senjata (KEPUTUSAN j 2026-12-29): katana Meteor Parabola, crossbow Comet Bolt, staff Twin Meteor.
+/* ULTIMATE tiap senjata (KEPUTUSAN j 2026-12-29): katana Meteor Parabola, crossbow Comet Bolt, staff Twin Meteor; untuk a > 0 Abyss Crescent, Abyss Comet, Twin Descent.
    Musuh bergerak ke bayangannya, dibekukan di sana dalam SATU impact frame (juga di udara), lalu serangan utama menempuh persamaan siswa sampai titik kena.
    Berkas ini hanya gambar dan tempo SAMPAI titik kena. Damage, combo, jatuhnya musuh, dan pendaratan tetap di main() (duel.js). Tempo di ATURAN.ultimateTempo. */
 'use strict';
 const { ULTIMATE, ULT_AKTIF } = (() => {
-Object.assign(ST, { uMaju: hero192('dash-maju'), uTebas: hero192('dash-tebas'), uCharge: hero192('charge'), uBekas: { f: 'bekas-tebasan', w: 241, h: 120, ax: 120, ay: 62 }, uAura: { f: 'aura-3', w: 256, h: 200, ax: 128, ay: 186 }, uApi: { f: 'tebasan-api', w: 88, h: 88, ax: 41, ay: 44 } });   // uApi = tebasan terakhir Meteor Flame (gambar j 2026-12-29), 6 gambar: 1 menyala, 2-3 penuh, 4-6 padam
-for (const k of ['uMaju', 'uTebas', 'uCharge', 'uBekas', 'uAura', 'uApi']) ST[k].img = muat(ST[k].f);
+Object.assign(ST, { uMaju: hero192('dash-maju'), uTebas: hero192('dash-tebas'), uCharge: hero192('charge'), uAura: { f: 'aura-3', w: 256, h: 200, ax: 128, ay: 186 }, uApi: { f: 'tebasan-api', w: 88, h: 88, ax: 41, ay: 44 } });   // uApi = bekas tebasan Meteor Flame (gambar j 2026-12-29), 6 gambar: 1 menyala, 2-3 penuh, 4-6 padam
+for (const k of ['uMaju', 'uTebas', 'uCharge', 'uAura', 'uApi']) ST[k].img = muat(ST[k].f);
 const T_ULT = ATURAN.ultimateTempo;
 const EMAS_ = ['#fffceb', '#ffd66e', '#de9632'], BIRU_ = ['#f2fbff', '#8fdcff', '#3f7fd0'];
 const V_ = { aktif: false, belakang: [], depan: [], impact: null, sembunyi: false, beku: 0, pita: [], pita2: [] };
@@ -71,8 +71,8 @@ async function kunci(r, staff) {
 const ledakBiru = (x, y, R = 2) => { efekHidup(V_.depan, t => { const u = jp(t / 620), v = keluar_(u); cahaya_(x, y, R * 1.5, '#6fc8ffc0', 1 - u); if (u < .35) { g.fillStyle = '#f2fbff'; g.beginPath(); g.arc(SX(x), SY(y), S * R * .5 * (1 - u / .35), 0, 7); g.fill(); } lingkar_(x, y, R * v, 5 * (1 - u) + 1, '#f2fbff', 1 - u, false); lingkar_(x, y, R * .68 * v, 3, '#8fdcff', 1 - u, false); }, 620); G.fx.push({ s: 'bautBiru', f: [8, 9, 10, 11], d: 80, x, y, t0: G.t, skala: 3 }); };
 const cincinMerah = r => impactKena(r, (w, s) => { g.strokeStyle = '#c8141e'; for (const [R, z] of [[1.7, 11], [2.5, 5], [3.4, 3]]) { g.lineWidth = px(z); g.beginPath(); g.arc(SX(r.h), SY(r.k), (R + s * .22) * S, 0, 7); g.stroke(); } });
 
-/* ===== KATANA: METEOR PARABOLA ===== */
-async function meteorParabola(r) {
+/* Pembuka katana: dua tebasan dalam satu impact frame di bayangan musuh */
+async function bukaKatana(r) {
   bersih(); const o = r.o, h = G.hero, k = G.raja, d = r.d, A_ = r.x0, y0 = h.dasar, T = T_ULT, taruh = t => { const z = letakRaja(o, t); k.x = z.x; k.y = z.y; pasang(z.pose); }, tiba = o.gerak ? waktuRaja(o) : 0, ms = Math.max(T.charge, tiba), mulai = ms + T.terjang;
   h.arah = d; h.s = 'uCharge'; efekHidup(V_.belakang, t => { g.globalAlpha = jp(t / 120); tempel('uAura', Math.floor(t / 70) % 4, h.x, y0, { skala: lerp_(.7, 1.1, jp(t / ms)) }); }, ms);
   await gerak(ms, (u, t) => { h.f = Math.floor(u * 7.9) % 4; taruh(t - mulai + tiba); }); h.s = 'uMaju'; h.f = 1; debu_(A_, 1.4); await gerak(T.terjang, (u, t) => { h.x = lerp_(A_, A_ + d * .7, u); taruh(t - T.terjang + tiba); }); taruh(tiba);
@@ -83,15 +83,20 @@ async function meteorParabola(r) {
     balikWarna(w => sabet(...S1, 13, w, null, keluar_(a))); if (b) balikWarna(w => sabet(...S2, 13, w, null, keluar_(b))); if (b >= 1) bintangMerah(cx, cy, 1 + .5 * Math.sin((t - 2 * T.tebas) / T.tahan * Math.PI));
   });
   h.x = A_; h.y = y0; h.arah = d; h.s = 'uMaju'; h.f = 2; debu_(A_, .9); serpih(cx, cy, 18, EMAS_, .8); let lepas = null;
-  efekHidup(V_.depan, t => { if (lepas !== null) return; const denyut = 6 * (1 + .18 * Math.sin(t / 90)), f = .16 * jp(t / 300); for (const q of [S1, S2]) { const c = v => cx + (v - cx) * .6, e = v => cy + (v - cy) * .6; sabet(c(q[0]), e(q[1]), c(q[2]), e(q[3]), denyut, '#fffceb', '#de9632', 1, f); } }, 4000); await jeda(240);
+  efekHidup(V_.depan, t => { if (lepas !== null) return; const denyut = 6 * (1 + .18 * Math.sin(t / 90)), f = .16 * jp(t / 300); for (const q of [S1, S2]) { const c = v => cx + (v - cx) * .6, e = v => cy + (v - cy) * .6; sabet(c(q[0]), e(q[1]), c(q[2]), e(q[3]), denyut, '#fffceb', '#de9632', 1, f); } }, 4000); await jeda(240); return { lepas: () => { lepas = G.t; } };
+}
+/* Bekas tebasan setelah impact frame: Meteor Flame (KEPUTUSAN j 2026-12-29, menggantikan cahaya kuning). putar = PI untuk tebasan yang naik. 93 = panjang tebasan di gambarnya, 5,6 = panjangnya di arena (kotak) */
+const URUT_API = [[0, 50], [1, 80], [2, 80], [1, 80], [2, 80], [3, 110], [4, 110], [5, 130]], API_ = ['#c8141e', '#de7a22', '#ffce5a'];
+function bekasApi(r, putar) { efekHidup(V_.depan, t => { for (const [f, ms] of URUT_API) { if (t < ms) return tempel('uApi', f, r.x + r.d * .2, r.y, { skala: 5.6 * U / 93, arah: r.d, putar }); t -= ms; } }, 760); serpih(r.x, r.y, 26, API_); }
+/* ===== KATANA: METEOR PARABOLA ===== */
+async function meteorParabola(r) {
+  const K = await bukaKatana(r), h = G.hero, d = r.d, A_ = r.x0, T = T_ULT;
   /* lompat di lintasan persamaan. Titik kena sebelum puncak: pendekar menyayat sambil naik, tanpa menggantung di puncak yang belum dilewati. */
   const naik = (r.x - r.h) * d <= .05; h.s = 'lompat'; h.f = 1; await jeda(70); debu_(A_, 1.4); V_.lamaPita = 260; const maju = (x, f, w) => { h.x = x; h.y = Math.max(0, r.f(x)); h.f = f; kurvaKe(r, x, '#ffd23c'); titikPita(V_.pita, r, x, w); };
   const kilat = () => impact(T.puncak, () => { g.fillStyle = '#2a170d'; g.fillRect(0, 0, W, H); sinar(h.x - d * .5, h.y + 1.5, '#ffce5a', 34, 1.4, 7); siluetRaja('#ffce5a'); siluetHero('#ffffff'); });
   if (naik) { await gerak(T.naik, u => maju(lerp_(A_, r.x, 1 - (1 - u) ** 2), u < .5 ? 2 : u < .85 ? 3 : 5, .34 * (.5 + .6 * u))); }
   else { await gerak(T.naik, u => maju(lerp_(A_, r.h, keluar_(u)), u < .45 ? 2 : 3, .34 * (.4 + .3 * u))); await kilat(); await gerak(110, () => { h.f = 4; }); await gerak(T.turun, u => maju(lerp_(r.h, r.x, masuk_(u)), u < .55 ? 4 : 5, .34 * (.7 + .5 * u))); }
-  h.f = 5; lepas = G.t; const api = f => tempel('uApi', f, r.x + d * .2, r.y, { skala: 5.6 * U / 93, arah: d });   // 93 = panjang tebasan di gambarnya, 5,6 = panjangnya di arena (kotak)
-  await impactKena(r, (w, s, t) => api(t < 45 ? 0 : 1 + Math.floor((t - 45) / 55) % 2)); efekHidup(V_.depan, t => { if (t < 330) api(3 + Math.floor(t / 110)); }, 400);
-  const D = [40, 50, 70, 170, 230, 240]; efekHidup(V_.depan, t => { let f = 0; while (f < 5 && t >= D[f]) { t -= D[f]; f++; } tempel('uBekas', f, r.x + d * .15, r.y - .35, { skala: 1.9, arah: d }); }, 800); serpih(r.x, r.y);
+  h.f = 5; K.lepas(); await impactKena(r, (w, n) => sabet(r.x + d * 1.5, r.y + 2.1, r.x - d * 1.1, r.y - 2.2, 15 - n * 2, w, null, 1, 0, -d * .22)); bekasApi(r, 0);
 }
 const bintangMerah = (x, y, q) => { g.fillStyle = '#c8141e'; const X = SX(x), Y = SY(y), z = S * .42 * q; g.beginPath(); for (let i = 0; i < 8; i++) { const s = i % 2 ? .28 : 1, c = i * Math.PI / 4; g.lineTo(X + Math.cos(c) * z * s, Y + Math.sin(c) * z * s); } g.fill(); };
 /* ===== CROSSBOW: COMET BOLT ===== */
@@ -113,10 +118,38 @@ async function twinMeteor(r) {
   await jeda(T_ULT.isi); h.f = 2; terbang = true; G.goyang = G.t + 90; await gerak(T_ULT.kembar, u => { x = lerp_(r.x0, r.h, 1 - (1 - u) ** 1.7); kurvaKe(r, x, '#ffd23c'); }); K.lepas(); await cincinMerah(r); habis = true;
   efekHidup(V_.depan, t => { for (const [td, z, c] of [[60, 7, '#fffceb'], [170, 4, '#ffd66e'], [290, 3, '#de9632']]) { const u = jp((t - td) / 620); if (u > 0 && u < 1) lingkar_(r.h, r.k, 3.4 * keluar_(u), z * (1 - u) + 1, c, jp((1 - u) * 1.4), false); } }, 1000);
 }
-const JURUS = { katana: meteorParabola, crossbow: cometBolt, staff: twinMeteor };
+/* ===== a > 0, lewat bawah tanah (KEPUTUSAN j 2026-12-29). r.R = hasil nilaiLembah(); s = jarak tempuh di jalurnya ===== */
+const Lt = (r, s) => letakLembah(r.R, s), jejakU = (r, s0, s1, w) => garisJalur(r.R.jalur, s0, s1, w), grafikKena = r => jejakU(r, 0, r.R.sKena, '#c8141e'), dasarU = r => r.R.jalur.reduce((a, b) => b[1] < a[1] ? b : a)[2];
+const arahDi = (r, s) => { const [x, y] = Lt(r, Math.max(0, s - .1)), [u, v] = Lt(r, s + .1); return Math.atan2(-(v - y), u - x); };
+const kilatTitik = (x, y, R, w = '#fffceb') => efekHidup(V_.depan, t => { const u = jp(t / 420); lingkar_(x, y, R * keluar_(u), 7 * (1 - u) + 1, w, (1 - u), false); lingkar_(x, y, R * .6 * keluar_(u), 4 * (1 - u) + 1, '#ffce5a', (1 - u), false); }, 420);
+const semburan = (x, k = 1.6, y = 0) => { debu_(x, k, y); G.goyang = Math.max(G.goyang, G.t + 260); };
+const penandaAkar = r => efekHidup(V_.depan, t => { for (const [x, y] of [[r.x0, r.R.y0], [r.R.x2, Math.max(0, r.R.puncak[1])]]) lingkar_(x, y, .18 + .06 * Math.sin(t / 90), 3, '#8fdcff', jp(t / 200), false); }, 4200);
+async function pukulTanah(r) { const h = G.hero; h.s = 'lompat'; h.f = 1; await jeda(110); h.f = 4; const y0 = h.dasar; await gerak(150, u => { h.y = y0 + 1.1 * Math.sin(Math.PI * u); }); h.y = y0; h.f = 5; semburan(r.x0, 1.3, y0); }
+function sabitU(r, s0, s1, tebal, cermin = false) { if (s1 - s0 < .1) return; const n = 34, h = r.R.puncak[0], P = Array.from({ length: n + 1 }, (_, i) => { const [x, y] = Lt(r, s0 + (s1 - s0) * i / n); return [cermin ? 2 * h - x : x, y]; });
+  const sisi = (b, d) => P.map(([x, y], i) => { const [p, q] = P[Math.max(0, i - 1)], [u, v] = P[Math.min(n, i + 1)], l = Math.hypot(u - p, v - q) || 1, k = b * Math.sin(Math.PI * Math.min(1, .03 + .97 * (i / n)) ** 2.2) * d; return [SX(x - (v - q) / l * k), SY(y + (u - p) / l * k)]; });
+  for (const [b, c] of [[1.25, '#4a1018'], [1, '#c8141e'], [.72, '#de7a22'], [.46, '#ffce5a'], [.2, '#fffceb']]) { g.fillStyle = c; g.beginPath(); for (const [x, y] of [...sisi(b * tebal, 1), ...sisi(b * tebal, -1).reverse()]) g.lineTo(x, y); g.fill(); } }
+async function akhirKatana(r) { const d = r.d; await impactKena(r, (w, n) => { grafikKena(r); sabet(r.x - d * 1.1, r.y - 2.2, r.x + d * 1.5, r.y + 2.1, 15 - n * 2, w, null, 1, 0, d * .22); }); bekasApi(r, Math.PI); }
+/* katana: ABYSS CRESCENT */
+async function abyssCrescent(r) { const K = await bukaKatana(r); penandaAkar(r); await pukulTanah(r); let s = 0, habis = null; const R = r.R; efekHidup(V_.depan, t => { const a = habis === null ? 1 : 1 - jp((G.t - habis) / 380); if (a <= 0) return; g.save(); g.globalAlpha = a; jejakU(r, 0, s, '#ffd23c'); const naik = jp((s - R.sMuncul) / 2); sabitU(r, Math.max(0, s - 3 - 1.5 * naik), s, .2 + .24 * jp(s / R.sKena) + .16 * naik); g.restore(); }, 6000);
+  const sp = dasarU(r); await gerak(430, u => { s = sp * masuk_(u) ** .7; }); kilatTitik(...R.puncak, 1.7); G.goyang = G.t + 160; await jeda(60); await gerak(250, u => { s = lerp_(sp, R.sMuncul, u); }); semburan(R.x2, 1.9); await gerak(150, u => { s = lerp_(R.sMuncul, R.sKena, u); }); habis = G.t; K.lepas(); await akhirKatana(r); }
+/* crossbow: ABYSS COMET */
+const isiPanah = async r => { const h = G.hero, y0 = r.R.y0 + .35; h.f = 1; let ada = true; efekHidup(V_.depan, t => { if (!ada) return; const u = jp(t / T_ULT.isi); for (let i = 0; i < 14; i++) { const v = (t / 420 + i / 14) % 1, a = i * 2.4; g.fillStyle = BIRU_[i % 2]; g.globalAlpha = v; const R = (1 - v) * 1.6 * S; g.fillRect(SX(r.x0) + Math.cos(a) * R, SY(y0) + Math.sin(a) * R, px(4), px(4)); } g.globalAlpha = 1; cahaya_(r.x0, y0, 1.3 * u, '#8fdcffd0'); baut_(r.x0, y0, arahDi(r, .1), .6 + 1.2 * u); }, 2000); await jeda(T_ULT.isi); ada = false; h.f = 2; semburan(r.x0, 1.4, r.R.y0); };
+const ekorU = (r, s, L, tebal) => { const n = 22; for (const [k, c] of [[1.5, '#2a6fd0'], [1, '#6fc8ff'], [.45, '#ffffff']]) { g.fillStyle = c; const A = [], B = []; for (let i = 0; i <= n; i++) { const q = Math.max(0, s - L + L * i / n), [x, y] = Lt(r, q), a = arahDi(r, q), w = tebal * k * (i / n) ** 1.3; A.push([SX(x - Math.sin(a) * w), SY(y - Math.cos(a) * w)]); B.unshift([SX(x + Math.sin(a) * w), SY(y + Math.cos(a) * w)]); } g.beginPath(); for (const p of [...A, ...B]) g.lineTo(...p); g.fill(); } };
+const tamatPanah = async r => { await impactKena(r, (w, s) => { grafikKena(r); const a = arahDi(r, r.R.sKena), c = Math.cos(a), i = -Math.sin(a); sabet(r.x - c * 4, r.y - i * 4, r.x + c * 4, r.y + i * 4, 12 - s * 2, '#c8141e'); }); ledakBiru(r.x, r.y, 2.2); };
+async function abyssComet(r) { const K = await kunci(r); penandaAkar(r); await isiPanah(r); const R = r.R, sp = dasarU(r); let s = 0, habis = null, pusar = []; efekHidup(V_.depan, t => { const a = habis === null ? 1 : 1 - jp((G.t - habis) / 300); if (a <= 0) return; g.save(); g.globalAlpha = a; jejakU(r, 0, s, '#8fdcff'); if (habis === null) { const b = lerp_(1.4, 3.6, jp(s / R.sKena)), [x, y] = Lt(r, s); ekorU(r, s, 4.2, .15 * b); cahaya_(x, y, 1.7, '#6fc8ffb0'); baut_(x, y, arahDi(r, s), b); } g.restore(); }, 6000);
+  const gel = (a, b, ms) => { let n = 0; return gerak(ms, u => { s = lerp_(a, b, u); if (Math.floor(u * 3) > n) { n++; const [x, y] = Lt(r, s); efekHidup(V_.depan, t => { const v = jp(t / 380); lingkar_(x, y, .3 + 1.1 * keluar_(v), 3, '#6fc8ff', 1 - v, false); }, 380); } }); }; await gel(0, sp, 380); kilatTitik(...R.puncak, 1.5, '#8fdcff'); await gel(sp, R.sMuncul, 260); semburan(R.x2, 1.9); K.lepas(); await gerak(150, u => { s = lerp_(R.sMuncul, R.sKena, u); }); habis = G.t; await tamatPanah(r); }
+/* staff: TWIN DESCENT, semua ledakannya melingkar */
+const bolaU = (x, y, a, b = 1) => { cahaya_(x, y, 1.5 * b, '#ffce5ab0'); for (const [k, c] of [[.42, '#de7a22'], [.32, '#ffce5a'], [.18, '#fffceb']]) { g.fillStyle = c; g.beginPath(); g.arc(SX(x), SY(y), S * k * b, 0, 7); g.fill(); } };
+const ekorEmas = (r, s, L, tebal, cermin) => { const h = r.R.puncak[0], n = 20; for (const [k, c] of [[1.5, '#de7a22'], [1, '#ffce5a'], [.45, '#fffceb']]) { g.fillStyle = c; const A = [], B = []; for (let i = 0; i <= n; i++) { const q = Math.max(0, s - L + L * i / n), [x0, y] = Lt(r, q), x = cermin ? 2 * h - x0 : x0, a = cermin ? Math.PI - arahDi(r, q) : arahDi(r, q), w = tebal * k * (i / n) ** 1.3; A.push([SX(x - Math.sin(a) * w), SY(y - Math.cos(a) * w)]); B.unshift([SX(x + Math.sin(a) * w), SY(y + Math.cos(a) * w)]); } g.beginPath(); for (const p of [...A, ...B]) g.lineTo(...p); g.fill(); } };
+const novaU = r => { const [x, y] = r.R.puncak; G.goyang = G.t + 420; efekHidup(V_.depan, t => { cahaya_(x, y, 3.2 * (1 - jp(t / 700)) + .1, '#ffce5ad0'); for (const [td, z, c, R] of [[0, 9, '#fffceb', 2.2], [90, 6, '#ffd66e', 3], [190, 4, '#de9632', 3.8]]) { const u = jp((t - td) / 620); if (u > 0 && u < 1) lingkar_(x, y, R * keluar_(u), z * (1 - u) + 1, c, jp((1 - u) * 1.5), false); } }, 900); serpih(x, y, 26, EMAS_, 1.2); };
+const sumbu = r => efekHidup(V_.belakang, t => { const u = keluar_(jp(t / 300)), [h, k] = r.R.puncak; g.strokeStyle = '#ffd23c'; g.lineWidth = px(2.5); g.setLineDash([px(9), px(6)]); g.beginPath(); g.moveTo(SX(h), SY(2)); g.lineTo(SX(h), SY(2 + (k - 3) * u)); g.stroke(); }, 2600);
+const tamatStaff = async r => { await impactKena(r, () => { grafikKena(r); for (const [R, z] of [[1.5, 10], [2.3, 6], [3.1, 3]]) lingkar_(r.x, r.y, R, z, '#c8141e', 1, false); }); efekHidup(V_.depan, t => { for (const [td, z, c] of [[0, 9, '#fffceb'], [90, 5, '#ffd66e'], [200, 3, '#de9632']]) { const u = jp((t - td) / 560); if (u > 0 && u < 1) lingkar_(r.x, r.y, 3 * keluar_(u), z * (1 - u) + 1, c, jp((1 - u) * 1.4), false); } }, 900); serpih(r.x, r.y); };
+async function twinDescent(r) { const K = await kunci(r, true), R = r.R, sp = R.sPuncak, hh = R.puncak[0]; sumbu(r); let s = 0, tahap = 0, habis = null; const h = G.hero; h.f = 1; efekHidup(V_.depan, t => { if (habis !== null) return; const [x, y] = Lt(r, s); if (tahap < 2) { const b = tahap ? 1.1 : .5 + .6 * jp(t / 380); if (tahap) { jejakU(r, 0, s, '#ffd23c'); ekorEmas(r, s, 3, .24); ekorEmas(r, s, 3, .24, true); } bolaU(x, y, 0, b); bolaU(2 * hh - x, y, 0, b); if (Math.abs(x - hh) > .6) { g.strokeStyle = '#ffffff'; g.lineWidth = px(1.5); g.setLineDash([px(4), px(5)]); g.beginPath(); g.moveTo(SX(x), SY(y)); g.lineTo(SX(2 * hh - x), SY(y)); g.stroke(); g.setLineDash([]); } } else { jejakU(r, 0, s, '#ffd23c'); if (tahap === 3) { ekorEmas(r, s, Math.min(4, s - sp), .42); bolaU(x, y, 0, 1.9); } } }, 6000);
+  await jeda(T_ULT.isi); h.f = 2; tahap = 1; await gerak(560, u => { s = sp * masuk_(u) ** .75; }); tahap = 2; novaU(r); await jeda(240); tahap = 3; await gerak(280, u => { s = lerp_(sp, R.sMuncul, u); }); K.lepas(); await gerak(160, u => { s = lerp_(R.sMuncul, R.sKena, u); }); habis = G.t; await tamatStaff(r); }
+const JURUS = { katana: meteorParabola, crossbow: cometBolt, staff: twinMeteor }, JURUS_BAWAH = { katana: abyssCrescent, crossbow: abyssComet, staff: twinDescent };
 /* Animasinya hanya untuk lintasan yang benar-benar sampai di bayangan musuh. Selain itu (menyerempet, puncak meleset, ORB tidak dilewati) serangannya tampil biasa. */
-const ULT_AKTIF = (r, w, o) => (r.jenis === 'inti' || r.jenis === 'badan') && !r.serempet && !r.kecil && !o.S.jatuh && !!JURUS[w];
+const ULT_AKTIF = (r, w, o) => (!r.lembah || r.sKena > Math.max(r.sMuncul, r.sPuncak ?? 0) + .05) && (r.jenis === 'inti' || r.jenis === 'badan') && !r.serempet && !r.kecil && !o.S.jatuh && !!JURUS[w];
 /* r = hasil nilai(). Selesai tepat di titik kena; sisa efeknya hilang sendiri. */
-async function ULTIMATE(r, w, o) { await JURUS[w]({ f: r.f, x0: r.x0, x2: r.x2, y2: r.y2, h: r.puncak[0], k: r.puncak[1], x: r.x, y: r.y, d: r.d, o }); V_.tutup = G.t + 2400; }
+async function ULTIMATE(r, w, o) { await (r.lembah ? JURUS_BAWAH : JURUS)[w]({ R: r, f: r.f, x0: r.x0, x2: r.x2, y2: r.y2 ?? 0, h: r.puncak[0], k: r.puncak[1], x: r.x, y: r.y, d: r.d, o }); V_.tutup = G.t + 2400; }
 return { ULTIMATE, ULT_AKTIF };
 })();

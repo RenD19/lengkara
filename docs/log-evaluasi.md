@@ -628,3 +628,16 @@ Katana Meteor Parabola, crossbow Comet Bolt, staff Twin Meteor. Damage tidak ber
 | Perangkat: paling berat di ponsel | CPU 6× lebih lambat, 360×670: katana 41 fps (biasa 45), crossbow 39 (48), staff 30 (37). vivo Y21 belum | ⚠️ |
 
 Dua masalah lama ikut ditemukan dan diperbaiki: lawan boss Level 1 dan 2, mendarat di angka pecahan (mis. 1,5) membuat permainan berhenti karena tidak ada serangan yang adil dari sana, sehingga pendekar kini melangkah ke angka bulat; staff dengan ORB yang muncul tepat di dinding tebing membuat giliran macet.
+
+## Perubahan 2026-12-29 (2): ULTIMATE untuk *a* > 0
+
+Katana Abyss Crescent, crossbow Abyss Comet, staff Twin Descent. Memakai ketiga slot combo dengan +30. Uji: `BAWAH=1 node skrip/uji-ultimate.js`.
+
+| Prediksi (briefing) | Hasil | Status |
+|---|---|---|
+| Ide kunci menguat: titik terendah, kedua akar, dan arah buka terlihat | Seluruh lintasan digambar dari akar pertama sampai titik kena; belum terukur pada siswa | ⏳ siswa |
+| Beban kognitif sedikit naik | Belum terukur | ⏳ siswa |
+| Risiko: *a* negatif lebih mudah, jadi jarang dipakai | Belum terukur; bandingkan `REKAP.bawah` dan `REKAP.ultimate` | ⏳ siswa |
+| Risiko: damage mengecil bila *a* besar | Terjadi: titik lemah 62 bisa turun sampai 19 (katana), aturan pengali lama | ⚠️ |
+| Tidak perlu menghindar setelah kena | Tidak ada balasan atau sapuan di semua pertarungan | ✅ uji |
+| Perangkat setara ULTIMATE biasa | CPU 6× lebih lambat: 37 sampai 39 fps, serangan bawah tanah biasa 40 sampai 41. Satu bingkai sekitar 0,7 detik saat arena mengecil sudah ada pada serangan biasa | ✅ simulasi, vivo Y21 belum |
