@@ -591,3 +591,12 @@ Alat: `skrip/uji-level4.js`, `skrip/seimbang-level4.js`, `skrip/foto-level4.js`,
 | Level 1 dan 2 | Tidak berubah | Pembanding aturan lama dan baru: 0 beda | ✅ |
 
 Diukur di kelas: senjata yang dipilih, dan berapa kali jatuh ke jurang per pertarungan. Alat: `skrip/uji-tebing.js`, `skrip/foto-tebing.js`. Simulasi seimbang di Level 3 masih memakai medan lama, jadi lama pertarungan di tebing belum disimulasikan.
+
+## Tanda serangan cepat dan tertunda disederhanakan, 2026-12-29 (permintaan j)
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Giliran mulai lebih cepat | Sekitar 0,7 detik | Gerakan pembuka dihapus: 700 ms (tertunda) dan 780 ms (cepat) | ✅ |
+| Arena lebih lega di ponsel | Ya | 360×670: hanya simbol di atas musuh, tidak ada tulisan meluap | ✅ |
+| Persamaan yang dicari sama | Tidak berubah | Letak bayangan dan kecepatan tidak diubah; `uji-tempo.js` 0 galat | ✅ |
+| Siswa lemah paham simbolnya | Risiko | Dijelaskan sekali di Level 1, dan akibatnya tetap ditulis di panel | ⏳ siswa |

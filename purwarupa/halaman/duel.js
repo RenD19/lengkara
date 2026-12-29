@@ -138,7 +138,7 @@ async function puraPura(o) { const r = G.raja, x0 = r.x, x1 = o.h + o.s * o.bent
 const pasang = (nama) => { const P = POSE[nama]; G.raja.s = P.s; G.raja.f = P.anim ? P.anim[Math.floor(G.t / 75 / (P.lambat || 1)) % P.anim.length] : P.f; };
 async function giliran() {
   if (G.cek && cekKe() > G.cek.n) { simpanCek(); mode('gerak'); G.judul = `Cek poin ${G.cek.n}`; kata(`<b class="kuning">Cek poin tersimpan.</b> Bila tumbang, kamu mengulang dari sini dengan HP ${G.nyawa}.`); await jeda(1900); G.judul = null; }
-  const h = G.hero; h.s = 'diam'; h.y = h.dasar; await rapikanKaki(); G.vertex = null; G.bawahTanah = false; lihatBawah(null); Object.assign(G, { lembah: null, jalurBidik: null, comboSama: null, main: false, tuju: null, lihat: false, kurva: null, bidik: null, titik: [], crystal: null, peluru: null, sapuan: null, jejakBayangan: false, menu: false, isyarat: false });
+  const h = G.hero; h.s = 'diam'; h.y = h.dasar; await rapikanKaki(); G.vertex = null; G.bawahTanah = false; lihatBawah(null); Object.assign(G, { lembah: null, jalurBidik: null, comboSama: null, main: false, tuju: null, lihat: false, kurva: null, bidik: null, titik: [], crystal: null, peluru: null, sapuan: null, jejakBayangan: false, menu: false });
   if (Math.abs(h.x) > A.dekatOrigin && !G.diperingatkan && !L4()) {   // saran sekali saja, tidak menghalangi (aturan j)
     G.diperingatkan = true; mode('gerak'); G.o = null; $('rumus').innerHTML = ''; $('sederhana').innerHTML = ''; G.judul = 'Jauh dari Origin Stone'; kata('<b class="kuning">Kamu bebas bertarung di sini.</b>', `Tetapi persamaannya lebih mudah di sekitar Origin Stone (0, 0), karena angkanya lebih kecil.`); await jeda(3800); G.judul = null; }
   G.giliranLawan++; const blh = boleh(); let o = null, sk = null, medan = null; if (bertingkat(G.fase)) { medan = pilihGunung(blh); ({ o, sk } = medan); }
@@ -149,7 +149,7 @@ async function giliran() {
     if (cara === 'asap') { await asap(true); r.x = o.dari; r.y = yk; r.arah = -o.s; pasang(letakRaja(o, -1).pose); await asap(false); }
     else { const n = Math.max(1, Math.round(jarak / 1.6)); await gerak({ darat: 160 + 110 * jarak, loncat: 200 + 130 * jarak, lompat: 480, terbang: 260 + 90 * jarak }[cara], u => { pasang(lawan().pose.pindah); r.x = x0 + (o.dari - x0) * u; r.y = y0 + (yk - y0) * u + { darat: 0, loncat: 0.45 * Math.abs(Math.sin(Math.PI * u * n)), lompat: 5.2 * u * (1 - u), terbang: 1.6 * u * (1 - u) }[cara]; }); if (cara === 'lompat') G.goyang = G.t + 120; } }
   if (o.batu && pasangBatu(o.batu)) await jeda(LAMA_BATU); else if (!o.batu) pasangBatu(null); if (G.jebak?.naik) await jeda(420);
-  r.x = o.dari; r.y = yk; r.arah = -o.s; h.arah = o.s; pasang(letakRaja(o, -1).pose); await isyaratTempo(o); G.lihat = true;
+  r.x = o.dari; r.y = yk; r.arah = -o.s; h.arah = o.s; pasang(letakRaja(o, -1).pose); G.lihat = true;
   if (sk) { G.sisaSkala = sk.baru ? A.skala.tiap - 1 : G.sisaSkala - 1; G.lihat = false; await gantiSkala(sk.K, sk.baru); G.lihat = true; pasang(letakRaja(o, -1).pose); await kenalkanKawah(o); }
   if (LEVEL1.includes(G.fase)) await kenalkan(o); if (LEVEL3.includes(G.fase)) await kenalkanGunung(o);
   const awal = LEVEL1.includes(G.fase) ? A.panduan[G.fase]?.[G.giliranLawan - 1] : ['a', 'x2'][G.giliran - 1];

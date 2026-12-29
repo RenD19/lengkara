@@ -72,7 +72,7 @@ const ATURAN = {
   grafik: { langsung: 2, lihat: 2 },     // tingkat dengan kurva: true (dipilih j): grafik tampil saat diketik di sekian giliran pertama tiap musuh dan setelah bantuanSetelah giliran tanpa kena; selain itu lewat tombol Lihat lintasan, sekian kali per giliran
   /* Tempo gerakan musuh (permintaan j). 'tunda' = ia menahan serangannya, jadi saat bertemu baru bergerak sedikit dan bayangannya hampir di tempat awalnya; 'cepat' = saat bertemu ia sudah sangat dekat dengan pendekar.
      lama = pengali lama gerakan; geser = paling jauh bayangan 'tunda' dari tempat awalnya (kotak); dekat = paling jauh titik lemah 'cepat' dari kaki pendekar. Dua yang terakhir diperiksa skrip/uji-tempo.js */
-  tempo: { tunda: { nama: 'Tertunda', lama: 1, geser: 0.9 }, cepat: { nama: 'Cepat', lama: 0.6, dekat: 2 } },
+  tempo: { tunda: { lama: 1, geser: 0.9 }, cepat: { lama: 0.6, dekat: 2 } },
   bantuanSetelah: 2,                     // sekian giliran beruntun tanpa kena, satu atau dua nilai diisikan
 };
 /* SERANGAN RAJA. Jarak ditulis dari kaki pendekar (h), positif ke arah raja.
@@ -96,7 +96,7 @@ const SERANGAN = {
 Object.assign(SERANGAN, {
   pounce:   { nama: 'Moonlit Pounce', fase: 'serigala', pose: 'wolf-lompat', inti: [[4, 3, 6.5, -0.5], [2, 1.5, 6.5, 0.5, { tempo: 'cepat' }], [2, 2, 6.5, 0.5, { tempo: 'cepat' }], [2, 3, 5, -0.5]], dari: 5, ke: -0.5, bahaya: [[-1.5, 1]], damage: 10,
               kata: 'Serigala menerkam tempatmu berdiri.' },
-  dash:     { nama: 'Wild Dash',      fase: 'serigala', pose: 'wolf-lari',   inti: [[3, 0.75, 6.5, -2], [4, 0.75, 6.5, -2], [2, 0.75, 6.5, -2, { tempo: 'cepat', kata: 'Serigala berlari sangat cepat: saat bertemu ia sudah di dekatmu. Lompati!' }]], dari: 5, ke: -2, bahaya: [[-20, 'inti']], damage: 10, sapu: true,
+  dash:     { nama: 'Wild Dash',      fase: 'serigala', pose: 'wolf-lari',   inti: [[3, 0.75, 6.5, -2], [4, 0.75, 6.5, -2], [2, 0.75, 6.5, -2, { tempo: 'cepat', kata: 'Saat bertemu, serigala sudah di dekatmu. Lompati!' }]], dari: 5, ke: -2, bahaya: [[-20, 'inti']], damage: 10, sapu: true,
               kata: 'Serigala berlari melewatimu, menyusuri lantai. Lompati!' },
   howl:     { nama: 'Moon Howl',      fase: 'serigala', pose: 'wolf-lolong', inti: [[3, 0.75], [2, 0.75], [5, 0.75]], bahaya: [[-1, 1]], damage: 10,
               kata: 'Serigala melolong. Cahaya bulan jatuh di tempatmu.' },
@@ -146,7 +146,7 @@ Object.assign(SERANGAN, {
               mulai: 'hawk-terbang', usai: 'hawk-terbang', laju: ['hawk-turun', 'hawk-naik'], kata: 'Hawk menukik ke tempatmu, lalu naik lagi. Jalurnya parabola yang terbuka ke atas.' },
   shelter:  { nama: 'Rock Shelter', kaki: [0, 1, 2],   fase: 'hawk',    pose: 'hawk-terbang',  inti: [[4, 1.5], [5, 1.5, , , { batu: [2.5, 4, 3, 3.5] }], [3, 2, , , { batu: [1.5, 3, 3.75, 4.25] }]], bahaya: [[-1, 1]], damage: 12, terbang: true, batu: [2, 3.5, 3, 3.5],
               kata: 'Hawk berlindung di balik batu melayang. Serang lewat bawah batu itu.' },
-  talon:    { nama: 'Talon Rush', kaki: [0],     fase: 'griffin', pose: 'griffin-lari',  inti: [[4, 0.75, 7, -2], [3, 0.75, 6.5, -2], [5, 0.75, 8, -2], [2, 0.75, 6.5, -2, { tempo: 'cepat', kata: 'Griffin berlari sangat cepat: saat bertemu ia sudah di dekatmu. Lompati!' }]], dari: 7, ke: -2, bahaya: [[-20, 'inti']], damage: 14, sapu: true,
+  talon:    { nama: 'Talon Rush', kaki: [0],     fase: 'griffin', pose: 'griffin-lari',  inti: [[4, 0.75, 7, -2], [3, 0.75, 6.5, -2], [5, 0.75, 8, -2], [2, 0.75, 6.5, -2, { tempo: 'cepat', kata: 'Saat bertemu, Griffin sudah di dekatmu. Lompati!' }]], dari: 7, ke: -2, bahaya: [[-20, 'inti']], damage: 14, sapu: true,
               mulai: 'griffin-ancang', usai: 'griffin-siaga', kata: 'Griffin berlari melewatimu dengan cakar terbuka. Lompati!' },
   gust:     { nama: 'Wing Gust', kaki: [0, 1, 2],      fase: 'griffin', pose: 'griffin-angin', inti: [[3, 0.75], [5, 0.75], [6, 0.75], [4, 0.75]], bahaya: [[-20, 'inti']], damage: 0, sapu: true,
               kata: 'Angin sayapnya tidak melukai, tetapi menghempaskanmu menjauh. Lompati!' },

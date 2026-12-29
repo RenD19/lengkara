@@ -17,7 +17,7 @@ Buka `halaman/index.html` di peramban. Di bawah permainannya ada penjelasan atur
 | `duel.js` | Jalannya pertarungan dan isian persamaan |
 | `umum.js` | Mode bentuk umum: menjabarkan, jenis kekeliruan, dan bantuannya |
 | `lembah.js` | Serangan lewat bawah tanah (a > 0): tampilan dan jalannya |
-| `tempo.js` | Tanda serangan tertunda dan serangan cepat sebelum siswa menulis persamaan |
+| `tempo.js` | Simbol dan efek bayangan serangan tertunda (jam pasir) dan cepat (dua panah) |
 | `gambar.js`, `proyektil-vertex.js` | Gambar arena, tokoh, dan efek staff |
 | `penjelasan.js` | Tabel di bawah permainan, dibaca dari `aturan.js` |
 

@@ -96,6 +96,7 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 | Tanggal | Keputusan |
 |---|---|
 | 28 Des 19.26 | "Buat beberapa serangan ter delay sehingga bayangan sangat dekat dengan posisi awal, untuk menambah variasi. Untuk musuh yang gerakannya cepat, bayangannya sangat dekat dengan target." |
+| 29 Des 08.25 | "Tidak usah gerakan tambahan untuk serangan cepat dan lambat. Indikator simbol dan efek pada bayangan sudah cukup. Tidak perlu tulisan "cepat" Dan "lambat" Jg" (dipasang di semua level) |
 
 ## Senjata terbuka bertahap
 
