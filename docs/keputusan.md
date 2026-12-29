@@ -129,6 +129,8 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 - Tanpa pilihan ganda: siswa menulis a, b, c sendiri; di Mudah bentuk akar atau puncak dulu. **[usulan]**, mengikuti keputusan bentuk soal.
 - HP dan balasan: Gema Shaman 120/15, Gema Werewolf 150/25, Gema Wyvern 140/20, Ren 270/25 (naga mulai 190, berserk mulai 80). Mendarat di lava 10 damage lalu kembali ke pulau. **[usulan]**
 - Level 3 dan Gema Wyvern bermedan tebing tinggi dan penuh jurang, tata letaknya berubah tiap 2 giliran. **[j]** 29 Des 07.18: "Pada level 3 dan gema wyvern sebaiknya dibuat sebagai level dengan tebing tinggi dan penuh dengan jurang. Layout level bisa berubah tiap 2 putaran." Menggantikan pijakan bertingkat dan lantai padat.
+- Dorongan Wyvern dan Gema Wyvern melempar pendekar ke tebing lain, dan tebing pijakannya tetap saat medan berubah. **[j]** 29 Des 12.26 (kartu): "Gabungan 1 dan 2", setelah pesan 12.22: "Saat melawan boss wyvern, boss menggeser pemain, namun setelah terrain berubah, pemain kembali ke tengah platform."
+- Rincian lemparan: paling jauh 5 kotak, sebisanya tidak jatuh kurang dari 2 kotak dari boss; tepi tebing pijakan tetap di semua medan tebing, tingginya juga tetap bila pendekar berpindah sejak tata letak itu dipasang; serangan yang masih bisa dikenai persamaan terakhir tidak dipilih. **[usulan]**
 - Rincian tebing: tinggi 0 sampai 3 kotak, lebar 2 sampai 3,75, jurang 0,75 sampai 2,25; jatuh ke jurang 10 damage lalu kembali ke tebing berangkat; soal penutup staff tetap di lantai utuh. **[usulan]**
 - Skala dipilih supaya senjata yang dipegang dan paling sedikit satu senjata lain punya jawaban yang wajar ditulis: *a* berpenyebut paling besar 9, *b* dan *c* paling besar 2 (staff 4). **[usulan]**
 

@@ -641,3 +641,19 @@ Katana Abyss Crescent, crossbow Abyss Comet, staff Twin Descent. Memakai ketiga 
 | Risiko: damage mengecil bila *a* besar | Terjadi: titik lemah 62 bisa turun sampai 19 (katana), aturan pengali lama | ⚠️ |
 | Tidak perlu menghindar setelah kena | Tidak ada balasan atau sapuan di semua pertarungan | ✅ uji |
 | Perangkat setara ULTIMATE biasa | CPU 6× lebih lambat: 37 sampai 39 fps, serangan bawah tanah biasa 40 sampai 41. Satu bingkai sekitar 0,7 detik saat arena mengecil sudah ada pada serangan biasa | ✅ simulasi, vivo Y21 belum |
+
+## Wyvern melempar pendekar ke tebing lain, 2026-12-29 (dipilih j)
+
+Penyebab: letak x pendekar tetap berubah, tetapi tata letak baru dibangun mengelilinginya, jadi ia tampak kembali ke tengah tebing.
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Pendekar benar-benar berpindah | Ya | Simulasi: berakhir di tebing lain 90 sampai 94% (sebelumnya 32 sampai 46%). Di browser 78 dari 86 dorongan | ✅ uji |
+| Tetap di tempatnya saat medan berubah | Ya | Pijakan bergeser 0 kali dari 49 pergantian di browser; jarak ke tengah tebing tidak berubah (sebelumnya 0,7 menjadi 0,2 kotak) | ✅ uji |
+| Ide kunci menguat: persamaan dihitung ulang | Ya | Versi awal justru membuat persamaan terakhir masih kena titik lemah sampai 5% giliran, karena medan di sekitar kaki tetap. Setelah serangan seperti itu disaring: 0 | ⚠️ diperbaiki, ⏳ siswa |
+| Risiko: jatuh dekat boss | Mungkin | Kurang dari 2 kotak dari boss 18 sampai 31% (sebelumnya 36 sampai 51%) | ✅ uji |
+| Risiko: tidak ada tebing lain yang terjangkau | Sesekali | 6 sampai 10% dorongan tetap di tebing yang sama | ⚠️ |
+| Risiko: tidak ada tata letak yang adil | Mungkin | 0 giliran tanpa tata letak | ✅ uji |
+| Beban kognitif, motivasi | Sedikit naik, naik | Belum terukur | ⏳ siswa |
+
+Alat: `skrip/uji-lempar.js`, `skrip/foto-lempar.js`.
