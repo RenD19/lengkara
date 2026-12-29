@@ -4,5 +4,6 @@ let h = fs.readFileSync(D + 'index.html', 'utf8'); const css = fs.readFileSync(D
 const S = Object.fromEntries(fs.readdirSync(D + 'sprite').filter(f => f.endsWith('.png')).map(f => [f.slice(0, -4), b64(f)]));
 h = h.replace('<link rel="stylesheet" href="gaya.css">', () => `<style>${css}</style>`).replace('<script src="hitbox-raja.js">', () => `<script>const SPRITE = ${JSON.stringify(S)};</script><script src="hitbox-raja.js">`);
 h = h.replace(/<script src="([\w-]+\.js)"><\/script>/g, (_, f) => `<script>${fs.readFileSync(D + f, 'utf8').replace("i.src = 'sprite/' + f + '.png'", 'i.src = SPRITE[f]').replace(/<\/script/g, '<\\/script')}</script>`);
+h = h.replace('</body>', () => `<script>${fs.readFileSync(path.join(D, '../coba/isi-jawaban.js'), 'utf8')}</script>\n</body>`);   // alat tinjau, hanya di versi coba
 if (process.argv[3]) h = h.replace(/<title>.*?<\/title>/, () => `<title>${process.argv[3]}</title>`);
 if (/src="[\w-]+\.js"|'sprite\/' \+/.test(h)) throw Error('masih ada berkas luar'); fs.writeFileSync(process.argv[2], h); console.log(process.argv[2], (h.length / 1e6).toFixed(1) + ' MB');

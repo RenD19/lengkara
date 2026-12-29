@@ -657,3 +657,13 @@ Penyebab: letak x pendekar tetap berubah, tetapi tata letak baru dibangun mengel
 | Beban kognitif, motivasi | Sedikit naik, naik | Belum terukur | ⏳ siswa |
 
 Alat: `skrip/uji-lempar.js`, `skrip/foto-lempar.js`.
+
+## Tombol "Isi jawaban" di versi coba, 2026-12-29 (permintaan j)
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Jawaban yang diisikan mengenai sasaran | Ya | 15 permainan otomatis hanya dengan tombol itu (4 lewat laptop Normal, 4 laptop Sulit, 4 ponsel Mudah, 3 ponsel bentuk umum), dari latihan sampai Skyfall: semua selesai, tidak ada jawaban yang ditolak atau meleset | ✅ uji |
+| Tidak ada di versi terbit | Ya | `halaman/index.html` tidak memuatnya | ✅ uji |
+| Muat di ponsel | Perlu dicek | 360×670 dan 1366×700, tidak menutupi combo | ✅ foto |
+| Risiko: tidak ada jawaban yang wajar diketik untuk senjata yang dipegang | Sesekali | Tombol menulis "Tidak ada, ganti senjata"; terjadi 5 kali dari 219 soal | ⚠️ |
+| Risiko: dipakai siswa | Mungkin | Hasil permainan di versi coba tidak bisa dipakai menilai siswa | ⏳ |

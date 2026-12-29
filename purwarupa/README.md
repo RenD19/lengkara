@@ -41,7 +41,8 @@ node skrip/uji-tempo.js                  # serangan tertunda dan cepat: letak ba
 node skrip/uji-marah.js /tmp/w/         # boss marah di halaman, 3 ukuran layar
 node skrip/uji-grafik.js /tmp/w/        # grafik langsung dan tombol Lihat lintasan di Mudah
 node skrip/uji-umum.js /tmp/w/          # mode bentuk umum, ketiga senjata dan tingkat
-node skrip/gabung.js /tmp/coba.html     # satu berkas untuk versi coba terpisah
+node skrip/gabung.js /tmp/coba.html     # satu berkas untuk versi coba terpisah, dengan tombol "Isi jawaban" dari coba/isi-jawaban.js
+node skrip/uji-isi-jawaban.js /tmp/coba.html hawk ponsel mudah   # memainkan versi coba hanya dengan tombol itu
 node skrip/uji-latihan.js 360 670 salah B   # memainkan latihan Nenek; foto ke /tmp/w/
 ```
 

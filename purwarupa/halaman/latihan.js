@@ -58,7 +58,7 @@ async function lompatLatihan(a, p, q, sasaran) {   // mendarat di akar yang lain
   h.x = x1; h.y = 0; h.f = 0; G.fx.push({ s: 'debu', f: [8, 9, 10, 11], d: 85, x: x1, y: 0, t0: G.t }); if (Math.abs(x1 - G.raja.x) < 0.05) { pasang('boneka-kena'); G.goyang = G.t + 80; } await jeda(320); h.s = 'diam';
 }
 async function tanyaAngka(pre, benar, teks, salah) {   // satu jawaban yang diketik; salah(v, n) = petunjuk
-  G.khusus = { pre }; G.E = isianKosong(); G.buka = ['n']; G.pilih = 'n'; G.segar = true; kataNenek(teks, 1); let n = 0;
+  G.khusus = { pre, benar }; G.E = isianKosong(); G.buka = ['n']; G.pilih = 'n'; G.segar = true; kataNenek(teks, 1); let n = 0;
   for (;;) { const [v] = await kirim('Jawab'); if (Math.abs(v - benar) < 1e-6) break; kataNenek(salah(v, ++n), 2); G.segar = true; } G.khusus = null; return n;
 }
 const ucap = async (teks, ms = 1500) => { kataNenek(teks, 3); await jeda(ms); };
