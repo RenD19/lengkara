@@ -109,4 +109,4 @@ Terpasang 28 Des di versi coba terpisah. Urutan lawan dan desain gambarnya dari 
 
 ## Belum dirancang
 
-Lobby dan suara. (Level 4 sudah ada di versi coba, lihat `docs/keputusan.md`.) Bahan dari game sebelumnya bisa dipakai lagi bila j menginginkannya.
+Musik. (Efek suara ada di versi coba terpisah sejak 2026-12-30, lihat `docs/keputusan.md`. Level 4 sudah ada di versi coba, lihat `docs/keputusan.md`.) Bahan dari game sebelumnya bisa dipakai lagi bila j menginginkannya.

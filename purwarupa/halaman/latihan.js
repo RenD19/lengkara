@@ -54,8 +54,8 @@ async function loncatKe(x) {   // lompatan kecil tanpa persamaan, kembali ke tem
   const h = G.hero, x0 = h.x, d = Math.abs(x - x0); if (d > 0.05) { h.arah = Math.sign(x - x0); h.s = G.tangan ? 'item' : 'lompat'; h.f = G.tangan ? 2 : 3; await gerak(240 + d * 60, u => { h.x = x0 + (x - x0) * u; h.y = (0.4 + d * 0.08) * Math.sin(Math.PI * u); }); } h.x = x; h.y = 0; h.s = 'diam'; h.arah = Math.sign(G.raja.x - x) || 1; }
 async function lompatLatihan(a, p, q, sasaran) {   // mendarat di akar yang lain, mengikuti lintasan siswa
   const h = G.hero, x0 = h.x, x1 = Math.abs(p - x0) < 0.05 ? q : p, f = x => a * (x - p) * (x - q), d = x1 - x0; G.titik = [{ x: x0, w: '#8fdcff' }]; G.bidik = null; h.arah = Math.sign(d); h.s = 'item'; h.f = 0; await jeda(180); let kena = false;
-  await gerak(650 + 90 * Math.abs(d), u => { h.x = x0 + d * u; h.y = Math.max(0, f(h.x)); h.f = 2; G.kurva = { f, a: x0, b: h.x, w: '#ffffff' }; if (sasaran && !kena && (h.x - sasaran.x) * d >= 0) { kena = true; if (Math.abs(f(sasaran.x) - sasaran.y) < 0.05) { sasaran.kena = G.t; G.fx.push({ s: 'bautBiru', f: [8, 9, 10, 11], d: 80, x: sasaran.x, y: sasaran.y, t0: G.t }); } } });
-  h.x = x1; h.y = 0; h.f = 0; G.fx.push({ s: 'debu', f: [8, 9, 10, 11], d: 85, x: x1, y: 0, t0: G.t }); if (Math.abs(x1 - G.raja.x) < 0.05) { pasang('boneka-kena'); G.goyang = G.t + 80; } await jeda(320); h.s = 'diam';
+  await gerak(650 + 90 * Math.abs(d), u => { h.x = x0 + d * u; h.y = Math.max(0, f(h.x)); h.f = 2; G.kurva = { f, a: x0, b: h.x, w: '#ffffff' }; if (sasaran && !kena && (h.x - sasaran.x) * d >= 0) { kena = true; if (Math.abs(f(sasaran.x) - sasaran.y) < 0.05) { sasaran.kena = G.t; bunyi('titik_lemah'); G.fx.push({ s: 'bautBiru', f: [8, 9, 10, 11], d: 80, x: sasaran.x, y: sasaran.y, t0: G.t }); } } });
+  h.x = x1; h.y = 0; h.f = 0; bunyi('mendarat'); G.fx.push({ s: 'debu', f: [8, 9, 10, 11], d: 85, x: x1, y: 0, t0: G.t }); if (Math.abs(x1 - G.raja.x) < 0.05) { pasang('boneka-kena'); G.goyang = G.t + 80; } await jeda(320); h.s = 'diam';
 }
 async function tanyaAngka(pre, benar, teks, salah) {   // satu jawaban yang diketik; salah(v, n) = petunjuk
   G.khusus = { pre, benar }; G.E = isianKosong(); G.buka = ['n']; G.pilih = 'n'; G.segar = true; kataNenek(teks, 1); let n = 0;
@@ -67,7 +67,7 @@ const isiSoal = (v, buka) => { G.khusus = null; G.E = isianKosong(); for (const 
 /* ---------- Empat tahap ---------- */
 async function lat1() {
   judulLat(1); const h = -2, x = pilihAcak([2, 3]); siapkanBoneka(h, x); G.gridA = 0; await dialog('Batu di dekatmu itu Origin Stone. Sentuhlah, dan lantai ini akan punya angka.', { tombol: ['Bangunkan'] });
-  await loncatKe(-0.6); G.hero.arah = 1; G.hero.s = 'item'; G.hero.f = 0; await jeda(400); G.goyang = G.t + 120; await gerak(700, u => { G.gridA = u; }); await ucap('Batu ini tepat di (0, 0). Semua angka dihitung darinya.', 2200); await loncatKe(h);
+  await loncatKe(-0.6); G.hero.arah = 1; G.hero.s = 'item'; G.hero.f = 0; await jeda(400); G.goyang = G.t + 120; bunyi('origin'); await gerak(700, u => { G.gridA = u; }); await ucap('Batu ini tepat di (0, 0). Semua angka dihitung darinya.', 2200); await loncatKe(h);
   const kiri = (v, b) => v === -b ? (b < 0 ? 'Kakimu di sebelah kiri 0, jadi angkanya negatif. Pakai tombol ±.' : 'Boneka di sebelah kanan 0, jadi angkanya positif.') : `Bukan ${tulis(v)}. Lihat angka di lantai tepat di bawah kakinya.`;
   await tanyaAngka(`${x_} = `, h, 'Di angka berapa pendekar berdiri? Tombol ± mengganti tanda.', v => kiri(v, h)); await ucap(`Betul, kakimu di (${tulis(h)}, 0).`);
   await tanyaAngka(`${x_} = `, x, 'Sekarang, di angka berapa boneka jerami berdiri?', v => kiri(v, x)); await ucap(`Betul, boneka di (${x}, 0).`);

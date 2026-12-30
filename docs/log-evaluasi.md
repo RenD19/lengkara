@@ -733,3 +733,21 @@ Versi coba terpisah, belum terbit. Soal, waktu, dan damage tidak berubah.
 | Motivasi dan ketelitian hitung cepat | Naik | Belum terukur | ⏳ siswa |
 
 Alat: `skrip/uji-tebas.js`, `skrip/combo.js` (HADIAH=0 sebagai pembanding). `uji-hijau.js` dibetulkan karena macet di dialog pembuka. Belum diuji: siswa, vivo Y21, Smartboard.
+
+## Efek suara tahap 1, 2026-12-30 (permintaan j)
+
+Versi coba terpisah, belum terbit. Soal, waktu, dan damage tidak berubah.
+
+| Hal | Prediksi (briefing) | Hasil | Status |
+|---|---|---|---|
+| Hening saat menulis, berhitung, membaca | Selalu | Keluaran suara diukur 45 detik di 3 ukuran layar dengan kecepatan asli: nol di semua contoh. Bot memainkan Level 1-4 di 3 ukuran: tidak ada bunyi yang ditolak atau terpotong lebih dari 0,2 detik jam permainan (batas ketelitian bot yang dipercepat) | ✅ uji |
+| Beban kognitif | Tetap | Paling banyak 2 bunyi sekaligus, terpanjang saat bertarung 0,7 detik. Pengaruhnya pada siswa belum terukur | ⏳ siswa |
+| Pemahaman konsep | Hampir tetap; bunyi titik lemah mungkin mendorong menghitung a | Belum terukur | ⏳ siswa |
+| Hitung cepat | Tetap | Batas waktu tidak berubah. Ketelitian belum terukur | ⏳ siswa |
+| Motivasi | Naik | Belum terukur | ⏳ siswa |
+| Risiko: siswa lemah sering mendengar bunyi salah | Dibuat lembut | Bunyi salah 9 dB lebih pelan dari titik lemah, yang paling pelan dari semua | ⚠️ siswa |
+| Ponsel: nada rendah hilang | Mungkin | Energi di atas 300 Hz 64-99% di semua bunyi. Speaker vivo Y21 belum dicoba | ⚠️ perangkat |
+
+Temuan: bunyi tebasan semula terpotong soal berikutnya sekitar 50 ms, lalu dipendekkan menjadi sekitar 0,1 detik.
+Cara mengukur di kelas: banding ketelitian hitung cepat dan lama menulis persamaan dengan suara aktif dan bisu, lalu catat berapa siswa yang membisukan.
+Alat: `skrip/uji-suara.js`, `skrip/ukur-suara.js`, dan hitungan bunyi di `skrip/bot.js`. Belum diuji: siswa, vivo Y21, Smartboard.

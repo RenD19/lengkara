@@ -12,6 +12,7 @@ Setelan.tambah({
   baca: () => LayarPenuh.aktif() ? "aktif" : "nonaktif", tulis: v => v === "aktif" ? LayarPenuh.masuk().then(jadi => jadi ? "" : "Browser ini menolak layar penuh.") : LayarPenuh.keluar()
 });
 addEventListener("layarpenuh", () => Setelan.segarkan());
+Setelan.tambah({ id: "suara", nama: "Efek suara", ket: "Hening saat kamu menulis persamaan dan berhitung. Tombol pengeras suara di arena juga mengubahnya.", awal: "aktif", pilihan: [{ nilai: "aktif", nama: "Aktif" }, { nilai: "nonaktif", nama: "Nonaktif" }], baca: () => SUARA.aktif() ? "aktif" : "nonaktif", tulis: v => { SUARA.atur(v === "aktif"); if (v === "aktif") setTimeout(() => SUARA.main("titik_lemah"), 150); } });
 Setelan.tambah({ id: "kemajuan", nama: "Kemajuan", ket: "Tersimpan di perangkat dan browser ini saja.", elemen: "#reset", tampil: () => !Kemajuan.pratinjau });
 
 /* ---------- Status level ---------- */

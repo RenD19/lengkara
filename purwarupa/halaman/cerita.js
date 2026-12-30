@@ -190,7 +190,7 @@ async function lepasCurve() {
   for (let i = 0; i < 4; i++) { h.f = Math.min(3, i); const x = h.x + (r.x - h.x) * (i + 1) / 4; G.fx.push({ s: 'arwah', f: [0, 1, 2, 3], d: 90, x, y: 1.1, t0: G.t, skala: 0.9 + i * 0.25 }); await jeda(150); } G.judul = null; h.s = 'diam';
 }
 async function tenangkanCurve() {
-  if (!G.benda) return; await cerita('shaman', 'tenang'); G.fx.push({ s: 'pemurnian', f: [0, 1, 2, 3, 8, 9, 10, 11], d: 110, x: G.benda.x, y: G.benda.y, t0: G.t, skala: 2.4 }); await jeda(800); await terbangBenda(600, ...letakBusur()); G.benda = null; G.hadiah = 1; G.judul = 'Curve Crystal didapat'; kata('<b class="kuning">Busur Parabola menyala lagi</b> untuk pertama kalinya sejak lama. ULTIMATE terbuka.'); await jeda(1900); G.judul = null; kata('');
+  if (!G.benda) return; await cerita('shaman', 'tenang'); G.fx.push({ s: 'pemurnian', f: [0, 1, 2, 3, 8, 9, 10, 11], d: 110, x: G.benda.x, y: G.benda.y, t0: G.t, skala: 2.4 }); await jeda(800); await terbangBenda(600, ...letakBusur()); G.benda = null; G.hadiah = 1; G.judul = 'Curve Crystal didapat'; bunyi('hadiah'); kata('<b class="kuning">Busur Parabola menyala lagi</b> untuk pertama kalinya sejak lama. ULTIMATE terbuka.'); await jeda(1900); G.judul = null; kata('');
 }
 /* Crossbow raja dimurnikan: tiap akar yang tepat membirukan satu crystal. Tanpa batas waktu dan tanpa damage. */
 async function murnikanCrossbow() {
@@ -200,5 +200,5 @@ async function murnikanCrossbow() {
     await tanyaAngka(`${n ? NAMA.x2 : NAMA.x1} = `, v, `${n ? 'Satu lagi' : `Crystalnya menyimpan ${y_} = −(${f_(p)})(${f_(q)})`}. Agar ${f_(v)} = 0, berapa ${x_}?`, w => w === -v ? `Tandanya terbalik. Bila ${x_} = ${tulis(w)}, maka ${f_(v)} = ${tulis(w - v)}, bukan 0.` : `Bila ${x_} = ${tulis(w)}, maka ${f_(v)} = ${tulis(w - v)}. Cari yang hasilnya 0.`);
     G.fx.push({ s: 'pemurnian', f: n ? [4, 5, 8, 9, 10, 11] : [4, 5, 6, 7], d: 110, x: b.x, y: b.y + 0.2, t0: G.t, skala: 2.6 }); b.f = n + 1; if (n) b.cahaya = '#4aa8ff'; kataNenek(n ? 'Crystalnya biru. Kutukannya benar-benar hilang.' : 'Tepat. Cahaya Origin Stone mengalir ke crystalnya.', 3); await jeda(1600);
   }
-  G.murni = false; await terbangBenda(500, ...letakBusur()); G.benda = null; G.hadiah = 1; mode('gerak'); $('rumus').innerHTML = ''; G.judul = 'Magic Crossbow didapat'; kata('<b class="kuning">Root Crystal dan Magic Crossbow</b> masuk ke Busur Parabola.'); await jeda(1900); G.judul = null;
+  G.murni = false; await terbangBenda(500, ...letakBusur()); G.benda = null; G.hadiah = 1; mode('gerak'); $('rumus').innerHTML = ''; G.judul = 'Magic Crossbow didapat'; bunyi('hadiah'); kata('<b class="kuning">Root Crystal dan Magic Crossbow</b> masuk ke Busur Parabola.'); await jeda(1900); G.judul = null;
 }

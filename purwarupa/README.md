@@ -35,6 +35,8 @@ node skrip/ulang-bentuk.js penjaga katana 200   # siswa yang mengulang satu lint
 node skrip/bot.js /tmp/hasil/ archer    # memainkan halaman di 3 ukuran layar, mulai dari lawan ini
 node skrip/uji-lobby.js /tmp/w          # lobby sampai kembali ke lobby, versi siswa dan pratinjau; tambahkan nama kasus untuk menjalankan satu saja
 node skrip/uji-judul.js /tmp/w/         # layar judul di 7 ukuran layar; tambahkan berkas versi coba untuk mengujinya
+node skrip/ukur-suara.js                 # panjang dan keras tiap bunyi; --kalibrasi sesudah mengubah resep di suara.js
+node skrip/uji-suara.js /tmp/w/         # hening saat siswa berpikir (keluaran suara diukur), tombol bisu, tautan kelas
 node skrip/uji-combo.js /tmp/w/         # aturan combo di halaman, 3 ukuran layar
 ATURAN=3 node skrip/combo.js $PWD/.. 1 400   # simulasi combo Level 1 (2 = Level 2); SLOT, ULT, SISWA=1
 node skrip/ulang-akar.js                 # seberapa sering akar yang sama masih bisa dipakai; CARA=tanpa|acak|ingat, FASE=1

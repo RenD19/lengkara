@@ -166,6 +166,14 @@ Hanya keputusan dan permintaan j. Waktu dalam WITA. Kutipan ditulis apa adanya.
 - Tafsiran hadiah: +1 slot di luar slot dari serangannya, tetap paling banyak 3, termasuk sesudah ULTIMATE. Angkanya `ATURAN.tebas.combo`. **[usulan]**
 - Tampilan: latar hutan digelapkan, garis tepi terang di musuh Level 1 (`ATURAN.tepiMusuh`), satu Goblin Trapper yang redup, bulan Level 2 di luar kotak combo, kilat ganti senjata setinggi pendekar. **[usulan]**
 
+## Efek suara (30 Des)
+
+- "Buat suaranya kemudian pasang di versi coba terpisah." **[j]** Belum masuk main.
+- Berbunyi saat arena bergerak, hening saat siswa menulis persamaan, menjawab hitung cepat, atau membaca percakapan. Suara tidak membawa informasi sendirian. **[usulan]**
+- 23 bunyi, paling banyak 2 sekaligus, hasil serangan paling lama 0,35 detik, tebasan 0,25 detik. Jawaban salah sengaja paling pelan. Tanpa musik dan tanpa detak waktu. **[usulan]**
+- Bawaan aktif. Tombol bisu selalu ada di arena, pilihan yang sama ada di Pengaturan, dan tautan `?suara=nonaktif` membuka game dalam keadaan bisu. **[usulan]**
+- Semua angkanya di `SUARA_ATURAN` (`halaman/suara.js`), bunyinya dibuat dengan Web Audio tanpa berkas audio. **[usulan]**
+
 ## Aturan dari game sebelumnya yang masih dipakai di purwarupa
 
 - Angka pertarungan dibuat modular di satu berkas (23 Des).

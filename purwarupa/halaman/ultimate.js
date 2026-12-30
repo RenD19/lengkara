@@ -44,7 +44,7 @@ function bersih() { Object.assign(V_, { aktif: true, tutup: null, belakang: [], 
 /* ---------- bagian bersama ---------- */
 const garisLantai = () => { if (!G.tebing.length && !PULAU_()) g.fillRect(0, SY(0), W, px(3)); }, PULAU_ = () => G.o?.pulau;
 const kurvaKe = (r, x, w) => { G.kurva = { f: r.f, a: r.x0, b: x, w }; };
-const impactKena = (r, tebasan) => impact(T_ULT.kena.reduce((a, b) => a + b), t => { const s = t < T_ULT.kena[0] ? 0 : t < T_ULT.kena[0] + T_ULT.kena[1] ? 1 : 2, [bg, fg] = [['#ffffff', '#000000'], ['#160b14', '#fff4e0'], ['#2a170d', '#ffce5a']][s]; g.fillStyle = bg; g.fillRect(0, 0, W, H); sinar(r.x, r.y, s ? fg + '' : fg, 40, 2.6 + s * .5, 3 + s); siluetRaja(fg); if (!V_.sembunyi) siluetHero(fg); tebasan('#c8141e', s, t); });
+const impactKena = (r, tebasan) => bunyi('ult_kena') || impact(T_ULT.kena.reduce((a, b) => a + b), t => { const s = t < T_ULT.kena[0] ? 0 : t < T_ULT.kena[0] + T_ULT.kena[1] ? 1 : 2, [bg, fg] = [['#ffffff', '#000000'], ['#160b14', '#fff4e0'], ['#2a170d', '#ffce5a']][s]; g.fillStyle = bg; g.fillRect(0, 0, W, H); sinar(r.x, r.y, s ? fg + '' : fg, 40, 2.6 + s * .5, 3 + s); siluetRaja(fg); if (!V_.sembunyi) siluetHero(fg); tebasan('#c8141e', s, t); });
 const pusatBadan = o => { const B = o.badan, a = Math.min(...B.map(k => k[0])), b = Math.max(...B.map(k => k[2])), c = Math.min(...B.map(k => k[1])), d = Math.max(...B.map(k => k[3])); return [(a + b) / 2, (c + d) / 2]; };
 const sudutDi = (r, x, d) => Math.atan2(-(r.f(x + d * .02) - r.f(x - d * .02)), d * .04);
 const baut_ = (x, y, a, skala, o = {}) => tempel('bautBiru', Math.floor(G.t / 80) % 4, x, y, { putar: a, skala, ...o });
@@ -54,7 +54,7 @@ const lingkar_ = (x, y, R, tebal, c, a = 1, gelap = true) => { if (R <= 0 || a <
 function ekor_(r, x0, x, p, tebal, C = BIRU_) { const d = Math.sign(x - x0); if (!d) return; for (const [w, c] of [[1, C[2]], [.62, C[1]], [.28, C[0]]]) { const a = [], b = []; for (let i = 0; i <= 22; i++) { const u = i / 22, xi = x - d * Math.min(p, Math.abs(x - x0)) * u, m = (r.f(xi + .01) - r.f(xi - .01)) / .02, q = Math.hypot(1, m), t = tebal * w * (1 - u) * S; a.push([SX(xi) + m / q * t, SY(r.f(xi)) + t / q]); b.push([SX(xi) - m / q * t, SY(r.f(xi)) - t / q]); } g.fillStyle = c; g.beginPath(); a.concat(b.reverse()).forEach(([X, Y], i) => i ? g.lineTo(X, Y) : g.moveTo(X, Y)); g.fill(); } }
 /* Pembuka: aura, musuh tiba di bayangan tepat saat dikunci */
 async function kunci(r, staff) {
-  bersih(); const o = r.o, dasar = G.hero.dasar, h = G.hero, k = G.raja, d = r.d, taruh = t => { const z = letakRaja(o, t); k.x = z.x; k.y = z.y; pasang(z.pose); }, tiba = o.gerak ? waktuRaja(o) : 0, ms = Math.max(T_ULT.charge, tiba) + 60; G.judul = null; h.arah = d; h.s = staff ? 'rapal' : 'panah'; h.f = 1;
+  bersih(); bunyi('ult_isi'); const o = r.o, dasar = G.hero.dasar, h = G.hero, k = G.raja, d = r.d, taruh = t => { const z = letakRaja(o, t); k.x = z.x; k.y = z.y; pasang(z.pose); }, tiba = o.gerak ? waktuRaja(o) : 0, ms = Math.max(T_ULT.charge, tiba) + 60; G.judul = null; h.arah = d; h.s = staff ? 'rapal' : 'panah'; h.f = 1;
   efekHidup(V_.belakang, t => { g.globalAlpha = jp(t / 120); tempel('uAura', Math.floor(t / 70) % 4, h.x, dasar, { skala: lerp_(.7, 1.05, jp(t / ms)) }); }, ms); if (staff) efekHidup(V_.depan, t => ProyektilVertex.gambar(g, { W, H, S, OX, OY }, G.t, { kumpul: { x: r.x0, y: r.f(r.x0), L: 6, u: jp(t / ms) } }), ms);
   await gerak(ms, (_, t) => taruh(t - ms + tiba)); taruh(tiba); h.f = 2; const [cx, cy] = pusatBadan(o), T = 2 * T_ULT.tebas + T_ULT.tahan; G.goyang = G.t + T + 90; let lepas = null; const q = [.42, -.42];
   if (staff) {
@@ -73,7 +73,7 @@ const cincinMerah = r => impactKena(r, (w, s) => { g.strokeStyle = '#c8141e'; fo
 
 /* Pembuka katana: dua tebasan dalam satu impact frame di bayangan musuh */
 async function bukaKatana(r) {
-  bersih(); const o = r.o, h = G.hero, k = G.raja, d = r.d, A_ = r.x0, y0 = h.dasar, T = T_ULT, taruh = t => { const z = letakRaja(o, t); k.x = z.x; k.y = z.y; pasang(z.pose); }, tiba = o.gerak ? waktuRaja(o) : 0, ms = Math.max(T.charge, tiba), mulai = ms + T.terjang;
+  bersih(); bunyi('ult_isi'); const o = r.o, h = G.hero, k = G.raja, d = r.d, A_ = r.x0, y0 = h.dasar, T = T_ULT, taruh = t => { const z = letakRaja(o, t); k.x = z.x; k.y = z.y; pasang(z.pose); }, tiba = o.gerak ? waktuRaja(o) : 0, ms = Math.max(T.charge, tiba), mulai = ms + T.terjang;
   h.arah = d; h.s = 'uCharge'; efekHidup(V_.belakang, t => { g.globalAlpha = jp(t / 120); tempel('uAura', Math.floor(t / 70) % 4, h.x, y0, { skala: lerp_(.7, 1.1, jp(t / ms)) }); }, ms);
   await gerak(ms, (u, t) => { h.f = Math.floor(u * 7.9) % 4; taruh(t - mulai + tiba); }); h.s = 'uMaju'; h.f = 1; debu_(A_, 1.4); await gerak(T.terjang, (u, t) => { h.x = lerp_(A_, A_ + d * .7, u); taruh(t - T.terjang + tiba); }); taruh(tiba);
   const [cx, cy] = pusatBadan(o), L = 3, n = cy > 1.7 ? .95 : .85, S1 = [cx - d * L, cy - n, cx + d * L, cy + n], S2 = [cx + d * L, cy - n, cx - d * L, cy + n]; G.goyang = G.t + 2 * T.tebas + T.tahan + 90;
